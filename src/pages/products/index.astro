@@ -1,0 +1,100 @@
+---
+import { getTaxonomyTermsWithCacheHint } from "emdash";
+import { loadPagePresentation } from "@queries/page-presentation";
+import { readPageFields } from "@site/config/page-blocks";
+import Base from "@layouts/Base.astro";
+import { toProductCardProps } from "@components/product";
+import { loadCompleteListing } from "@queries/listing";
+import ProductArchive from "@site/compositions/ApprovedProducts.astro";
+import { resolveSiteLocale } from "@site/config/locale";
+import { getSiteMessages } from "@site/config/messages";
+import {
+	collectionIndexHref,
+	entryHref,
+	termHref,
+	toTermLinks,
+} from "@site/config/url-policy";
+
+const locale = resolveSiteLocale(Astro.currentLocale);
+const messages = getSiteMessages(locale);
+const productsHref = collectionIndexHref("products", locale);
+
+const [listing, typeResult, pageResult] = await Promise.all([
+	loadCompleteListing("products", {
+		locale,
+		orderBy: { created_at: "asc" },
+		includeTerms: ["type", "tag"],
+	}),
+	getTaxonomyTermsWithCacheHint("type", {
+		includeCounts: false,
+		locale,
+	}),
+	loadPagePresentation("products",locale),
+]);
+
+if (pageResult.pageError) return new Response("Unable to load Products Page",{status:500});
+if (!pageResult.page) return new Response(null,{status:404});
+if (listing.error) {
+	console.error(`[products:${locale}] Failed to load listing:`, listing.error);
+	return new Response("Unable to load products", { status: 500 });
+}
+
+if (Astro.cache?.enabled) {
+	Astro.cache.set(listing.cacheHint);
+	Astro.cache.set(typeResult.cacheHint);
+	Astro.cache.set(pageResult.pageCacheHint);
+}
+
+const pageFields=readPageFields(pageResult.page.data);
+const pageData=pageFields as unknown as {title:string;excerpt?:string;content_html?:string;scientific_figures?:{key:string;image:unknown}[]};
+const productCards = listing.entries.map((product) =>
+	toProductCardProps(product, {
+		href: entryHref("products", product, locale),
+		types: toTermLinks(
+			"type",
+			listing.getTerms("type", product.data.id),
+			locale,
+		),
+		tags: toTermLinks(
+			"tag",
+			listing.getTerms("tag", product.data.id),
+			locale,
+		),
+	}),
+);
+
+const typeLinks = typeResult.data.map((type) => ({
+	label: type.label,
+	href: termHref("type", type, locale),
+}));
+
+
+---
+
+<Base title={pageData.title} designPage="products" description={pageData.excerpt} content={{collection:"pages",id:pageResult.page.data.id,slug:pageResult.page.id}}>
+	<ProductArchive
+		title={pageData.title}
+		summary={pageData.excerpt??""}
+		products={productCards}
+		heroImage={pageResult.heroImage}
+		editorialHtml={pageData.content_html}
+		editorialFigures={pageData.scientific_figures??[]}
+		titleEdit={pageResult.page.edit.title}
+		archiveCopy={Object.fromEntries(Object.entries(pageFields).filter(([k,v])=>k.startsWith("archive_") && typeof v==="string")) as Record<string,string>}
+		types={typeLinks}
+		allHref={productsHref}
+		labels={{
+			eyebrow: messages.products.eyebrow,
+			title: pageData.title,
+			summary: pageData.excerpt??"",
+			typesNavigation: messages.products.typesNavigation,
+			all: messages.products.all,
+			empty: messages.products.empty,
+			firstPage: messages.products.firstPage,
+			nextPage: messages.products.nextPage,
+			pagination: messages.products.pagination,
+			type: messages.products.type,
+			tags: messages.products.tags,
+		}}
+	/>
+</Base>

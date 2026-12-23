@@ -1,0 +1,167 @@
+---
+/** Public rendering for migrated scientific Portable Text.
+ * Body text is edited in EmDash; scientific figure keys resolve exclusively
+ * through the current entry's Media fields, never arbitrary HTML/URLs.
+ */
+import type { PortableTextBlock } from "emdash";
+import { PortableText } from "emdash/ui";
+import { resolveMediaUrl } from "@components/media";
+import type { ScientificFigureItem } from "./scientific-html";
+interface Props { labels?: {features:string;resources:string;resource:string}; value: PortableTextBlock[]; figures?: readonly ScientificFigureItem[] }
+const { value = [], figures = [], labels = {features:"Main features",resources:"Resources",resource:"Resource"} } = Astro.props;
+const images = new Map<string,string>();
+for (const figure of figures) {
+  if (!figure?.key || !/^figure-[a-f0-9]{20}$/.test(figure.key)) continue;
+  const url = resolveMediaUrl(figure.image);
+  if (url && /^\/_emdash\/api\/media\/file\//.test(url)) images.set(figure.key,url);
+}
+type ExtraBlock = { _type:string; _key?:string; latex?:string; display?:string; figureKey?:string; image?:unknown; caption?:string; alt?:string; rows?:{text:string;header?:boolean;colspan?:number}[][]; heading?:string; items?:{text?:string;figureKey?:string;href?:string;label?:string}[] };
+const directFigureUrl = (figure: ExtraBlock): string | undefined => {
+  const candidate = typeof figure.image === 'string' ? figure.image : undefined;
+  if (!candidate) return undefined;
+  if (/^\/_emdash\/api\/media\/file\/[a-zA-Z0-9_./%~-]+$/.test(candidate) && !candidate.includes('..')) return candidate;
+  if (/^https:\/\//i.test(candidate)) return candidate;
+  return undefined;
+};
+const items = value as ExtraBlock[];
+type Segment = { kind: 'rich'; blocks: PortableTextBlock[] } | { kind: 'special'; node: ExtraBlock };
+const segments: Segment[] = [];
+const special = new Set(['drbulja_equation','drbulja_figure','drbulja_table','drbulja_features','drbulja_resources']);
+for (const block of items) {
+  if (special.has(block._type)) {segments.push({kind:'special',node:block});continue;}
+  const previous = segments[segments.length - 1];
+  if (previous?.kind === 'rich') previous.blocks.push(block as PortableTextBlock);
+  else segments.push({kind:'rich',blocks:[block as PortableTextBlock]});
+}
+---
+<div class="scientific-portable-text" data-scientific-portable-text>
+{segments.map(seg => seg.kind === 'rich' ? <PortableText value={seg.blocks} /> : seg.node._type === 'drbulja_equation' ? (
+  <div class="pt-science-equation" data-latex={seg.node.latex || ''} data-display={seg.node.display === 'inline' ? 'inline':'display'}><code>{seg.node.latex || ''}</code></div>
+) : seg.node._type === 'drbulja_figure' ? (
+  <figure class="pt-science-figure">
+    {(directFigureUrl(seg.node) || images.get(seg.node.figureKey || '')) ? <img src={directFigureUrl(seg.node) || images.get(seg.node.figureKey || '')} alt={seg.node.alt || ''} loading="lazy" decoding="async" /> : <p class="pt-missing-figure">Scientific figure unavailable in EmDash Media: {seg.node.figureKey}</p>}
+    {seg.node.caption && <figcaption>{seg.node.caption}</figcaption>}
+  </figure>
+ ) : seg.node._type === 'drbulja_features' ? (
+  <section class="pt-features">
+    <h2>{seg.node.heading || labels.features}</h2>
+    <div class="pt-features__grid" data-count={(seg.node.items || []).length}>
+      {(seg.node.items || []).map(item => <div class="pt-features__item">
+        {images.get(item.figureKey || '') ? <img src={images.get(item.figureKey || '')} alt="" loading="lazy" /> : <span class="pt-features__icon" aria-hidden="true">▣</span>}
+        <p>{item.text || ''}</p>
+      </div>)}
+    </div>
+  </section>
+) : seg.node._type === 'drbulja_resources' ? (
+  <section class="pt-resources" aria-label={labels.resources}>
+    {(seg.node.items || []).map(item => <a href={item.href || '#'} class="pt-resources__card">
+      {images.get(item.figureKey || '') ? <img src={images.get(item.figureKey || '')} alt={item.label || ''} loading="lazy" /> : <span>{item.label || labels.resource}</span>}
+    </a>)}
+  </section>
+) : seg.node._type === 'drbulja_table' ? (
+  <div class="pt-science-table-scroll"><table><tbody>{(seg.node.rows || []).map(row => <tr>{row.map(cell => cell.header ? <th colspan={Math.min(Math.max(cell.colspan || 1,1),24)}>{cell.text}</th> : <td colspan={Math.min(Math.max(cell.colspan || 1,1),24)}>{cell.text}</td>)}</tr>)}</tbody></table></div>
+) : null)}
+</div>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.18.9/dist/katex.min.css" crossorigin="anonymous" />
+<script is:inline type="module">
+  const render = async () => {
+    const pending = document.querySelectorAll('.pt-science-equation:not([data-done])');
+    if (!pending.length) return;
+    try {
+      const katex = await import('https://cdn.jsdelivr.net/npm/katex@0.18.9/dist/katex.mjs');
+      pending.forEach(node => {
+        try {
+          katex.default.render(node.getAttribute('data-latex') || '',node,{displayMode:node.getAttribute('data-display')!=='inline',throwOnError:false,trust:false});
+          node.setAttribute('data-done','true');
+        } catch(error) { console.warn('LaTeX render failed; original source retained',error); }
+      });
+    } catch(error) { console.warn('KaTeX unavailable; original LaTeX retained',error); }
+  };
+  render();document.addEventListener('astro:page-load',render);
+  // Match numbered source references in rich-text paragraphs after "References".
+  const bindCitations = () => {
+    document.querySelectorAll('[data-scientific-portable-text]:not([data-citations-ready])').forEach(root => {
+      root.dataset.citationsReady = 'yes';
+      const elements = Array.from(root.querySelectorAll('p, h2, h3, h4, li'));
+      const headingIndex = elements.findIndex(el => /^(references|bibliography)\s*:?(?:\s*)$/i.test(el.textContent.trim()));
+      if (headingIndex < 0) return;
+      const targets = new Map();
+      for (const element of elements.slice(headingIndex + 1)) {
+        const match = element.textContent.match(/^\s*\[(\d{1,3})\](?=\s|$)/);
+        if (match && !targets.has(match[1])) {
+          element.id = `drbulja-ref-${match[1]}`;
+          element.classList.add('drbulja-reference-target');
+          targets.set(match[1],element);
+        }
+      }
+      if (!targets.size) return;
+      const pattern = /\[(\d{1,3})\]/g;
+      for (const element of elements.slice(0,headingIndex)) {
+        const walker = document.createTreeWalker(element,NodeFilter.SHOW_TEXT);
+        const texts=[];
+        while (walker.nextNode()) texts.push(walker.currentNode);
+        for (const textNode of texts) {
+          if (textNode.parentElement?.closest('a,code,pre,.katex')) continue;
+          const text = textNode.nodeValue || '';
+          pattern.lastIndex = 0;
+          if (!pattern.test(text)) continue;
+          pattern.lastIndex = 0;
+          const fragment=document.createDocumentFragment();let offset=0;
+          for (const hit of text.matchAll(pattern)) {
+            const index=hit.index || 0;
+            fragment.append(document.createTextNode(text.slice(offset,index)));
+            if (targets.has(hit[1])) {
+              const anchor=document.createElement('a');anchor.href=`#drbulja-ref-${hit[1]}`;
+              anchor.className='drbulja-citation';anchor.textContent=hit[0];fragment.append(anchor);
+            } else fragment.append(document.createTextNode(hit[0]));
+            offset=index+hit[0].length;
+          }
+          fragment.append(document.createTextNode(text.slice(offset)));
+          textNode.replaceWith(fragment);
+        }
+      }
+      root.addEventListener('click',event=>{
+        const anchor=event.target.closest?.('a.drbulja-citation');
+        if (!anchor) return;
+        const target=targets.get(anchor.hash.replace('#drbulja-ref-',''));
+        if (!target) return;
+        event.preventDefault();
+        root.querySelectorAll('.is-citation-highlight').forEach(el=>el.classList.remove('is-citation-highlight'));
+        target.classList.add('is-citation-highlight');
+        target.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'center'});
+        history.replaceState(null,'',anchor.hash);
+      });
+    });
+  };
+  bindCitations();document.addEventListener('astro:page-load',bindCitations);
+</script>
+<style>
+.scientific-portable-text :global(.pt-features){margin:2rem 0;padding:2rem;background:#797779;color:#fff;text-align:center}
+.scientific-portable-text :global(.pt-features h2){font-size:clamp(1.5rem,3vw,2rem);color:#ffb16b;margin:0 0 2rem}
+.scientific-portable-text :global(.pt-features__grid){display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:2rem 1.25rem;align-items:start}
+.scientific-portable-text :global(.pt-features__item){grid-column:span 2;min-width:0;text-align:center}
+.scientific-portable-text :global(.pt-features__item img){display:block;width:72px;height:72px;object-fit:contain;margin:0 auto .7rem;background:transparent}
+.scientific-portable-text :global(.pt-features__item p){margin:0;line-height:1.55;color:#fff}
+.scientific-portable-text :global(.pt-features__icon){display:block;font-size:3rem;margin-bottom:.7rem}
+.scientific-portable-text :global(.pt-features__grid[data-count="2"] .pt-features__item),.scientific-portable-text :global(.pt-features__grid[data-count="4"] .pt-features__item){grid-column:span 3}
+.scientific-portable-text :global(.pt-features__grid[data-count="5"] .pt-features__item:nth-child(n+4)){grid-column:span 3}
+.scientific-portable-text :global(.pt-resources){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin:2rem 0}
+.scientific-portable-text :global(.pt-resources__card){display:block;min-width:0;background:#fff;border:1px solid #dfd2c4;padding:.6rem}
+.scientific-portable-text :global(.pt-resources__card img){width:100%;height:auto;aspect-ratio:1;object-fit:contain}
+@media(max-width:750px){.scientific-portable-text :global(.pt-features__item){grid-column:span 3!important}.scientific-portable-text :global(.pt-resources){grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.scientific-portable-text :global(.pt-features__item){grid-column:span 6!important}.scientific-portable-text :global(.pt-resources){grid-template-columns:1fr}}
+.scientific-portable-text :global(.pt-science-figure){margin:2.2rem auto;text-align:center;max-width:100%}
+.scientific-portable-text :global(.pt-science-figure img){display:block;max-width:100%;height:auto;margin:auto;background:white}
+.scientific-portable-text :global(.pt-science-figure figcaption){font-size:.86em;margin:.75rem auto;color:#655a50}
+.scientific-portable-text :global(.pt-science-table-scroll){max-width:100%;overflow:hidden;margin:1.8rem 0}
+.scientific-portable-text :global(.pt-science-table-scroll table){border-collapse:collapse;table-layout:auto;width:100%}
+.scientific-portable-text :global(.pt-science-table-scroll caption){caption-side:top;padding:.4rem 0 .7rem;text-align:left;font-weight:600;color:#d8d5d0}
+.scientific-portable-text :global(.pt-science-table-scroll th),.scientific-portable-text :global(.pt-science-table-scroll td){min-width:0;border:1px solid #56585a;padding:.65em;text-align:left;overflow-wrap:anywhere;vertical-align:middle}
+.scientific-portable-text :global(.pt-science-table-scroll th){color:#f8a748;background:#242628;font-weight:700}
+.scientific-portable-text :global(.pt-science-table-scroll td){color:#f3f1ee;background:#17181a}
+.scientific-portable-text :global(.pt-science-equation){max-width:100%;overflow:hidden;margin:1.6rem 0;text-align:center;font-size:clamp(.72rem,1.35vw,1rem)}
+.scientific-portable-text :global(.drbulja-reference-target){scroll-margin-top:7rem}
+.scientific-portable-text :global(.drbulja-reference-target.is-citation-highlight){background:#fff0a8;box-shadow:inset 4px 0 #c47700;padding-left:.6rem}
+.scientific-portable-text :global(.drbulja-citation){color:#b66f1e;text-decoration:underline;text-underline-offset:.2em;cursor:pointer}
+.scientific-portable-text :global(.pt-missing-figure){font-size:.84em;color:#a64b20}
+</style>

@@ -1,0 +1,27 @@
+// Synthetic website-service requests only. Measures real stored route/usage, not the admin consultation bypass.
+import {randomUUID,createHash} from 'node:crypto';import {writeFileSync,existsSync,readFileSync} from 'node:fs';
+const [origin,phase,file,...flags]=process.argv.slice(2);const root=process.env.PLATFORM_ADMIN_SECRET,internal=process.env.CHATBOT_INTERNAL_SECRET;
+const main=async()=>{
+ if(!origin||new URL(origin).origin!=='https://drbulja-chatbot-platform-staging.tienduy.workers.dev'||!root||!internal||!['miss','hit'].includes(phase)||!file||existsSync(file))throw Error('Usage: node scripts/benchmark-drbulja-cache-e2e.mjs <staging-origin> miss|hit <new-result.json> [--keep]');
+ const call=async(path,body,token)=>{const r=await fetch(new URL(path,origin),{method:'POST',headers:{authorization:`Bearer ${token}`,'content-type':'application/json',...(path==='/v1/admin'&&process.env.CF_ACCESS_JWT?{'cf-access-jwt-assertion':process.env.CF_ACCESS_JWT}:{})},body:JSON.stringify(body),signal:AbortSignal.timeout(180000),redirect:'error'});if(!r.ok)throw Error(`${path} HTTP ${r.status}`);return r.json();};
+ const admin=(op,args={})=>call('/v1/admin',{tenant:'drbulja',op,...args},root),chat=body=>call('/v1/chat',body,internal);
+ const question='What are your services?',repeats=phase==='miss'?1:3,rows=[],keys=[],failures=[];
+ const baselineFile=flags.find(x=>x.startsWith('--baseline='))?.slice(11),baseline=baselineFile?JSON.parse(readFileSync(baselineFile,'utf8')):null;if(baseline&&(phase!=='hit'||baseline.phase!=='miss'||baseline.question!==question||baseline.failures?.length||!baseline.rows?.length))throw Error('Invalid MISS baseline file');
+ const comparison=()=>{const b=baseline?.rows?.[0],hits=rows.filter(r=>['cache_exact','cache_exact_kv'].includes(r.metric?.route)&&r.metric.calls===0);if(!b||!hits.length||!b.metric||b.metric.incomplete_usage||!b.metric.calls)return null;const avg=hits.reduce((n,r)=>n+r.metric.latency_ms,0)/hits.length;return {missWorkerMs:b.metric.latency_ms,meanHitWorkerMs:Math.round(avg),latencyReductionPct:b.metric.latency_ms>0?Math.round(1000*(1-avg/b.metric.latency_ms))/10:null,missRecordedTokens:b.metric.input_tokens+b.metric.output_tokens,hitRecordedTokens:0,matchedHits:hits.length,estimatedAvoidedTokens:(b.metric.input_tokens+b.metric.output_tokens)*hits.length};};
+ const save=()=>writeFileSync(file,JSON.stringify({phase,question,kept:flags.includes('--keep'),rows,failures,comparison:comparison(),notice:'Synthetic direct Worker service benchmark; excludes CMS website UI/network path. LLM usage is recorded usage; embedding usage and provider billing not measured.'},null,2)+'\n');
+ try{
+  for(let i=0;i<repeats;i++){
+   const conversationKey=`${randomUUID()}.${randomUUID()}`,requestId=randomUUID(),id='web:'+createHash('sha256').update(`drbulja:website:${conversationKey}`).digest('hex');keys.push(conversationKey);const body={question,pageLocale:'en',storageConsent:'2026-12-v1',conversationKey,requestId};const start=performance.now();const answer=await chat(body);const elapsedMs=Math.round(performance.now()-start);const detail=await admin('detail',{conversationId:id});const metric=detail.turnMetrics?.find(t=>t.request_id===requestId);const user=detail.messages?.some(m=>m.request_id===requestId&&m.role==='user'&&m.content===question),assistant=detail.messages?.some(m=>m.request_id===requestId&&m.role==='assistant'&&m.content===answer.answer);const row={attempt:i+1,elapsedMs,status:answer.status,storedUser:!!user,storedAssistant:!!assistant,metric};rows.push(row);save();console.log(JSON.stringify(row));
+   if(!user||!assistant||!metric||!['answered','partial'].includes(answer.status))throw Error('Consent/persistence or answer verification failed');
+   if(phase==='miss'&&(metric.route!=='rag'||metric.calls<1||metric.incomplete_usage))throw Error('No measured RAG baseline: run before publishing this question and check the selected AI model.');
+   if(phase==='hit'&&(!['cache_exact','cache_exact_kv'].includes(metric.route)||metric.calls!==0))throw Error('Expected exact cache hit with zero recorded LLM calls; confirm the draft was approved and source is current.');
+   const replay=await chat(body);if(replay.answer!==answer.answer)throw Error('Idempotent replay mismatch');
+   const after=await admin('detail',{conversationId:id});if(after.turnMetrics?.length!==1||after.messages?.length!==2)throw Error('Replay duplicated persisted rows');
+  }
+  if(phase==='hit'){
+   const k=`${randomUUID()}.${randomUUID()}`,id='web:'+createHash('sha256').update(`drbulja:website:${k}`).digest('hex');const a=await chat({question,pageLocale:'en',conversationKey:k,requestId:randomUUID()});if(a.status!=='answered')throw Error('Stateless cache answer failed');
+   // Inbox is an authenticated existence probe, not an admin error guessing heuristic.
+   const inbox=await call('/v1/inbox',{conversationKey:k},internal);if(inbox.status!=='new')throw Error('Stateless request created stored conversation');console.log('No-consent inbox remains new; no transcript expected.');
+  }
+ }catch(e){failures.push(e.message);process.exitCode=1;}finally{if(!flags.includes('--keep'))for(const conversationKey of keys){try{await call('/v1/forget',{conversationKey},internal);}catch(e){failures.push('Cleanup failed; use admin Inbox to remove synthetic session: '+e.message);process.exitCode=1;}}save();if(failures.length)console.error(failures.join('\n'));}
+};main().catch(e=>{console.error(e.message);process.exitCode=1;});

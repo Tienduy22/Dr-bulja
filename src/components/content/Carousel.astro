@@ -1,0 +1,250 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { Scroller } from "@structure";
+
+interface Props extends Omit<HTMLAttributes<"div">, "aria-label"> {
+	ariaLabel?: string;
+	previousLabel?: string;
+	nextLabel?: string;
+	indicatorLabel?: string;
+	showIndicators?: boolean;
+	loop?: boolean;
+}
+
+const {
+	ariaLabel = "Carousel",
+	previousLabel = "Previous slide",
+	nextLabel = "Next slide",
+	indicatorLabel = "Go to slide",
+	showIndicators = true,
+	loop = false,
+	class: className,
+	...rest
+} = Astro.props;
+---
+
+<div
+	class:list={["carousel", className]}
+	role="region"
+	aria-roledescription="carousel"
+	aria-label={ariaLabel}
+	data-carousel
+	data-loop={loop ? "true" : "false"}
+	data-indicator-label={indicatorLabel}
+	{...rest}
+>
+	<Scroller
+		gap="none"
+		snap="start"
+		class="carousel__track"
+		data-carousel-track
+		tabindex="0"
+	>
+		<slot />
+	</Scroller>
+
+	<div class="carousel__controls" data-carousel-controls>
+		<button type="button" class="carousel__button" data-carousel-prev aria-label={previousLabel}>
+			<span aria-hidden="true">←</span>
+		</button>
+		{
+			showIndicators && (
+				<div class="carousel__indicators" data-carousel-indicators role="group" aria-label={ariaLabel}></div>
+			)
+		}
+		<button type="button" class="carousel__button" data-carousel-next aria-label={nextLabel}>
+			<span aria-hidden="true">→</span>
+		</button>
+	</div>
+</div>
+
+<script>
+	function initCarousels() {
+		document.querySelectorAll<HTMLElement>("[data-carousel]").forEach((root) => {
+			if (root.dataset.carouselReady === "true") return;
+
+			const track = root.querySelector<HTMLElement>("[data-carousel-track]");
+			const previous = root.querySelector<HTMLButtonElement>("[data-carousel-prev]");
+			const next = root.querySelector<HTMLButtonElement>("[data-carousel-next]");
+			const indicators = root.querySelector<HTMLElement>("[data-carousel-indicators]");
+			if (!track || !previous || !next) return;
+			
+			const trackElement = track;
+
+			const slides = Array.from(trackElement.children).filter(
+				(child): child is HTMLElement => child instanceof HTMLElement,
+			);
+			if (slides.length === 0) return;
+			root.dataset.carouselReady = "true";
+
+			const loop = root.dataset.loop === "true";
+			const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+			let activeIndex = 0;
+			let frame = 0;
+			const indicatorButtons: HTMLButtonElement[] = [];
+
+			slides.forEach((slide, index) => {
+				slide.setAttribute("role", "group");
+				slide.setAttribute("aria-roledescription", "slide");
+				slide.setAttribute("aria-label", `${index + 1} / ${slides.length}`);
+
+				if (indicators) {
+					const button = document.createElement("button");
+					button.type = "button";
+					button.className = "carousel__indicator";
+					button.setAttribute(
+						"aria-label",
+						`${root.dataset.indicatorLabel || "Go to slide"} ${index + 1}`,
+					);
+					button.addEventListener("click", () => goTo(index));
+					indicators.appendChild(button);
+					indicatorButtons.push(button);
+				}
+			});
+
+			const updateControls = () => {
+				previous.disabled = !loop && activeIndex === 0;
+				next.disabled = !loop && activeIndex === slides.length - 1;
+				indicatorButtons.forEach((button, index) => {
+					const active = index === activeIndex;
+					button.toggleAttribute("data-active", active);
+					if (active) button.setAttribute("aria-current", "true");
+					else button.removeAttribute("aria-current");
+				});
+			};
+
+			function goTo(index: number) {
+				const normalized = loop
+					? (index + slides.length) % slides.length
+					: Math.max(0, Math.min(index, slides.length - 1));
+				activeIndex = normalized;
+				trackElement.scrollTo({
+					left:
+					slides[normalized]!.getBoundingClientRect().left
+					- trackElement.getBoundingClientRect().left
+					+ trackElement.scrollLeft,
+					behavior: reduceMotion.matches ? "auto" : "smooth",
+				});
+				updateControls();
+			}
+
+			const updateFromScroll = () => {
+				frame = 0;
+				let closestIndex = 0;
+				let closestDistance = Number.POSITIVE_INFINITY;
+				slides.forEach((slide, index) => {
+					const distance = Math.abs(
+						slide.getBoundingClientRect().left
+						- trackElement.getBoundingClientRect().left,
+					);
+					if (distance < closestDistance) {
+						closestDistance = distance;
+						closestIndex = index;
+					}
+				});
+				activeIndex = closestIndex;
+				updateControls();
+			};
+
+			const scheduleScrollUpdate = () => {
+				if (frame) return;
+				frame = window.requestAnimationFrame(updateFromScroll);
+			};
+
+			previous.addEventListener("click", () => goTo(activeIndex - 1));
+			next.addEventListener("click", () => goTo(activeIndex + 1));
+			trackElement.addEventListener("scroll", scheduleScrollUpdate, { passive: true });
+			trackElement.addEventListener("keydown", (event) => {
+				if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+				event.preventDefault();
+				goTo(activeIndex + (event.key === "ArrowRight" ? 1 : -1));
+			});
+
+			const controls = root.querySelector<HTMLElement>("[data-carousel-controls]");
+			if (slides.length < 2) controls?.setAttribute("hidden", "");
+			updateControls();
+		});
+	}
+
+	initCarousels();
+	document.addEventListener("astro:page-load", initCarousels);
+</script>
+
+<style>
+	.carousel {
+		width: 100%;
+		min-width: 0;
+	}
+
+	.carousel :global(.carousel__track) {
+		--scroller-item-width: 100%;
+		scroll-snap-type: x mandatory;
+		scrollbar-width: none;
+		padding-bottom: 0;
+	}
+
+	.carousel :global(.carousel__track::-webkit-scrollbar) {
+		display: none;
+	}
+
+	.carousel__controls {
+		display: none;
+		align-items: center;
+		justify-content: center;
+		gap: var(--carousel-control-gap, var(--spacing-3));
+		margin-top: var(--carousel-control-offset, var(--spacing-4));
+	}
+
+	.carousel[data-carousel-ready="true"] .carousel__controls {
+		display: flex;
+	}
+
+	.carousel__controls[hidden] {
+		display: none;
+	}
+
+	.carousel__button,
+	.carousel :global(.carousel__indicator) {
+		appearance: none;
+		color: inherit;
+		background: transparent;
+		border: 1px solid var(--color-border);
+		cursor: pointer;
+	}
+
+	.carousel__button {
+		width: 2.5rem;
+		height: 2.5rem;
+		border-radius: 999px;
+	}
+
+	.carousel__button:disabled {
+		opacity: 0.4;
+		cursor: default;
+	}
+
+	.carousel :global(.carousel__indicators) {
+		display: flex;
+		align-items: center;
+		gap: var(--spacing-2);
+	}
+
+	.carousel :global(.carousel__indicator) {
+		width: 0.625rem;
+		height: 0.625rem;
+		padding: 0;
+		border-radius: 999px;
+	}
+
+	.carousel :global(.carousel__indicator[data-active]) {
+		background: var(--color-text);
+		border-color: var(--color-text);
+	}
+
+	.carousel__button:focus-visible,
+	.carousel :global(.carousel__indicator:focus-visible),
+	.carousel :global(.carousel__track:focus-visible) {
+		outline: 2px solid var(--color-brand);
+		outline-offset: 2px;
+	}
+</style>

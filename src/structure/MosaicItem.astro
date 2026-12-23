@@ -1,0 +1,88 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+type MosaicItemElement = "div" | "li";
+type MosaicSpan = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12;
+
+interface Props extends HTMLAttributes<"div"> {
+  /** Phần tử HTML gốc. Dùng "li" khi parent Mosaic là ul/ol. Mặc định: "div". */
+  as?: MosaicItemElement;
+  /** Span trên container rộng. Mặc định: 12. */
+  span?: MosaicSpan;
+  /** Span khi Mosaic <=64rem. Mặc định: 12. */
+  spanNarrow?: MosaicSpan;
+  /** Span khi Mosaic <=42rem. Mặc định: 12. */
+  spanCompact?: MosaicSpan;
+}
+
+const {
+  as: Tag = "div",
+  span = 12,
+  spanNarrow = 12,
+  spanCompact = 12,
+  class: className,
+  ...rest
+} = Astro.props;
+---
+
+<Tag
+  class:list={["mosaic-item", className]}
+  data-span={span}
+  data-span-narrow={spanNarrow}
+  data-span-compact={spanCompact}
+  {...rest}
+>
+  <slot />
+</Tag>
+
+<style>
+  @layer components {
+    .mosaic-item {
+      min-width: 0;
+      grid-column: span var(--_mosaic-span);
+    }
+
+    .mosaic-item[data-span="1"] { --_mosaic-span: 1; }
+    .mosaic-item[data-span="2"] { --_mosaic-span: 2; }
+    .mosaic-item[data-span="3"] { --_mosaic-span: 3; }
+    .mosaic-item[data-span="4"] { --_mosaic-span: 4; }
+    .mosaic-item[data-span="5"] { --_mosaic-span: 5; }
+    .mosaic-item[data-span="6"] { --_mosaic-span: 6; }
+    .mosaic-item[data-span="7"] { --_mosaic-span: 7; }
+    .mosaic-item[data-span="8"] { --_mosaic-span: 8; }
+    .mosaic-item[data-span="9"] { --_mosaic-span: 9; }
+    .mosaic-item[data-span="10"] { --_mosaic-span: 10; }
+    .mosaic-item[data-span="11"] { --_mosaic-span: 11; }
+    .mosaic-item[data-span="12"] { --_mosaic-span: 12; }
+
+    @container layout-mosaic (max-width: 64rem) {
+      .mosaic-item[data-span-narrow="1"] { --_mosaic-span: 1; }
+      .mosaic-item[data-span-narrow="2"] { --_mosaic-span: 2; }
+      .mosaic-item[data-span-narrow="3"] { --_mosaic-span: 3; }
+      .mosaic-item[data-span-narrow="4"] { --_mosaic-span: 4; }
+      .mosaic-item[data-span-narrow="5"] { --_mosaic-span: 5; }
+      .mosaic-item[data-span-narrow="6"] { --_mosaic-span: 6; }
+      .mosaic-item[data-span-narrow="7"] { --_mosaic-span: 7; }
+      .mosaic-item[data-span-narrow="8"] { --_mosaic-span: 8; }
+      .mosaic-item[data-span-narrow="9"] { --_mosaic-span: 9; }
+      .mosaic-item[data-span-narrow="10"] { --_mosaic-span: 10; }
+      .mosaic-item[data-span-narrow="11"] { --_mosaic-span: 11; }
+      .mosaic-item[data-span-narrow="12"] { --_mosaic-span: 12; }
+    }
+
+    @container layout-mosaic (max-width: 42rem) {
+      .mosaic-item[data-span-compact="1"] { --_mosaic-span: 1; }
+      .mosaic-item[data-span-compact="2"] { --_mosaic-span: 2; }
+      .mosaic-item[data-span-compact="3"] { --_mosaic-span: 3; }
+      .mosaic-item[data-span-compact="4"] { --_mosaic-span: 4; }
+      .mosaic-item[data-span-compact="5"] { --_mosaic-span: 5; }
+      .mosaic-item[data-span-compact="6"] { --_mosaic-span: 6; }
+      .mosaic-item[data-span-compact="7"] { --_mosaic-span: 7; }
+      .mosaic-item[data-span-compact="8"] { --_mosaic-span: 8; }
+      .mosaic-item[data-span-compact="9"] { --_mosaic-span: 9; }
+      .mosaic-item[data-span-compact="10"] { --_mosaic-span: 10; }
+      .mosaic-item[data-span-compact="11"] { --_mosaic-span: 11; }
+      .mosaic-item[data-span-compact="12"] { --_mosaic-span: 12; }
+    }
+  }
+</style>

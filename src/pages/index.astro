@@ -1,0 +1,169 @@
+---
+import { getTaxonomyTermsWithCacheHint } from "emdash";
+import { loadPagePresentation, loadPublishedTranslatedReference } from "@queries/page-presentation";
+import Base from "@layouts/Base.astro";
+import HomePage from "@site/compositions/ApprovedHomepage.astro";
+import { toPostCardProps } from "@components/post";
+import { toProductCardProps } from "@components/product";
+import { loadListing } from "@queries/listing";
+import { loadSiteIdentity } from "@queries/site-identity";
+import { createDateFormatter, resolveSiteLocale } from "@site/config/locale";
+import { entryHref, toTermLinks, collectionIndexHref, localizePath } from "@site/config/url-policy";
+import { selectSquareEntryImage } from "@components/media";
+import { readPageFields } from "@site/config/page-blocks";
+
+const locale = resolveSiteLocale(Astro.currentLocale);
+const formatDate = createDateFormatter(locale);
+const knowledgeSections = ["workshops", "tutorials", "solutions"] as const;
+const [postsResult, productsResult, knowledgeResults, identityResult, pageResult, categoriesResult] = await Promise.all([
+  loadListing("posts", { locale, orderBy: { published_at: "desc" }, limit: 5, includeTerms: ["category", "tag"] }),
+  loadListing("products", { locale, orderBy: { created_at: "asc" }, limit: 3, includeTerms: ["type", "tag"] }),
+  Promise.all(knowledgeSections.map(category =>
+    loadListing("posts", { locale, where: { category }, orderBy: { published_at: "desc" }, limit: 1 })
+  )),
+  loadSiteIdentity(),
+  loadPagePresentation("home", locale),
+  getTaxonomyTermsWithCacheHint("category", { locale, includeCounts: false }),
+]);
+
+const knowledgeError = knowledgeResults.find(result => result.error)?.error;
+if (pageResult.pageError || postsResult.error || productsResult.error || knowledgeError) {
+  console.error(`[home:${locale}] CMS query failed`, {
+    page: pageResult.pageError,
+    posts: postsResult.error,
+    products: productsResult.error,
+    knowledge: knowledgeError,
+  });
+  return new Response("Unable to load Home Page from EmDash", { status: 500 });
+}
+if (!pageResult.page) return new Response(null, { status: 404 });
+
+if (Astro.cache?.enabled) {
+  for (const result of [postsResult, productsResult, ...knowledgeResults, identityResult]) Astro.cache.set(result.cacheHint);
+  Astro.cache.set(pageResult.pageCacheHint);
+  Astro.cache.set(categoriesResult.cacheHint);
+}
+
+const posts = postsResult.entries.map(post => {
+  const card = toPostCardProps(post, {
+    href: entryHref("posts", post, locale),
+    formatDate,
+    categories: toTermLinks("category", postsResult.getTerms("category", post.data.id), locale),
+    tags: toTermLinks("tag", postsResult.getTerms("tag", post.data.id), locale),
+  });
+  // A number of translated articles have no cover, but their scientific_figures
+  // are published. Select a real figure from the same article for this story.
+  return { ...card, featuredImage: (selectSquareEntryImage(post.data) ?? card.featuredImage) as typeof card.featuredImage };
+});
+const products = productsResult.entries.map(product => toProductCardProps(product, {
+  href: entryHref("products", product, locale),
+  types: toTermLinks("type", productsResult.getTerms("type", product.data.id), locale),
+  tags: toTermLinks("tag", productsResult.getTerms("tag", product.data.id), locale),
+}));
+// Preserve the exact curated v5 order; resolve each entry from live EmDash data.
+// Missing entries are omitted instead of substituting unrelated publications.
+const featuredSpecs: {collection:"posts"|"products";slug:string;section:string;year:string}[] = [];
+try {
+  const stored = readPageFields(pageResult.page.data);
+  const raw = JSON.parse(String(stored.home_selected_work_items || "[]"));
+  if (Array.isArray(raw)) for (const item of raw) {
+    if (item && (item.collection === "posts" || item.collection === "products") &&
+        typeof item.slug === "string" && typeof item.section === "string" && typeof item.year === "string") {
+      featuredSpecs.push({collection:item.collection,slug:item.slug,section:item.section,year:item.year});
+    }
+  }
+} catch(error) {console.warn("Invalid Home selected-work configuration in EmDash",error);}
+const featuredResults = await Promise.all(featuredSpecs.map(spec => loadPublishedTranslatedReference(spec.collection, spec.slug, locale)));
+const selectedWorks = featuredResults.flatMap((result, index) => {
+  if (Astro.cache?.enabled) for (const hint of result.cacheHints) Astro.cache.set(hint);
+  if (result.error || !result.entry) {
+    console.warn(`[home] Selected work not available: ${featuredSpecs[index].slug}`, result.error);
+    return [];
+  }
+  const spec = featuredSpecs[index];
+  return [{
+    title: result.entry.data.title,
+    href: entryHref(spec.collection, result.entry, locale),
+    image: result.entry.data.featured_image,
+    section: spec.section,
+    year: spec.year,
+  }];
+});
+
+// Featured patent is selected by its immutable content slug rather than by
+// the position of unrelated latest posts. Original publication dates remain untouched.
+const patentResult = await loadPublishedTranslatedReference(
+  "posts",
+  "controllable-radio-frequency-switching-and-or-splitting-device",
+  locale,
+);
+if (patentResult.error) console.warn(`[home:${locale}] Featured patent query failed`, patentResult.error);
+if (Astro.cache?.enabled) for (const hint of patentResult.cacheHints) Astro.cache.set(hint);
+const patentData = patentResult.entry?.data ?? null;
+const patentFigures = patentData?.scientific_figures;
+const patentFigure = Array.isArray(patentFigures) && patentFigures.length
+  ? patentFigures[0]?.image ?? patentData?.featured_image
+  : patentData?.featured_image;
+
+const categoryLabelBySlug = new Map(categoriesResult.data.map(term => [term.slug, term.label]));
+const knowledgeItems = knowledgeResults.flatMap((result, index) => {
+  const post = result.entries[0];
+  if (!post) {
+    console.warn(`[home:${locale}] No published post assigned to category ${knowledgeSections[index]}`);
+    return [];
+  }
+  return [{
+    title: post.data.title,
+    excerpt: post.data.excerpt,
+    image: selectSquareEntryImage(post.data),
+    href: entryHref("posts", post, locale),
+    section: categoryLabelBySlug.get(knowledgeSections[index]) || knowledgeSections[index],
+  }];
+});
+
+const {siteTitle, siteTagline} = identityResult.identity;
+const page = pageResult.page;
+const pageData = readPageFields(page.data) as unknown as {
+  excerpt?: string;
+  content_html?: string;
+  scientific_figures?: { key: string; image: unknown }[];
+  home_signal_product_slug?: string;
+} & Record<string, unknown>;
+const editorial = Object.fromEntries(
+  Object.entries(pageData).filter(([key, value]) => key.startsWith("home_") && typeof value === "string")
+) as Record<string, string>;
+if (!editorial.home_hero_title || !editorial.home_profile_title || !editorial.home_services_title) {
+  console.warn("[home] Page Home lacks V5 editorial fields. Edit Page Home in EmDash Admin. No runtime seed fallback is used.");
+}
+
+// Resolve the demonstration's linked product from a semantic Page field, not a hardcoded URL.
+const signalProductSlug = typeof pageData.home_signal_product_slug === "string" ? pageData.home_signal_product_slug.trim() : "";
+const signalResult = signalProductSlug ? await loadPublishedTranslatedReference("products", signalProductSlug, locale) : null;
+if (signalResult?.error) console.warn(`[home:${locale}] Signal product missing`, signalResult.error);
+if (Astro.cache?.enabled && signalResult) for (const hint of signalResult.cacheHints) Astro.cache.set(hint);
+const signalHref = signalResult?.entry
+  ? entryHref("products", signalResult.entry, locale)
+  : null;
+---
+<Base title={locale === "en" ? siteTitle : String(page.data.title || siteTitle)} designPage="homepage" description={String(pageData.excerpt || editorial.home_hero_intro || siteTagline)} content={{ collection: "pages", id: page.data.id, slug: page.id, publicRoute: "/" }}>
+  <HomePage
+    {siteTitle}
+    siteTagline={pageData.excerpt || siteTagline}
+    heroImage={pageResult.heroImage}
+    {editorial}
+    contentHtml={pageData.content_html}
+    figures={pageData.scientific_figures ?? []}
+    {posts}
+    {products}
+    {selectedWorks}
+    {patentFigure}
+    patentTitle={patentData?.title}
+    patentHref={patentResult.entry ? entryHref("posts", patentResult.entry, locale) : localizePath("/patents/", locale)}
+    {knowledgeItems}
+    aboutHref={localizePath("/about", locale)}
+    {signalHref}
+    postsHref={collectionIndexHref("posts", locale)}
+    productsHref={collectionIndexHref("products", locale)}
+    servicesHref={collectionIndexHref("services", locale)}
+  />
+</Base>

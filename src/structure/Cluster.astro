@@ -1,0 +1,64 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+type FlowElement = "div" | "ul" | "ol";
+type LayoutGap = "none" | "sm" | "md" | "lg";
+type ClusterAlign = "start" | "center" | "end" | "baseline" | "stretch";
+type ClusterJustify = "start" | "center" | "end" | "between";
+
+interface Props extends HTMLAttributes<"div"> {
+  /** Phần tử HTML gốc. Mặc định: "div". */
+  as?: FlowElement;
+  /** Khoảng cách giữa các child. Mặc định: "sm". */
+  gap?: LayoutGap;
+  /** Căn theo trục chéo. Mặc định: "center". */
+  align?: ClusterAlign;
+  /** Phân bố theo trục chính. Mặc định: "start". */
+  justify?: ClusterJustify;
+}
+
+const {
+  as: Tag = "div",
+  gap = "sm",
+  align = "center",
+  justify = "start",
+  class: className,
+  ...rest
+} = Astro.props;
+---
+
+<Tag
+  class:list={["cluster", className]}
+  data-gap={gap}
+  data-align={align}
+  data-justify={justify}
+  {...rest}
+>
+  <slot />
+</Tag>
+
+<style>
+  @layer components {
+    .cluster {
+      min-width: 0;
+      display: flex;
+      flex-wrap: wrap;
+    }
+
+    .cluster[data-gap="none"] { gap: 0; }
+    .cluster[data-gap="sm"] { gap: var(--layout-gap-sm, var(--spacing-4)); }
+    .cluster[data-gap="md"] { gap: var(--layout-gap-md, var(--spacing-8)); }
+    .cluster[data-gap="lg"] { gap: var(--layout-gap-lg, var(--spacing-12)); }
+
+    .cluster[data-align="start"] { align-items: flex-start; }
+    .cluster[data-align="center"] { align-items: center; }
+    .cluster[data-align="end"] { align-items: flex-end; }
+    .cluster[data-align="baseline"] { align-items: baseline; }
+    .cluster[data-align="stretch"] { align-items: stretch; }
+
+    .cluster[data-justify="start"] { justify-content: flex-start; }
+    .cluster[data-justify="center"] { justify-content: center; }
+    .cluster[data-justify="end"] { justify-content: flex-end; }
+    .cluster[data-justify="between"] { justify-content: space-between; }
+  }
+</style>

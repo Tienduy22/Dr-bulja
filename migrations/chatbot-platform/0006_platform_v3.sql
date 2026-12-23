@@ -1,0 +1,20 @@
+ALTER TABLE bot_configs ADD COLUMN provider TEXT NOT NULL DEFAULT 'openai';
+CREATE TABLE platform_admin_keys(id TEXT PRIMARY KEY,tenant_id TEXT NOT NULL REFERENCES tenants(id) ON DELETE CASCADE,token_hash TEXT NOT NULL UNIQUE,role TEXT NOT NULL CHECK(role IN ('tenant_admin','agent','analyst')),created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,revoked_at TEXT);
+CREATE TABLE cms_sync_state(tenant_id TEXT PRIMARY KEY REFERENCES tenants(id),collection_index INTEGER NOT NULL DEFAULT 0,cursor TEXT NOT NULL DEFAULT '',epoch TEXT NOT NULL DEFAULT '',last_complete_at TEXT,lease_until TEXT);
+CREATE TABLE cms_sync_entries(tenant_id TEXT NOT NULL REFERENCES tenants(id),external_id TEXT NOT NULL,epoch TEXT NOT NULL,PRIMARY KEY(tenant_id,external_id));
+CREATE TABLE crm_inbound_events(id TEXT PRIMARY KEY,tenant_id TEXT NOT NULL REFERENCES tenants(id),conversation_id TEXT NOT NULL REFERENCES conversations(id) ON DELETE CASCADE,external_ref TEXT NOT NULL,stage TEXT NOT NULL,created_at TEXT DEFAULT CURRENT_TIMESTAMP);
+CREATE TABLE platform_attachments(id TEXT PRIMARY KEY,tenant_id TEXT NOT NULL,conversation_id TEXT NOT NULL,object_key TEXT NOT NULL UNIQUE,media_type TEXT NOT NULL,size_bytes INTEGER NOT NULL,created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,status TEXT NOT NULL CHECK(status IN ('pending','ready','delete_pending')));
+CREATE INDEX platform_attachments_conversation ON platform_attachments(tenant_id,conversation_id);
+CREATE TRIGGER mark_attachments_for_deletion BEFORE DELETE ON conversations BEGIN UPDATE platform_attachments SET status='delete_pending' WHERE tenant_id=old.tenant_id AND conversation_id=old.id; END;
+-- Mirror is staged by epoch; only a completed scan changes the active corpus.
+ALTER TABLE cms_sync_state ADD COLUMN lease_token TEXT;
+ALTER TABLE cms_sync_state ADD COLUMN published_epoch TEXT;
+ALTER TABLE cms_sync_entries ADD COLUMN document_id TEXT;
+CREATE TABLE cms_source_metadata(document_id TEXT PRIMARY KEY REFERENCES knowledge_documents(id) ON DELETE CASCADE,tenant_id TEXT NOT NULL REFERENCES tenants(id),collection TEXT NOT NULL,entry_id TEXT NOT NULL,revision_id TEXT NOT NULL,content_hash TEXT NOT NULL,path TEXT NOT NULL);
+CREATE INDEX cms_source_lookup ON cms_source_metadata(tenant_id,path);
+CREATE TABLE cms_mirror_proofs(tenant_id TEXT NOT NULL REFERENCES tenants(id),epoch TEXT NOT NULL,id TEXT NOT NULL,document_id TEXT NOT NULL REFERENCES knowledge_documents(id) ON DELETE CASCADE,predicate TEXT NOT NULL,label TEXT NOT NULL,quote TEXT NOT NULL,PRIMARY KEY(tenant_id,epoch,id));
+CREATE INDEX cms_proofs_epoch ON cms_mirror_proofs(tenant_id,epoch);
+CREATE TABLE model_routes(tenant_id TEXT NOT NULL REFERENCES tenants(id),intent TEXT NOT NULL,provider TEXT NOT NULL,model TEXT NOT NULL,reasoning_effort TEXT NOT NULL DEFAULT 'none',PRIMARY KEY(tenant_id,intent));
+CREATE TABLE channel_credentials(tenant_id TEXT NOT NULL REFERENCES tenants(id),channel TEXT NOT NULL CHECK(channel='zalo'),account_id TEXT NOT NULL,sealed TEXT NOT NULL,expires_at TEXT NOT NULL,status TEXT NOT NULL DEFAULT 'active' CHECK(status IN ('active','refreshing','uncertain')),lease_token TEXT,updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,PRIMARY KEY(tenant_id,channel,account_id));
+ALTER TABLE delivery_jobs ADD COLUMN template_json TEXT;
+CREATE TABLE channel_template_permissions(conversation_id TEXT PRIMARY KEY REFERENCES conversations(id) ON DELETE CASCADE,granted_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP);

@@ -1,0 +1,28 @@
+{
+	"extends": "astro/tsconfigs/base",
+	"compilerOptions": {
+		"paths": {
+			"@structure": [
+				"./src/structure/index.ts"
+			],
+			"@components/*": [
+				"./src/components/*/index.ts"
+			],
+			"@queries/*": [
+				"./src/queries/*/index.ts"
+			],
+			"@layouts/*": [
+				"./src/layouts/*"
+			],
+			"@site/*": [
+				"./src/site/*"
+			]
+		}
+	},
+	"include": [
+		"src",
+		".astro/types.d.ts",
+		"emdash-env.d.ts",
+		"worker-configuration.d.ts"
+	]
+}

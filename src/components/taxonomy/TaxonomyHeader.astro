@@ -1,0 +1,77 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+interface Props extends HTMLAttributes<"header"> {
+	kind: string;
+	label: string;
+	count?: number;
+	itemLabelSingular?: string;
+	itemLabelPlural?: string;
+	description?: string | null;
+	compact?: boolean;
+}
+
+const {
+	kind,
+	label,
+	count,
+	itemLabelSingular = "item",
+	itemLabelPlural = "items",
+	description,
+	compact = false,
+	class: className,
+	...rest
+} = Astro.props;
+---
+
+<header class:list={["taxonomy-header", { "taxonomy-header--compact": compact }, className]} {...rest}>
+	<p class="taxonomy-header__kind">{kind}</p>
+	<h1 class="taxonomy-header__title">{label}</h1>
+
+	{description && <p class="taxonomy-header__description">{description}</p>}
+
+	{
+		count !== undefined && (
+			<p class="taxonomy-header__count">
+				{count} {count === 1 ? itemLabelSingular : itemLabelPlural}
+			</p>
+		)
+	}
+</header>
+
+<style>
+	.taxonomy-header {
+		padding-bottom: var(--spacing-6);
+		border-bottom: 1px solid var(--color-border-subtle);
+	}
+
+	.taxonomy-header__kind {
+		margin: 0 0 var(--spacing-2);
+		color: var(--color-brand);
+		font-size: var(--font-size-xs);
+		font-weight: 500;
+		letter-spacing: var(--tracking-wider);
+		text-transform: uppercase;
+	}
+
+	.taxonomy-header__title {
+		margin: 0;
+		font-size: clamp(var(--font-size-3xl), 5vw, var(--font-size-5xl));
+		font-weight: var(--font-weight-display);
+		line-height: var(--leading-tight);
+		letter-spacing: var(--tracking-tight);
+	}
+
+	.taxonomy-header--compact .taxonomy-header__title {
+		font-size: var(--font-size-base);
+		font-weight: 400;
+		line-height: 1.5;
+		letter-spacing: normal;
+	}
+
+	.taxonomy-header__description,
+	.taxonomy-header__count {
+		margin: var(--spacing-3) 0 0;
+		color: var(--color-muted);
+	}
+</style>

@@ -1,0 +1,33 @@
+---
+import { Comments, CommentForm } from "emdash/ui/comments";
+
+interface Props {
+	contentId: string;
+	title?: string;
+}
+
+const { contentId, title = "Comments" } = Astro.props;
+---
+
+<section class="post-comments">
+	<h2 class="post-comments__title">{title}</h2>
+	<Comments collection="posts" contentId={contentId} threaded />
+	<CommentForm collection="posts" contentId={contentId} />
+</section>
+
+<style>
+	.post-comments {
+		padding-top: var(--spacing-8);
+		border-top: 1px solid var(--color-border-subtle);
+	}
+
+	.post-comments__title {
+		margin: 0 0 var(--spacing-6);
+		font-size: var(--font-size-2xl);
+	}
+
+	.post-comments :global(.comments),
+	.post-comments :global(.comment-form) {
+		max-width: 100%;
+	}
+</style>

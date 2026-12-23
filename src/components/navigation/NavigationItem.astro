@@ -1,0 +1,65 @@
+---
+import { Stack } from "@structure";
+import type { NavigationItemData } from "./navigation-types";
+
+interface Props {
+	item: NavigationItemData;
+	depth?: number;
+	currentPath?: string;
+}
+
+const {
+	item,
+	depth = 0,
+	currentPath,
+} = Astro.props;
+
+const isCurrent = (candidate: NavigationItemData): boolean =>
+	candidate.current === true || currentPath === candidate.url;
+
+const current = isCurrent(item);
+
+const children = item.children ?? [];
+const hasChildren = children.length > 0;
+const hasCurrentDescendant = children.some((child) => {
+	const containsCurrent = (candidate: NavigationItemData): boolean =>
+		isCurrent(candidate) ||
+		(candidate.children ?? []).some(containsCurrent);
+
+	return containsCurrent(child);
+});
+---
+
+<li
+	class:list={[
+		"navigation-item",
+		{
+			"has-children": hasChildren,
+			"has-current-descendant": hasCurrentDescendant,
+		},
+	]}
+	data-depth={depth}
+>
+	<a
+		href={item.url}
+		target={item.target ?? undefined}
+		rel={item.target === "_blank" ? "noopener noreferrer" : undefined}
+		aria-current={current ? "page" : undefined}
+	>
+		{item.label}
+	</a>
+
+	{
+		hasChildren && (
+			<Stack as="ul" gap="none" class="navigation-children">
+				{children.map((child) => (
+					<Astro.self
+						item={child}
+						depth={depth + 1}
+						{currentPath}
+					/>
+				))}
+			</Stack>
+		)
+	}
+</li>

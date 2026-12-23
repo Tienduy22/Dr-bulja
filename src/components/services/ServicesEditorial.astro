@@ -1,0 +1,209 @@
+---
+/** Presentation-only enhancement of the Services page's EmDash editorial body.
+ * The CMS remains the source for all text, links and images. */
+import { Prose } from "@components/content";
+interface Props {
+  summary?: string | null;
+  editorialHtml?: string | null;
+  editorialFigures?: readonly { key: string; image: unknown }[];
+}
+const { summary, editorialHtml, editorialFigures = [] } = Astro.props;
+const hasEditorial = Boolean(editorialHtml?.trim());
+---
+<section class="engineering-approach" aria-label="Engineering approach">
+  <details class="engineering-panel">
+    <summary class="engineering-toggle">
+      <span class="engineering-toggle-icon" aria-hidden="true">⌁</span>
+      <span class="engineering-toggle-label">
+        <span class="engineering-kicker">DR BULJA / ENGINEERING NOTES</span>
+        <strong>About our engineering approach</strong>
+        <span class="engineering-hint">Explore our expertise, design process and resources</span>
+      </span>
+      <span class="engineering-toggle-action" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14" /></svg>
+      </span>
+    </summary>
+    <div class="engineering-panel-content">
+      {summary?.trim() && !hasEditorial && <p class="engineering-intro">{summary}</p>}
+      {hasEditorial && <Prose class="engineering-prose" html={editorialHtml} figures={editorialFigures} />}
+    </div>
+  </details>
+</section>
+
+<!-- Progressive enhancement: group imported WordPress headings, links and figures
+     without altering or duplicating the content saved in EmDash. -->
+<script>
+  function organiseEngineeringContent() {
+    document.querySelectorAll<HTMLElement>('.engineering-approach .legacy-scientific-body:not([data-engineering-ready])').forEach((root) => {
+      root.dataset.engineeringReady = 'true';
+      const children = Array.from(root.children);
+      // Group blocks by their existing CMS headings; the source order is preserved.
+      let current: HTMLElement | null = null;
+      for (const node of children) {
+        if (!(node instanceof HTMLElement)) continue;
+        if (/^H[2-4]$/.test(node.tagName)) {
+          const section = document.createElement('section');
+          section.className = 'engineering-chapter';
+          const heading = node.textContent?.trim().toLowerCase() ?? '';
+          if (heading.includes('specialization') || heading.includes('specialisation')) section.classList.add('engineering-chapter--specialization');
+          if (heading.includes('design process')) section.classList.add('engineering-chapter--process');
+          if (heading.includes('resources')) section.classList.add('engineering-chapter--resources');
+          root.appendChild(section);
+          section.appendChild(node);
+          current = section;
+        } else if (current) {
+          current.appendChild(node);
+        } else {
+          node.classList.add('engineering-preamble');
+        }
+      }
+      const sections = Array.from(root.querySelectorAll<HTMLElement>(':scope > .engineering-chapter'));
+      // Restructure only flat imported link collections. Preserve href/text and order.
+      for (const section of sections) {
+        if (!section.classList.contains('engineering-chapter--specialization')) continue;
+        const anchors = Array.from(section.querySelectorAll<HTMLAnchorElement>('a[href]'));
+        if (anchors.length < 3) continue;
+        const eligibleParents = new Set(['P','DIV','LI']);
+        const wrappers = new Set<HTMLElement>();
+        for (const anchor of anchors) {
+          const parent = anchor.parentElement;
+          if (parent && eligibleParents.has(parent.tagName) && parent.textContent?.trim() === anchor.textContent?.trim()) wrappers.add(parent);
+        }
+        if (wrappers.size < 3) continue;
+        const grid = document.createElement('div');
+        grid.className = 'engineering-specialties-grid';
+        const first = Array.from(wrappers)[0];
+        first.parentNode?.insertBefore(grid, first);
+        for (const wrapper of wrappers) {
+          const anchor = wrapper.querySelector<HTMLAnchorElement>('a[href]');
+          if (!anchor) continue;
+          const tile = document.createElement('div');
+          tile.className = 'engineering-specialty';
+          tile.appendChild(anchor);
+          grid.appendChild(tile);
+          // Empty wrappers are safe to remove after their anchor is moved.
+          if (!wrapper.textContent?.trim()) wrapper.remove();
+        }
+      }
+      // Resource images rendered by EmDash remain in the CMS Prose tree; only
+      // their layout wrappers change. Do not clone images or replace their URLs.
+      for (const section of sections) {
+        if (!section.classList.contains('engineering-chapter--resources')) continue;
+        const mediaBlocks = Array.from(section.children).filter((node) =>
+          node instanceof HTMLElement && node.querySelector('img') && !/^H[2-6]$/.test(node.tagName)
+        );
+        if (mediaBlocks.length < 2) continue;
+        const grid = document.createElement('div');
+        grid.className = 'engineering-resource-grid';
+        mediaBlocks[0].parentNode?.insertBefore(grid, mediaBlocks[0]);
+        mediaBlocks.forEach(node => grid.appendChild(node));
+      }
+    });
+  }
+  organiseEngineeringContent();
+  document.addEventListener('astro:page-load', organiseEngineeringContent);
+</script>
+
+<style>
+  .engineering-approach { --eng-orange:#b65b0a; --eng-text:#1e1b18; --eng-muted:#62594f; --eng-line:#ddd0c1; color:var(--eng-text); }
+  .engineering-panel { overflow:hidden; background:#fffcf8; border:1px solid var(--eng-line); border-radius:16px; box-shadow:0 12px 35px rgba(33,25,17,.035); }
+  .engineering-toggle { display:flex; align-items:center; gap:clamp(.85rem,2vw,1.5rem); padding:clamp(1.25rem,2.6vw,2.1rem); min-height:104px; list-style:none; cursor:pointer; user-select:none; }
+  .engineering-toggle::-webkit-details-marker { display:none; }
+  .engineering-toggle:focus-visible { outline:3px solid #a35208; outline-offset:-5px; }
+  .engineering-toggle:hover { background:#f8f1e8; }
+  .engineering-toggle-icon { display:grid; place-items:center; flex:0 0 56px; height:56px; border-radius:12px; color:#ffbc73; background:#181512; font:700 2rem/1 Georgia,serif; }
+  .engineering-toggle-label { display:flex; flex:1; flex-direction:column; gap:.32rem; min-width:0; }
+  .engineering-kicker { color:var(--eng-orange); font:700 .68rem/1.4 var(--font-mono,monospace); letter-spacing:.14em; }
+  .engineering-toggle-label strong { font:800 clamp(1.1rem,2.2vw,1.6rem)/1.23 Arial,Helvetica,sans-serif; letter-spacing:-.025em; }
+  .engineering-hint { color:var(--eng-muted); font-size:.88rem; line-height:1.4; }
+  .engineering-toggle-action { flex:0 0 44px; height:44px; display:grid; place-items:center; border:1px solid var(--eng-line); border-radius:50%; background:white; color:#a34f07; }
+  .engineering-toggle-action svg { width:20px; height:20px; transition:transform .18s ease; }
+  .engineering-panel[open] .engineering-toggle-action svg { transform:rotate(45deg); }
+  .engineering-panel-content { padding:clamp(1.1rem,3vw,2.8rem); border-top:1px solid var(--eng-line); background:linear-gradient(180deg,#fffaf4,#fffcf9 18%); }
+  .engineering-intro { max-width:68ch; color:var(--eng-muted); font-size:1.05rem; line-height:1.75; }
+  .engineering-panel-content :global(.engineering-prose) { max-width:100%; color:var(--eng-text); font-size:1rem; line-height:1.75; }
+  .engineering-panel-content :global(.legacy-scientific-body) { display:block; max-width:100%; overflow-wrap:anywhere; }
+  .engineering-panel-content :global(.legacy-scientific-body > .engineering-preamble) { max-width:76ch; color:var(--eng-muted); font-size:.93rem; }
+  /* WordPress source already contains .service-navigation. Style it directly instead of
+     expecting extra wrappers created by progressive enhancement. */
+  .engineering-panel-content :global(.legacy-scientific-body > .service-navigation) {
+    display:flex !important; flex-wrap:wrap; align-items:center; gap:.65rem;
+    max-width:none; padding:0 0 1.25rem; margin:0 0 1.35rem;
+    border-bottom:1px solid var(--eng-line);
+  }
+  .engineering-panel-content :global(.service-navigation > div) { display:block; margin:0; padding:0; }
+  .engineering-panel-content :global(.service-navigation a) {
+    display:inline-flex; align-items:center; justify-content:center;
+    min-height:44px; padding:.68rem 1.05rem; border:1px solid #d8c5b1;
+    border-radius:9px; background:#fff; color:#6b370c;
+    text-decoration:none !important; font-size:.9rem; font-weight:700; line-height:1.25;
+    transition:background-color .15s ease,border-color .15s ease;
+  }
+  .engineering-panel-content :global(.service-navigation a:hover) { background:#fbe9d3; border-color:#ba702d; }
+  .engineering-panel-content :global(.service-navigation a:focus-visible) { outline:3px solid #b65b0a; outline-offset:3px; }
+  .engineering-panel-content :global(.engineering-chapter) { scroll-margin-top:110px; }
+
+  .engineering-panel-content :global(.legacy-scientific-body > .engineering-chapter) { border:1px solid #e8ddcf; background:#fff; border-radius:14px; padding:clamp(1.25rem,2.5vw,2.4rem); margin:0 0 1.3rem; min-width:0; }
+  .engineering-panel-content :global(.engineering-chapter > h2),
+  .engineering-panel-content :global(.engineering-chapter > h3),
+  .engineering-panel-content :global(.engineering-chapter > h4) { font:800 clamp(1.25rem,2vw,1.7rem)/1.3 Arial,Helvetica,sans-serif; letter-spacing:-.025em; color:var(--eng-text); margin:0 0 1.1rem; padding:0 0 .85rem; border-bottom:1px solid #eaded0; }
+  .engineering-panel-content :global(.engineering-chapter > h2::before),
+  .engineering-panel-content :global(.engineering-chapter > h3::before),
+  .engineering-panel-content :global(.engineering-chapter > h4::before) { content:""; display:inline-block; width:5px; height:1.05em; background:#d77518; border-radius:2px; vertical-align:-.16em; margin-right:.75rem; }
+  .engineering-panel-content :global(.engineering-chapter p) { max-width:78ch; color:#443b34; margin:0 0 .9rem; line-height:1.8; }
+  .engineering-panel-content :global(.engineering-chapter a) { color:#8d4405; text-decoration:underline; text-underline-offset:3px; }
+  .engineering-panel-content :global(.engineering-chapter a:hover) { color:#c46a15; }
+  .engineering-panel-content :global(.engineering-chapter a:focus-visible) { outline:3px solid #b65b0a; outline-offset:3px; }
+  .engineering-panel-content :global(.engineering-specialties-grid) { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.65rem; }
+  .engineering-panel-content :global(.engineering-specialty) { min-width:0; background:#f8f4ef; border:1px solid #e9dac7; border-radius:10px; display:flex; align-items:center; }
+  .engineering-panel-content :global(.engineering-specialty a) { display:flex; align-items:center; justify-content:space-between; gap:.5rem; width:100%; min-height:54px; padding:.8rem 1rem; text-decoration:none; font-weight:700; font-size:.9rem; line-height:1.35; }
+  .engineering-panel-content :global(.engineering-specialty a::after) { content:"↗"; flex:none; color:#a6530d; }
+  .engineering-panel-content :global(.engineering-specialty:hover) { border-color:#ce8a4d; background:#fff1df; }
+  .engineering-panel-content :global(.engineering-chapter--process img) { width:100%; max-width:100%; height:auto; max-height:650px; object-fit:contain; display:block; margin-inline:auto; background:#141414; border-radius:10px; }
+  .engineering-panel-content :global(.engineering-chapter--process figure) { max-width:100%; margin:1rem 0; }
+  .engineering-panel-content :global(.engineering-chapter--resources) { background:#fbf8f3; }
+  /* WordPress stores all three Resource cards INSIDE one .resources wrapper.
+     Grid the actual wrapper; the older .engineering-resource-grid wrapper does not exist here. */
+  .engineering-panel-content :global(.engineering-chapter--resources .resources) {
+    display:grid !important; grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:1rem; align-items:stretch; width:100%; max-width:none;
+    margin:1rem 0 0; padding:0;
+  }
+  .engineering-panel-content :global(.engineering-chapter--resources .resources > a) {
+    display:block; width:100%; min-width:0; max-width:none;
+    overflow:hidden; border:1px solid #d9c8b5; border-radius:12px;
+    background:#1a1c20; box-shadow:0 5px 18px rgba(30,22,12,.06);
+    transition:transform .15s ease,border-color .15s ease;
+  }
+  .engineering-panel-content :global(.engineering-chapter--resources .resources > a:hover) { transform:translateY(-3px); border-color:#b96720; }
+  .engineering-panel-content :global(.engineering-chapter--resources .resources > a:focus-visible) { outline:3px solid #b65b0a; outline-offset:3px; }
+  .engineering-panel-content :global(.engineering-chapter--resources .resources > a img) {
+    display:block; width:100%; height:auto; aspect-ratio:1 / 1; object-fit:contain;
+    max-width:none; margin:0; padding:0; border:0; border-radius:0;
+  }
+  .engineering-panel-content :global(.engineering-resource-grid) { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); align-items:stretch; gap:1rem; }
+  .engineering-panel-content :global(.engineering-resource-grid > *) { min-width:0; margin:0; padding:0; background:#1a1c20; border:1px solid #3b3a39; border-radius:12px; overflow:hidden; display:flex; align-items:stretch; }
+  .engineering-panel-content :global(.engineering-resource-grid img) { width:100%; height:auto; aspect-ratio:1 / 1; object-fit:contain; display:block; }
+  .engineering-panel-content :global(.engineering-resource-grid a) { width:100%; display:block; }
+  .engineering-panel-content :global(.engineering-chapter img) { max-width:100%; }
+  .engineering-panel-content :global(.engineering-chapter ul), .engineering-panel-content :global(.engineering-chapter ol) { padding-left:1.5rem; margin-bottom:1.1rem; }
+  @media(max-width:900px){
+    .engineering-panel-content :global(.engineering-specialties-grid) { grid-template-columns:repeat(2,minmax(0,1fr)); }
+    .engineering-panel-content :global(.engineering-resource-grid),
+    .engineering-panel-content :global(.engineering-chapter--resources .resources) { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  }
+  @media(max-width:600px){
+    .engineering-toggle-icon{ flex-basis:44px;height:44px; }
+    .engineering-hint{font-size:.8rem}
+    .engineering-panel-content :global(.engineering-specialties-grid),
+    .engineering-panel-content :global(.engineering-resource-grid),
+    .engineering-panel-content :global(.engineering-chapter--resources .resources) { grid-template-columns:1fr; }
+    .engineering-panel-content :global(.service-navigation a) { font-size:.85rem; padding:.65rem .85rem; }
+    .engineering-panel-content :global(.engineering-chapter > h2), .engineering-panel-content :global(.engineering-chapter > h3) { font-size:1.25rem; }
+  }
+  @media(prefers-reduced-motion:reduce){
+    .engineering-toggle-action svg,
+    .engineering-panel-content :global(.service-navigation a),
+    .engineering-panel-content :global(.engineering-chapter--resources .resources > a) { transition:none; }
+  }
+</style>

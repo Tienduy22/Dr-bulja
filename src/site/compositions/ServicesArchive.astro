@@ -1,0 +1,47 @@
+---
+import {localizePath} from "@site/config/url-policy";
+import {resolveSiteLocale} from "@site/config/locale";
+import {Image} from "emdash/ui";
+import ServicesEditorial from "../../components/services/ServicesEditorial.astro";
+interface ServiceItem {title:string;excerpt?:string|null;image?:any;href:string}
+interface ServiceLine {label:string;href:string;current:boolean}
+interface Props {items:readonly ServiceItem[];lines:readonly ServiceLine[];allHref:string;selectedLine?:string;title?:string;summary?:string|null;heroImage?:unknown;editorialHtml?:string|null;editorialFigures?:readonly {key:string;image:unknown}[];titleEdit?:Record<string,unknown>;archiveCopy?:Record<string,string>;[key:string]:unknown}
+const {items,lines,allHref,selectedLine,summary,heroImage,editorialHtml,editorialFigures=[],archiveCopy={}}=Astro.props;
+const locale=resolveSiteLocale(Astro.currentLocale);
+let processSteps: {title:string;description:string}[]=[];
+try {const parsed=JSON.parse(archiveCopy.archive_process_steps||"[]"); if(Array.isArray(parsed)) processSteps=parsed.filter(v=>v&&typeof v.title==="string"&&typeof v.description==="string");} catch(e){console.warn("Invalid Services process steps",e);}
+
+---
+<div class="v5-services-page">
+<section class={`svc-hero dr-full-bleed-hero ${heroImage ? "dr-has-hero-image" : ""}`}>{heroImage&&<div class="dr-hero-background" aria-hidden="true"><Image image={heroImage as any}/></div>}<div class="shell svc-hero-content"><div class="svc-hero-text"><div class="eyebrow"><span>{archiveCopy.archive_eyebrow}</span> RF / MICROWAVE</div><h1>{archiveCopy.archive_headline} <em>{archiveCopy.archive_headline_accent}</em></h1><p>{summary}</p><a class="button orange" href="#service-index">{archiveCopy.archive_hero_cta} ↓</a></div></div></section>
+<section class="service-section" id="service-index"><div class="shell"><div class="eyebrow"><span>01</span> {archiveCopy.archive_section_label}</div><div class="section-title-grid"><h2>{items.length} {archiveCopy.archive_section_title_suffix}</h2><div><p>{archiveCopy.archive_section_description}</p><label class="archive-search-wrap"><span>{archiveCopy.archive_filter_label}</span><input type="search" data-v5-service-filter placeholder={archiveCopy.archive_filter_placeholder} /></label></div></div>
+<div class="service-grid" data-v5-service-grid>{items.map((item,i)=><a class="service-tile reveal is-visible" data-v5-service-title={item.title.toLocaleLowerCase()} href={item.href}><span class="service-number">{String(i+1).padStart(2,"0")} / {archiveCopy.archive_item_label}</span>{item.image&&<div class="v5-service-thumb"><Image image={item.image}/></div>}<strong>{item.title}</strong><span class="service-arrow">↗</span></a>)}</div>
+<p class="empty-state" data-v5-service-empty hidden>{archiveCopy.archive_no_matches}</p>
+{lines.length>0&&<div class="quick-links"><a href={allHref} aria-current={!selectedLine?"page":undefined}>All services</a>{lines.map(line=><a href={line.href} aria-current={line.current?"page":undefined}>{line.label}</a>)}</div>}
+</div></section>
+{(editorialHtml?.trim()||summary?.trim())&&<section class="v5-services-editorial"><div class="shell"><ServicesEditorial summary={summary} editorialHtml={editorialHtml} editorialFigures={editorialFigures}/></div></section>}
+<section class="svc-process"><div class="shell"><div class="eyebrow"><span>02</span> {archiveCopy.archive_process_eyebrow}</div><div class="svc-process-head"><h2>{archiveCopy.archive_process_title}</h2><p>{archiveCopy.archive_process_summary}</p></div><div class="svc-process-steps">{processSteps.map((step,i)=><div class="svc-step"><span>{String(i+1).padStart(2,"0")} /</span><h3>{step.title}</h3><p>{step.description}</p></div>)}</div></div></section>
+<section class="archive-end"><div class="shell"><h2>{archiveCopy.archive_cta_title}</h2><a class="button orange" href={localizePath("/contact",locale)}>{archiveCopy.archive_cta_label} ↗</a></div></section>
+</div>
+<script>document.querySelectorAll<HTMLElement>(".v5-services-page").forEach(root=>{const inp=root.querySelector<HTMLInputElement>("[data-v5-service-filter]");const items=[...root.querySelectorAll<HTMLElement>("[data-v5-service-title]")];inp?.addEventListener("input",()=>{let n=0;for(const item of items){const ok=(item.dataset.v5ServiceTitle||"").includes(inp.value.toLocaleLowerCase().trim());item.hidden=!ok;if(ok)n++;}const empty=root.querySelector<HTMLElement>("[data-v5-service-empty]");if(empty)empty.hidden=n>0;});});</script>
+<style>
+/* Services: original CMS image fills the hero rather than a separate right-hand card. */
+.v5-services-page .dr-full-bleed-hero{position:relative;isolation:isolate;overflow:hidden}
+.v5-services-page .dr-hero-background{position:absolute;inset:0;z-index:0;pointer-events:none}
+.v5-services-page .dr-hero-background :global(picture){display:block;width:100%;height:100%}
+.v5-services-page .dr-hero-background :global(img){display:block;width:100%;height:100%;object-fit:cover;object-position:75% center}
+.v5-services-page .dr-has-hero-image::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,#0e0b0af7 0%,#150e0be8 30%,#170f0b8c 50%,#120d0a14 72%,transparent 100%)}
+.v5-services-page .dr-has-hero-image .svc-hero-content{display:flex;align-items:center;justify-content:flex-start;position:relative;z-index:2}
+.v5-services-page .dr-has-hero-image .svc-hero-text{width:min(100%,520px);min-width:0}
+.v5-services-page .dr-has-hero-image p{color:#eee0d2;text-shadow:0 1px 2px #0009}
+.v5-services-page .dr-has-hero-image h1{text-shadow:0 2px 14px #0006}
+@media(max-width:700px){.v5-services-page .dr-has-hero-image .svc-hero-text{width:100%}.v5-services-page .dr-hero-background :global(picture){display:block;width:100%;height:100%}
+.v5-services-page .dr-hero-background :global(img){object-position:70% center}.v5-services-page .dr-has-hero-image::after{background:linear-gradient(90deg,#120e0dec,#120e0dd9 58%,#120e0d88)}}
+
+.v5-services-page .svc-hero-photo :global(img){width:100%;height:100%;object-fit:contain;display:block}
+.v5-services-page .v5-service-thumb{height:145px;margin:0 0 15px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.v5-services-page .v5-service-thumb :global(picture){display:block;width:100%;height:100%}
+.v5-services-page .v5-service-thumb :global(img){display:block;width:100%;height:100%;object-fit:contain}
+@media(max-width:700px){.v5-services-page .v5-service-thumb{height:120px}}
+.v5-services-page .service-tile[hidden]{display:none!important}.v5-service-pages{padding:30px 0}.v5-services-editorial{padding:50px 0;background:#fffaf3}.v5-services-editorial :global(.prose){max-width:100%}
+</style>

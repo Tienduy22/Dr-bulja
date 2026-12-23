@@ -1,0 +1,55 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+type ContainerWidth = "content" | "wide" | "full";
+
+interface Props extends HTMLAttributes<"div"> {
+  /** Chiều rộng semantic của vùng. Mặc định: "wide". */
+  width?: ContainerWidth;
+}
+
+const {
+  width = "wide",
+  class: className,
+  ...rest
+} = Astro.props;
+---
+
+<div
+  class:list={["container", className]}
+  data-width={width}
+  {...rest}
+>
+  <slot />
+</div>
+
+<style>
+  @layer components {
+    .container {
+      width: 100%;
+      min-width: 0;
+      margin-inline: auto;
+      padding-inline: var(--container-gutter, clamp(var(--spacing-4), 2.5vw, var(--spacing-6)));
+    }
+
+    .container[data-width="content"] {
+      max-width: calc(
+        var(--content-width) +
+        var(--container-gutter, clamp(var(--spacing-4), 2.5vw, var(--spacing-6))) +
+        var(--container-gutter, clamp(var(--spacing-4), 2.5vw, var(--spacing-6)))
+      );
+    }
+
+    .container[data-width="wide"] {
+      max-width: calc(
+        var(--wide-width) +
+        var(--container-gutter, clamp(var(--spacing-4), 2.5vw, var(--spacing-6))) +
+        var(--container-gutter, clamp(var(--spacing-4), 2.5vw, var(--spacing-6)))
+      );
+    }
+
+    .container[data-width="full"] {
+      max-width: none;
+    }
+  }
+</style>

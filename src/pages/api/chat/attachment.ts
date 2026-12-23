@@ -1,0 +1,14 @@
+import type {APIRoute} from 'astro';
+import {env} from 'cloudflare:workers';
+import {turnstileActive,validChatCookie,type TurnstileEnv} from '../../../chatbot/turnstile-session';
+import {validConversationKey} from '../../../chatbot/platform/store';
+import {boundedBytes} from '../../../chatbot/platform/v3-attachments';
+export const prerender=false;
+const reply=(v:unknown,status=200)=>Response.json(v,{status,headers:{'cache-control':'no-store'}});
+export const POST:APIRoute=async({request})=>{try{const e=env as unknown as TurnstileEnv&{CHATBOT_PLATFORM_REMOTE?:string;CHATBOT_ATTACHMENTS_ENABLED?:string;CHATBOT_INTERNAL_SECRET?:string;CHATBOT_PLATFORM?:{fetch(request:Request):Promise<Response>}};
+ if(request.headers.get('origin')!==new URL(request.url).origin)return reply({error:'Invalid origin'},403);
+ if(e.CHATBOT_PLATFORM_REMOTE!=='1'||e.CHATBOT_ATTACHMENTS_ENABLED!=='1'||!e.CHATBOT_PLATFORM||!e.CHATBOT_INTERNAL_SECRET)return reply({error:'Unavailable'},503);
+ if(turnstileActive(e)&&!await validChatCookie(e,request))return reply({error:'Verification required'},403);
+ const key=request.headers.get('x-conversation-key');if(!validConversationKey(key))return reply({error:'Invalid session'},400);
+ const bytes=await boundedBytes(request);const r=await e.CHATBOT_PLATFORM.fetch(new Request('https://chatbot.internal/v1/attachment',{method:'POST',headers:{authorization:`Bearer ${e.CHATBOT_INTERNAL_SECRET}`,'x-conversation-key':key,'content-type':'application/octet-stream'},body:bytes as BodyInit}));return reply(await r.json(),r.status);
+ }catch{return reply({error:'Upload unavailable or file invalid'},400);}};

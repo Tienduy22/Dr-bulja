@@ -1,0 +1,93 @@
+---
+import { getTaxonomyTermsWithCacheHint } from "emdash";
+import Base from "@layouts/Base.astro";
+import { toPostCardProps } from "@components/post";
+import { loadCompleteListing } from "@queries/listing";
+import PostArchive from "@site/compositions/PostArchive.astro";
+import { createDateFormatter, resolveSiteLocale } from "@site/config/locale";
+import { getSiteMessages } from "@site/config/messages";
+import {
+	collectionIndexHref,
+	entryHref,
+	termHref,
+	toTermLinks,
+} from "@site/config/url-policy";
+
+const locale = resolveSiteLocale(Astro.currentLocale);
+const messages = getSiteMessages(locale);
+const formatDate = createDateFormatter(locale);
+const postsHref = collectionIndexHref("posts", locale);
+
+const [listing, categoryResult] = await Promise.all([
+	loadCompleteListing("posts", {
+		locale,
+		orderBy: { published_at: "desc" },
+		includeTerms: ["category", "tag"],
+	}),
+	getTaxonomyTermsWithCacheHint("category", {
+		includeCounts: false,
+		locale,
+	}),
+]);
+
+if (listing.error) {
+	console.error(`[posts:${locale}] Failed to load listing:`, listing.error);
+	return new Response("Unable to load posts", { status: 500 });
+}
+
+if (Astro.cache?.enabled) {
+	Astro.cache.set(listing.cacheHint);
+	Astro.cache.set(categoryResult.cacheHint);
+}
+
+const postCards = listing.entries.map((post) =>
+	toPostCardProps(post, {
+		href: entryHref("posts", post, locale),
+		categories: toTermLinks(
+			"category",
+			listing.getTerms("category", post.data.id),
+			locale,
+		),
+		tags: toTermLinks(
+			"tag",
+			listing.getTerms("tag", post.data.id),
+			locale,
+		),
+		formatDate,
+	}),
+);
+
+const categoryLinks = categoryResult.data.map((category) => ({
+	label: category.label,
+	href: termHref("category", category, locale),
+}));
+
+const totalCount = listing.entries.length;
+
+---
+
+<Base title={messages.posts.title}>
+	<PostArchive
+		posts={postCards}
+		categories={categoryLinks}
+		allHref={postsHref}
+		{totalCount}
+		labels={{
+			eyebrow: messages.posts.eyebrow,
+			title: messages.posts.title,
+			summary: messages.posts.description,
+			topicsNavigation: messages.posts.topicsNavigation,
+			all: messages.posts.all,
+			empty: messages.posts.empty,
+			firstPage: messages.posts.firstPage,
+			nextPage: messages.posts.nextPage,
+			pagination: messages.posts.pagination,
+			author: messages.posts.author,
+			published: messages.posts.published,
+			readingTime: messages.posts.readingTime,
+			readingTimeUnit: messages.posts.readingTimeUnit,
+			category: messages.posts.category,
+			tags: messages.posts.tags,
+		}}
+	/>
+</Base>

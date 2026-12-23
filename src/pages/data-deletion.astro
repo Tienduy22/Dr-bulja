@@ -1,0 +1,49 @@
+---
+import Base from "@layouts/Base.astro";
+
+// Contact address matches the current Meta App contact field; confirm ownership before production.
+const contactEmail = "thietthuybinh1@thaithuy.edu.vn";
+const subject = "Data deletion request - Dich vu Web App tich hop AI";
+---
+
+<Base
+  title="Data Deletion Instructions — Facebook Publishing Integration"
+  description="How to request deletion of personal data processed by the Dịch vụ Web App tích hợp AI Facebook publishing integration."
+  canonical="https://drbulja-v2.tienduy.workers.dev/data-deletion"
+>
+  <main class="policy-page">
+    <article class="policy-content">
+      <a class="back" href="/">← Home</a>
+      <p class="eyebrow">Legal · Facebook publishing integration</p>
+      <h1>Data Deletion Instructions</h1>
+      <p>These instructions apply to the Facebook Page publishing integration identified in Meta as <strong>“Dịch vụ Web App tích hợp AI”</strong>.</p>
+      <h2>How to request deletion</h2>
+      <ol>
+        <li>Email <a href={`mailto:${contactEmail}?subject=${encodeURIComponent(subject)}`}>{contactEmail}</a> with the subject <strong>“Data deletion request – Dịch vụ Web App tích hợp AI”</strong>.</li>
+        <li>Describe the information you want deleted and, if relevant, the Facebook Page name or ID and any affected post URLs. Do <strong>not</strong> send your password or access token.</li>
+        <li>We will verify that you are authorized to make the request, identify the relevant records, and respond with the outcome or any further information needed.</li>
+      </ol>
+      <h2>What can be deleted</h2>
+      <p>Depending on your request and applicable obligations, this may include stored Page integration identifiers, publishing drafts and operational logs associated with your authorization. Certain records may need to be retained where required by law or to protect the integrity of audit and security processes; any such exception will be explained in the response.</p>
+      <h2>Remove the App's access to Facebook</h2>
+      <p>If you are a Facebook Page administrator, you may also remove the App's permissions through the relevant Meta/Facebook business integration settings. Revoking access prevents future authorized publishing but does not automatically remove a post that is already live.</p>
+      <h2>Published Facebook posts</h2>
+      <p>Content that has already been published to Facebook may have to be removed separately by an authorized Page administrator. For requests about information held by Facebook itself, consult Meta's own privacy settings and data deletion procedures.</p>
+      <h2>Questions</h2>
+      <p>Contact <a href={`mailto:${contactEmail}`}>{contactEmail}</a> or see our <a href="/privacy-policy">Privacy Policy</a>.</p>
+    </article>
+  </main>
+</Base>
+
+<style>
+  .policy-page{background:var(--color-bg,#f6f1ea);color:var(--color-text,#26221e);padding:clamp(3rem,7vw,6rem) 1.25rem;min-height:65vh}
+  .policy-content{width:min(100%,52rem);margin:0 auto}
+  .back{display:inline-block;margin-bottom:2rem;color:var(--color-brand,#bc6b19);font-weight:700}
+  .eyebrow{text-transform:uppercase;letter-spacing:.15em;font-weight:700;font-size:.72rem;color:var(--color-muted,#736a60)}
+  h1{font-size:clamp(2.3rem,5vw,3.7rem);line-height:1.08;margin:.6rem 0 1rem}
+  h2{font-size:1.35rem;margin:2.1rem 0 .7rem;line-height:1.3}
+  p,li{font-size:1rem;line-height:1.85}
+  ol{padding-left:1.5rem}
+  li+li{margin-top:.5rem}
+  a{text-underline-offset:3px;overflow-wrap:anywhere}
+</style>

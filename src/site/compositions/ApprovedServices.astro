@@ -1,0 +1,62 @@
+---
+import { approvedUi, approvedUiScriptDictionary } from "@site/config/approved-ui-copy";
+import { servicesParagraph } from "@site/config/approved-services-copy";
+import { resolveSiteLocale } from "@site/config/locale";
+const locale = resolveSiteLocale(Astro.currentLocale);
+import { resolveMediaUrl } from "@components/media";
+import ArchiveHero from "../../components/page/ArchiveHero.astro";
+import type {PostCardDataProps} from "@components/post";
+import type {ProductCardDataProps} from "@components/product";
+interface ServiceItem {title:string;excerpt?:string|null;image?:unknown;href:string;lines?:readonly {label:string;slug:string}[]}
+interface Props { posts?:readonly PostCardDataProps[]; products?:readonly ProductCardDataProps[]; items?:readonly ServiceItem[]; selectedWorks?:readonly {title:string;href:string;image?:unknown;section?:string;year?:string}[]; services?:readonly ServiceItem[]; editorial?:Record<string,any>; archiveCopy?:Record<string,string>; totalCount?:number; pageSize?:number; labels?:Record<string,string>; allHref?:string; title?:string; summary?:string|null; heroImage?:unknown; editorialHtml?:string|null; editorialFigures?:readonly {key:string;image:unknown}[]; [key:string]:any}
+const {posts=[],products=[],items=[],services=[],selectedWorks=[],editorial={},archiveCopy={},labels={},allHref="/",title="",summary="",totalCount,editorialHtml,heroImage}=Astro.props;
+const cmsHeroUrl = resolveMediaUrl(heroImage);
+// Pass the exact media URL from EmDash to the approved hero CSS.
+const cmsHeroStyle = cmsHeroUrl ? `--drb-hero-image:url(${JSON.stringify(cmsHeroUrl)});` : undefined;
+const count = totalCount ?? posts.length;
+const img = (media:unknown) => typeof media === "string" ? media : resolveMediaUrl(media);
+const short = (t:string|undefined|null,n=145)=>t?.slice(0,n) || "";
+const groups = [...new Set(products.flatMap(p=>p.types?.map(x=>x.label)??[]))];
+const serviceGroups = [...new Set(items.flatMap(p=>p.lines?.map(x=>x.label)??[]))];
+const yearOf=(p:PostCardDataProps)=>p.published?.datetime?.slice(0,4)||"Undated";
+const patentYears=[...new Set(posts.map(yearOf))];
+const cleanTag=(s:string)=>s.toLowerCase().replace(/[^\p{L}\p{N}]+/gu,"-").replace(/(^-|-$)/g,"");
+const t = (english:string) => approvedUi(locale, english);
+---
+
+<div class="drb-approved drb-approved-services" data-approved-page="services" data-locale={locale} style={cmsHeroStyle} data-ui-copy={JSON.stringify(approvedUiScriptDictionary(locale))}>
+<a class="skip-link" href="#main">{t("Skip to content")}</a>
+
+<main id="main"><ArchiveHero id="page-title" kicker={t("RF / MM-WAVE ENGINEERING")} title={locale === "en" ? t("Services") : (title && title !== "Services" ? title : t("Services"))} description={t("Research, design and consulting in RF, microwave and wireless technologies.")} ctaLabel={t("View services")} ctaHref="#capabilities" imageUrl={cmsHeroUrl} />
+<section aria-labelledby="overview-title" class="expertise-section shell" id="overview">
+<div class="expertise-top"><div class="expertise-intro"><span class="eyebrow"><span aria-hidden="true" class="short-line"></span> {t("OVERVIEW")}</span><h2 id="overview-title">{t("Our Expertise")}<span class="accent-period">.</span></h2></div><span aria-hidden="true" class="expertise-top-line"></span></div>
+<div class="expertise-grid">
+<article aria-labelledby="overview-copy" class="expertise-chapter">
+<div class="expertise-heading"><span class="expertise-icon"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.55" viewBox="0 0 34 34"><path d="m17 3 13 6.6-13 6.6L4 9.6 17 3Z"></path><path d="m4 16.4 13 6.6 13-6.6"></path><path d="m4 23 13 6.6L30 23"></path></svg></span><div class="expertise-heading-text"><h3 id="overview-copy">{t("Overview")}</h3><span aria-hidden="true" class="expertise-rule"></span></div></div>
+<div class="expertise-copy"><p>{servicesParagraph(locale,0)}</p><p>{servicesParagraph(locale,1)}</p></div>
+</article>
+<article aria-labelledby="custom-rf-copy" class="expertise-chapter">
+<div class="expertise-heading"><span class="expertise-icon"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.7" viewBox="0 0 34 34"><path d="M4 9h26M4 17h26M4 25h26"></path><circle cx="12" cy="9" fill="#101415" r="3"></circle><circle cx="23" cy="17" fill="#101415" r="3"></circle><circle cx="15" cy="25" fill="#101415" r="3"></circle></svg></span><div class="expertise-heading-text"><h3 id="custom-rf-copy">{t("Custom RF Design")}</h3><span aria-hidden="true" class="expertise-rule"></span></div></div>
+<div class="expertise-copy"><p>{servicesParagraph(locale,2)}</p><p>{servicesParagraph(locale,3)}</p></div>
+</article>
+<article aria-labelledby="impact-copy" class="expertise-chapter">
+<div class="expertise-heading"><span class="expertise-icon"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 34 34"><path d="M10 4h14v8c0 7-3.5 11-7 11s-7-4-7-11V4Z"></path><path d="M10 7H5v4c0 4 3 6 6 6M24 7h5v4c0 4-3 6-6 6M17 23v5M11 29h12"></path></svg></span><div class="expertise-heading-text"><h3 id="impact-copy">{t("Proven Business Impact")}</h3><span aria-hidden="true" class="expertise-rule"></span></div></div>
+<div class="expertise-copy"><p>{servicesParagraph(locale,4)}</p><p>{servicesParagraph(locale,5)}</p></div>
+</article>
+</div>
+
+</section>
+<section aria-labelledby="capabilities-title" class="capabilities shell section" id="capabilities"><div class="capabilities-intro"><div class="cap-intro-left"><span class="eyebrow"><span class="short-line"></span> {t("ENGINEERING CAPABILITIES")} <span class="intro-count">{items.length} {t("SERVICES")} / {serviceGroups.length} {t("FIELDS")}</span></span><h2 id="capabilities-title">{t("Specialization.")}</h2></div><p>{t("Explore original engineering services grouped by their CMS specializations. Select a field to explore the engineering work.")}</p></div><div class="capabilities-layout"><aside aria-label={t("Specialization groups")} class="cap-nav"><div class="cap-nav-inner"><span class="cap-label">{t("SPECIALIZATION")}</span><a class="group-link" href="#all-services">{t("ALL SERVICES")}</a>{serviceGroups.map((group,i)=><a class="group-link" href={`#service-${cleanTag(group)}`} data-group={`service-${cleanTag(group)}`}><span class="link-index">{String(i+1).padStart(2,"0")}</span>{group}</a>)}</div></aside><div class="cap-content" id="all-services">{(serviceGroups.length?serviceGroups:[t('Services')]).map((group,g)=><section class="cap-group" id={`service-${cleanTag(group)}`}><header class="cap-group-title"><span class="group-num">{String(g+1).padStart(2,"0")}</span><h3>{group}</h3></header><div class="service-list">{items.filter(item=>!serviceGroups.length || item.lines?.some(x=>x.label===group)).map(item=><a class="service-row" href={item.href}><span class="service-figure">{img(item.image)&&<img src={img(item.image)} alt={item.title} loading="lazy"/>}</span><span class="service-description"><span class="service-name">{item.title}</span><span class="service-lede">{short(item.excerpt,170)}</span></span><span class="row-arrow" aria-hidden="true">↗</span></a>)}</div></section>)}</div></div></section>
+<section aria-labelledby="process-title" class="process-section" id="process"><div class="shell"><div class="process-heading"><div><div class="section-index"><span class="index-line"></span>{t("ENGINEERING PROCESS")}</div><h2 id="process-title">{t("From concept to production.")}</h2></div><p>{t("Six connected stages, from initial proposal through to production support.")}</p></div><picture class="process-art"><img alt={t("Six connected stages, from initial proposal through to production support.")} height="720" loading="lazy" src="/drb-approved/assets/pages/services/images/engineering-process-six-stage.webp" width="1280"/></picture><ol class="process-mobile"><li><span>01</span><strong>{t("Concept Proposal")}</strong></li><li><span>02</span><strong>{t("Simulation & Evaluation")}</strong></li><li><span>03</span><strong>{t("Product Design")}</strong></li><li><span>04</span><strong>{t("Product Prototyping")}</strong></li><li><span>05</span><strong>{t("Testing & Validation")}</strong></li><li><span>06</span><strong>{t("Production Support")}</strong></li></ol></div></section>
+</main>
+
+</div>
+
+
+<style is:global>
+/* The original English infographic contains baked-in lettering: never present it
+ * as if translated. Use the accessible translated process list instead. */
+.drb-approved-services:not([data-locale="en"]) .process-art { display: none !important; }
+.drb-approved-services:not([data-locale="en"]) .process-mobile { display: grid !important; grid-template-columns: repeat(auto-fit,minmax(170px,1fr)); gap: 12px; list-style: none; padding: 18px 0 0; }
+.drb-approved-services:not([data-locale="en"]) .process-mobile li { display:flex; gap:12px; align-items:center; padding:16px; border:1px solid #947640; border-radius:10px; }
+</style>

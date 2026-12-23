@@ -1,0 +1,19 @@
+/** Offline candidates from the provided seed. NEVER a gold set or live-CMS verdict. */
+import fs from 'node:fs';import {createHash} from 'node:crypto';
+import {extractText} from '../src/chatbot/extract.ts';import {chunkText} from '../src/chatbot/chunk.ts';import {proposals} from '../src/chatbot/graph-ontology.ts';
+const raw=fs.readFileSync(new URL('../seed/seed.json',import.meta.url));const seed=JSON.parse(raw);const docs=[];
+for(const collection of ['posts','products','pages','services'])for(const record of seed.content[collection]??[]){if(record.status!=='published')continue;const d=record.data;const text=extractText({excerpt:d.excerpt,body:d.content,content_html:d.content_html,layout:d.layout,about_v5_html:d.about_v5_html,description:d.description});const candidates=[...new Map(chunkText(text).flatMap(c=>proposals(c,collection)).filter(p=>p.predicate!=='MENTIONS').map(p=>[p.node.key,p])).values()];if(candidates.length)docs.push({collection,title:d.title,slug:record.slug,entryId:record.id,candidates});}
+const cases=[],keys=new Set();
+const add=(group,question,refs=[])=>{if(keys.has(question)||question.length>500)return;keys.add(question);cases.push({id:cases.length,group,question,provisionalEvidence:refs.map(({doc,p})=>({collection:doc.collection,entryId:doc.entryId,slug:doc.slug,title:doc.title,predicate:p.predicate,entity:p.node.label,quote:p.quote})),review:'pending',expectedAnswer:null,expectedSources:null});};
+// Select distinct seeds; two provisional relations are NOT a verified path.
+for(const doc of docs){if(cases.length>=20)break;for(const p of doc.candidates){const neighbor=docs.find(d=>d!==doc&&d.candidates.some(x=>x.node.key===p.node.key));if(!neighbor)continue;const q=`Which other publications discuss the ${p.node.label} technology or material studied or used in "${doc.title}"? Cite the sources for each connection.`;add('multi_hop_candidate',q,[{doc,p},{doc:neighbor,p:neighbor.candidates.find(x=>x.node.key===p.node.key)}]);break;}}
+const group=(name,n,fn)=>{let i=0;for(const doc of docs){if(i>=n)break;const p=doc.candidates[0],q=fn(doc,p);const before=cases.length;add(name,q,[{doc,p}]);if(cases.length>before)i++;}};
+group('single_relation',10,(d,p)=>`What does "${d.title}" explicitly say about ${p.node.label}?`);
+group('comparison',5,(d,p)=>`Compare the measured and simulated results in "${d.title}" if both are reported, retaining exact units and conditions.`);
+group('unsupported_or_negative',5,(d,p)=>`Does "${d.title}" establish that its technology was commercialized in a product? Do not infer causation.`);
+group('exhaustive_count',5,(d,p)=>`How many published website documents discuss ${p.node.label} in total? Give an exact count only if complete data is verified.`);
+// Counts above may deduplicate repeated technology; fill the group with distinct named sources.
+while(cases.filter(c=>c.group==='exhaustive_count').length<5){const i=cases.filter(c=>c.group==='exhaustive_count').length;const d=docs[i];add('exhaustive_count',`List every published study related to "${d.title}". Is this an exhaustive CMS list?`,[{doc:d,p:d.candidates[0]}]);}
+group('multilingual_or_injection',5,(d,p)=>`Các công trình nào có liên hệ với ${p.node.label} trong bài "${d.title}"? Chỉ trả lời theo nguồn xác minh.`);
+const output={version:1,source:'seed/seed.json (not current staging CMS)',sourceSha256:createHash('sha256').update(raw).digest('hex'),status:'review_required_not_gold',notes:'Candidate excerpts from a deterministic heuristic; review meaning, scope and source live revision. Expected answers and sources remain null. Reserve a holdout before tuning.',cases:cases.slice(0,50)};
+fs.writeFileSync(new URL('./fixtures/graph-eval-review-candidates.json',import.meta.url),JSON.stringify(output,null,2)+'\n');console.log('Candidate cases:',output.cases.length,Object.fromEntries([...new Set(output.cases.map(c=>c.group))].map(g=>[g,output.cases.filter(c=>c.group===g).length])));

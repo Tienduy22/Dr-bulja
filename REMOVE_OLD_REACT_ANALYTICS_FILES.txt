@@ -1,0 +1,5 @@
+Delete these old files from your project if applying the patch over the previous React Analytics ZIP:
+packages/drbulja-analytics/admin/index.tsx
+packages/drbulja-analytics/admin/analytics.css
+
+Do NOT remove root react/react-dom/@astrojs/react or the existing AutoPost admin React UI: EmDash itself requires them.

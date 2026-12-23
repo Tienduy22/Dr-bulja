@@ -1,0 +1,40 @@
+---
+import { approvedUi, approvedUiScriptDictionary } from "@site/config/approved-ui-copy";
+import { resolveSiteLocale } from "@site/config/locale";
+const locale = resolveSiteLocale(Astro.currentLocale);
+import { resolveMediaUrl } from "@components/media";
+import ArchiveHero from "../../components/page/ArchiveHero.astro";
+import type {PostCardDataProps} from "@components/post";
+import type {PatentSourceMetadata} from "@site/config/patent-registry";
+import type {ProductCardDataProps} from "@components/product";
+interface ServiceItem {title:string;excerpt?:string|null;image?:unknown;href:string;lines?:readonly {label:string;slug:string}[]}
+type PatentRecord = PostCardDataProps & PatentSourceMetadata;
+interface Props { patentRecords?:readonly PatentRecord[]; posts?:readonly PostCardDataProps[]; products?:readonly ProductCardDataProps[]; items?:readonly ServiceItem[]; selectedWorks?:readonly {title:string;href:string;image?:unknown;section?:string;year?:string}[]; services?:readonly ServiceItem[]; editorial?:Record<string,any>; archiveCopy?:Record<string,string>; totalCount?:number; pageSize?:number; labels?:Record<string,string>; allHref?:string; title?:string; summary?:string|null; heroImage?:unknown; editorialHtml?:string|null; editorialFigures?:readonly {key:string;image:unknown}[]; [key:string]:any}
+const {posts=[],patentRecords=[],products=[],items=[],services=[],selectedWorks=[],editorial={},archiveCopy={},labels={},allHref="/",title="",summary="",totalCount,editorialHtml,heroImage}=Astro.props;
+const cmsHeroUrl = resolveMediaUrl(heroImage);
+// Pass the exact media URL from EmDash to the approved hero CSS.
+const cmsHeroStyle = cmsHeroUrl ? `--drb-hero-image:url(${JSON.stringify(cmsHeroUrl)});` : undefined;
+const count = totalCount ?? patentRecords.length;
+const img = (media:unknown) => typeof media === "string" ? media : resolveMediaUrl(media);
+const short = (t:string|undefined|null,n=145)=>t?.slice(0,n) || "";
+const groups = [...new Set(products.flatMap(p=>p.types?.map(x=>x.label)??[]))];
+const serviceGroups = [...new Set(items.flatMap(p=>p.lines?.map(x=>x.label)??[]))];
+const yearOf=(p:PatentRecord)=>p.filedYear;
+const patentYears=[...new Set(patentRecords.map(yearOf))];
+const cleanTag=(s:string)=>s.toLowerCase().replace(/[^\p{L}\p{N}]+/gu,"-").replace(/(^-|-$)/g,"");
+const t = (english:string) => approvedUi(locale, english);
+---
+
+<div class="drb-approved drb-approved-patents" data-approved-page="patents" style={cmsHeroStyle} data-ui-copy={JSON.stringify(approvedUiScriptDictionary(locale))}>
+<a class="skip-link" href="#main">{t("Skip to content")}</a>
+
+<main id="main">
+<ArchiveHero id="patents-title" kicker={t("ARCHIVE")} title={locale === "en" ? t("Patents") : (title && title !== "Patents" ? title : t("Patents"))} description={t("Documented RF, microwave and wireless inventions.")} ctaLabel={t("Explore patents")} ctaHref="#registry" imageUrl={cmsHeroUrl} />
+<section aria-labelledby="registry-heading" class="registry shell" id="registry"><div class="registry-heading"><div><p class="section-eyebrow">{t("PATENT ARCHIVE")}</p><h2 id="registry-heading">{t("The invention registry.")}</h2></div><p class="registry-intro">{t("Browse documented filings, inspect original figures and open each source record. Records are grouped by their original patent filing year.")}</p></div>
+<div class="registry-toolbar"><label class="search-field"><svg aria-hidden="true" fill="none" height="19" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24" width="19"><circle cx="11" cy="11" r="7"></circle><path d="m16 16 5 5"></path></svg><input aria-label={t("Search patent registry")} autocomplete="off" id="patent-search" placeholder={t("Search title or patent number")} type="search"/></label><div class="status-switch" aria-label={t("Original records")}><span class="status-live">{t("Original records")}</span></div><button class="reset-button" id="clear-filters" type="button">{t("Reset")} <span aria-hidden="true">↺</span></button></div>
+<div class="registry-layout"><aside aria-label={t("Filter by filing year")} class="timeline-rail"><div class="rail-inner"><span class="rail-kicker">{t("FILED IN")}</span><button aria-pressed="true" class="year-button active" data-year-filter="all" type="button">{t("All years")}</button>{patentYears.map(year=><button class="year-button" data-year-filter={year} type="button" aria-pressed="false">{year === "Undated" ? t("Undated") : year} <span>{patentRecords.filter(post=>yearOf(post)===year).length}</span></button>)}</div></aside><div class="registry-records"><div class="result-summary"><span id="result-count">{t("Showing")} {patentRecords.length}</span><span>{t("CLICK A RECORD TO VIEW THE DOSSIER")}</span></div><div id="all-groups">{patentYears.map((year,g)=><section class="year-group" data-year-group={year}><div class="year-heading"><h3 id={`year-${year}`}>{year === "Undated" ? t("Undated") : year}</h3><span>{patentRecords.filter(post=>yearOf(post)===year).length} {t("DOSSIERS")}</span><span class="year-line"></span></div>{patentRecords.filter(post=>yearOf(post)===year).map((post,i)=><details class="patent-entry" data-year={year} data-search={`${post.title} ${post.excerpt||''} ${post.publicationNumber || post.patentNumber || ""}`.toLowerCase()} data-status="all"><summary class="patent-summary"><span class="row-index">{String(i+1).padStart(2,"0")}</span><span class="row-main"><span class="row-title">{post.title}</span><span class="row-info">{post.filedDate ? `${t("Filed")} ${post.filedDate}` : t("Filing date unavailable")}</span></span><span class="row-number">{post.recordType ? t(post.recordType) : t("PATENT RECORD")}</span><span class="row-toggle" aria-hidden="true"></span></summary><div class="dossier"><div class="dossier-info"><span class="dossier-eyebrow">{t("ORIGINAL PATENT DOSSIER")}</span><p class="dossier-abstract">{short(post.excerpt,550)}</p><div class="dossier-specs"><div><span>{t("FILED")}</span><strong>{post.filedDate ?? t("Not listed")}</strong></div><div><span>{t("RECORD TYPE")}</span><strong>{post.recordType ? t(post.recordType) : t("Not listed")}</strong></div>{(post.publicationNumber || post.patentNumber) && <div><span>{post.publicationNumber ? t("PUBLICATION NO.") : t("PATENT NO.")}</span><strong>{post.publicationNumber ?? post.patentNumber}</strong></div>}</div><div class="source-links"><a class="source-link" href={post.href}>{t("VIEW COMPLETE ORIGINAL RECORD ↗")}</a></div></div><div class="dossier-figure">{img(post.featuredImage)&&<div class="figure-mat"><button class="figure-button" type="button" data-src={img(post.featuredImage)} data-alt={post.title} aria-label={`${t("View original patent figure:")} ${post.title}`}><img src={img(post.featuredImage)} alt={post.title} loading="lazy" /></button><p class="figure-error" hidden>{t("Source figure unavailable.")}</p></div>}</div></div></details>)}</section>)}</div><p class="empty-state" hidden="" id="empty-state">{t("No matching filings. Try a different title, number or record type.")}</p><button class="load-more" id="show-more" type="button">{t("Show more patent records")} <span aria-hidden="true">↓</span></button></div></div>
+</section></main>
+
+<dialog aria-label={t("View original patent figure")} id="figure-dialog"><div class="dialog-head"><span>{t("ORIGINAL PATENT FIGURE")}</span><button aria-label={t("Close figure viewer")} id="dialog-close" type="button">✕</button></div><div class="dialog-media"><img alt="" id="dialog-image"/></div><div class="dialog-bottom"><p id="dialog-caption"></p><div class="zoom-controls"><button aria-label={t("Zoom out")} id="zoom-out" type="button">−</button><output id="zoom-level">100%</output><button aria-label={t("Zoom in")} id="zoom-in" type="button">+</button><button id="zoom-reset" type="button">{t("Reset")}</button></div></div></dialog>
+</div>
+

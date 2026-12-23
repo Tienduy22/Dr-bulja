@@ -1,0 +1,53 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+type FlowElement = "div" | "ul" | "ol";
+type LayoutGap = "none" | "sm" | "md" | "lg";
+type StackAlign = "stretch" | "start" | "center" | "end";
+
+interface Props extends HTMLAttributes<"div"> {
+  /** Phần tử HTML gốc. Mặc định: "div". */
+  as?: FlowElement;
+  /** Khoảng cách giữa các child. Mặc định: "md". */
+  gap?: LayoutGap;
+  /** Căn child theo trục ngang. Mặc định: "stretch". */
+  align?: StackAlign;
+}
+
+const {
+  as: Tag = "div",
+  gap = "md",
+  align = "stretch",
+  class: className,
+  ...rest
+} = Astro.props;
+---
+
+<Tag
+  class:list={["stack", className]}
+  data-gap={gap}
+  data-align={align}
+  {...rest}
+>
+  <slot />
+</Tag>
+
+<style>
+  @layer components {
+    .stack {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .stack[data-gap="none"] { gap: 0; }
+    .stack[data-gap="sm"] { gap: var(--layout-gap-sm, var(--spacing-4)); }
+    .stack[data-gap="md"] { gap: var(--layout-gap-md, var(--spacing-8)); }
+    .stack[data-gap="lg"] { gap: var(--layout-gap-lg, var(--spacing-12)); }
+
+    .stack[data-align="stretch"] { align-items: stretch; }
+    .stack[data-align="start"] { align-items: flex-start; }
+    .stack[data-align="center"] { align-items: center; }
+    .stack[data-align="end"] { align-items: flex-end; }
+  }
+</style>

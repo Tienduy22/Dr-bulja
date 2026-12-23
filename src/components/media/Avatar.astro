@@ -1,0 +1,19 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { resolveMediaUrl } from "./media-url";
+
+interface Props extends Omit<HTMLAttributes<"img">, "src"> {
+	mediaId: string;
+}
+
+const {
+	mediaId,
+	alt = "",
+	class: className,
+	...rest
+} = Astro.props;
+
+const src = resolveMediaUrl({ id: mediaId });
+---
+
+{src && <img src={src} alt={alt} class={className} {...rest} />}

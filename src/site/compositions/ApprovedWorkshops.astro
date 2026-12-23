@@ -1,0 +1,73 @@
+---
+import { approvedUi, approvedUiScriptDictionary } from "@site/config/approved-ui-copy";
+import { resolveSiteLocale } from "@site/config/locale";
+const locale = resolveSiteLocale(Astro.currentLocale);
+import { resolveMediaUrl } from "@components/media";
+import ArchiveHero from "../../components/page/ArchiveHero.astro";
+import type {PostCardDataProps} from "@components/post";
+import type {ProductCardDataProps} from "@components/product";
+interface ServiceItem {title:string;excerpt?:string|null;image?:unknown;href:string;lines?:readonly {label:string;slug:string}[]}
+interface Props { posts?:readonly PostCardDataProps[]; products?:readonly ProductCardDataProps[]; items?:readonly ServiceItem[]; selectedWorks?:readonly {title:string;href:string;image?:unknown;section?:string;year?:string}[]; services?:readonly ServiceItem[]; editorial?:Record<string,any>; archiveCopy?:Record<string,string>; totalCount?:number; pageSize?:number; labels?:Record<string,string>; allHref?:string; title?:string; summary?:string|null; heroImage?:unknown; editorialHtml?:string|null; editorialFigures?:readonly {key:string;image:unknown}[]; [key:string]:any}
+const {posts=[],products=[],items=[],services=[],selectedWorks=[],editorial={},archiveCopy={},labels={},allHref="/",title="",summary="",totalCount,editorialHtml,heroImage}=Astro.props;
+const cmsHeroUrl = resolveMediaUrl(heroImage);
+// Pass the exact media URL from EmDash to the approved hero CSS.
+const cmsHeroStyle = cmsHeroUrl ? `--drb-hero-image:url(${JSON.stringify(cmsHeroUrl)});` : undefined;
+const count = totalCount ?? posts.length;
+const img = (media:unknown) => typeof media === "string" ? media : resolveMediaUrl(media);
+const short = (t:string|undefined|null,n=145)=>t?.slice(0,n) || "";
+const groups = [...new Set(products.flatMap(p=>p.types?.map(x=>x.label)??[]))];
+const serviceGroups = [...new Set(items.flatMap(p=>p.lines?.map(x=>x.label)??[]))];
+const yearOf=(p:PostCardDataProps)=>p.published?.datetime?.slice(0,4)||"Undated";
+const patentYears=[...new Set(posts.map(yearOf))];
+const cleanTag=(s:string)=>s.toLowerCase().replace(/[^\p{L}\p{N}]+/gu,"-").replace(/(^-|-$)/g,"");
+const t = (english:string) => approvedUi(locale, english);
+---
+
+<div class="drb-approved drb-approved-workshops" data-approved-page="workshops" style={cmsHeroStyle} data-ui-copy={JSON.stringify(approvedUiScriptDictionary(locale))}>
+<a class="skip-link" href="#main">{t("Skip to content")}</a>
+
+<main id="main">
+<ArchiveHero id="hero-title" kicker={t("ARCHIVE / KNOWLEDGE SERIES")} title={locale === "en" ? t("Workshops") : (title && title !== "Workshops" ? title : t("Workshops"))} description={t("Technical workshops and practical insights in RF, microwave and wireless engineering.")} ctaLabel={t("Explore workshops")} ctaHref="#studio" imageUrl={cmsHeroUrl} />
+<section aria-labelledby="studio-title" class="studio-section" id="studio">
+<div class="shell">
+<div class="section-top"><span class="index-label"><i aria-hidden="true"></i> {t("WORKSHOP LIBRARY")}</span><span class="section-index">{totalCount ?? posts.length} {t("ORIGINAL SESSIONS")}</span></div>
+<div class="studio-head"><h2 id="studio-title">{t("Explore the workshops.")}</h2><p>{t("Choose a topic to preview its original figure, read a short introduction and open the full workshop.")}</p></div>
+<div class="studio-layout">
+<div class="session-panel">
+<div class="session-panel-top"><span>{t("SELECT A TOPIC")}</span><span>01 — {posts.length}</span></div>
+<div class="session-tabs" role="tablist" aria-orientation="vertical" aria-label={t("Workshop sessions")}>{posts.map((post,i)=><button type="button" class="session-tab" role="tab" id={`session-tab-${i}`} aria-controls="session-view" aria-selected={i===0?'true':'false'} tabindex={i===0?'0':'-1'} data-index={i} data-work-title={post.title} data-work-date={post.published?.datetime?.slice(0,10)||""} data-work-desc={short(post.excerpt,500)} data-work-url={post.href} data-work-image={img(post.featuredImage) || ''}><span class="session-num">{String(i+1).padStart(2,"0")}</span><span class="session-tab-body"><strong>{post.title}</strong><small>{post.categories?.[0]?.label||t("WORKSHOP")}</small></span><span class="tab-arrow" aria-hidden="true">↗</span></button>)}</div>
+<div class="session-panel-foot"><span aria-hidden="true" class="presence-dot"></span> {t("ORIGINAL TECHNICAL MATERIAL")}</div>
+</div>
+<article aria-labelledby="session-tab-0" class="stage" id="session-view" role="tabpanel" tabindex="0">
+<div class="stage-top"><span id="stage-eyebrow">{t("SESSION 01")} <span class="stage-slash">/</span> {t("RF DEVICES")}</span><span id="stage-date">{posts[0]?.published?.datetime?.slice(0,10)}</span></div>
+<div class="stage-content"><h3 id="stage-title" data-session-title>{posts[0]?.title}</h3><p id="stage-description" data-session-description>{short(posts[0]?.excerpt,500)}</p></div>
+<figure class="stage-figure" id="stage-figure">
+<button aria-label={t("Expand original workshop figure")} class="figure-expand" data-open-figure="stage" type="button"><span aria-hidden="true">⤢</span><span>{t("VIEW FIGURE")}</span></button>
+<img id="stage-image" src={img(posts[0]?.featuredImage)} alt={posts[0]?.title||t("Original workshop image")} loading="lazy" hidden={!img(posts[0]?.featuredImage)} />
+<div class="image-unavailable" hidden="" id="stage-unavailable">
+<span class="unavailable-symbol">⌁</span><strong>{t("Original figure is not available in this preview.")}</strong><span>{t("The article and source image are preserved at drbulja.com.")}</span><a href={posts[0]?.href||"/workshops/"} id="unavailable-link" rel="noopener noreferrer" target="_blank">{t("Open the original article ↗")}</a>
+</div>
+</figure>
+<div class="figure-meta"><span id="stage-caption">{posts[0]?.title}</span><span>{t("UNALTERED SOURCE FIGURE")}</span></div>
+<div class="stage-actions"><a class="solid-link" href={posts[0]?.href||"/workshops/"} id="stage-link" rel="noopener noreferrer" target="_blank">{t("Read original workshop")} <span aria-hidden="true">↗</span></a><span class="stage-author">Dr. Senad Bulja</span></div>
+</article>
+</div>
+</div>
+</section>
+<section aria-labelledby="practice-title" class="practice shell" id="engineering-in-practice">
+<div class="section-top"><span class="index-label"><i aria-hidden="true"></i> {t("ENGINEERING IN PRACTICE")}</span></div>
+<div class="practice-head">
+<div><h2 id="practice-title">{t("From design to measurement.")}</h2><p class="practice-description">{t("Original workshop records and their available scientific figures.")}</p></div>
+<a class="underlined-link" href={posts[0]?.href||"/workshops/"} rel="noopener noreferrer" target="_blank">{t("Read original workshop")} <span aria-hidden="true">↗</span></a>
+</div>
+<div class="process-grid">{posts.slice(0,3).map((post,i)=><figure class="process-step"><a class="process-image" href={post.href}>{img(post.featuredImage) && <img src={img(post.featuredImage)} alt={post.title} loading="lazy" />}</a><figcaption class="process-title">{post.title}</figcaption></figure>)}</div>
+</section>
+</main>
+
+<dialog aria-label={t("Original scientific figure viewer")} class="figure-dialog" id="figure-dialog">
+<div class="dialog-head"><span>{t("DR BULJA / ORIGINAL FIGURE VIEWER")}</span><button aria-label={t("Close figure viewer")} id="dialog-close" type="button">✕</button></div>
+<div class="dialog-image-viewport"><img alt="Original scientific figure enlarged" id="dialog-image"/></div>
+<div class="dialog-footer"><p id="dialog-caption">{t("Original scientific figure")}</p><div class="zoom-tools"><button aria-label={t("Zoom out")} id="zoom-out" type="button">−</button><button aria-label={t("Reset zoom")} id="zoom-reset" type="button">100%</button><button aria-label={t("Zoom in")} id="zoom-in" type="button">+</button></div></div>
+</dialog>
+</div>
+

@@ -1,0 +1,224 @@
+---
+interface Props {
+  id: string;
+  kicker: string;
+  title: string;
+  description: string;
+  ctaLabel: string;
+  ctaHref: string;
+  imageUrl?: string | null;
+}
+
+const { id, kicker, title, description, ctaLabel, ctaHref, imageUrl } = Astro.props;
+const heroStyle = imageUrl
+  ? `--archive-hero-image:url(${JSON.stringify(imageUrl)});`
+  : undefined;
+---
+
+<div class="archive-hero-shell">
+  <section class="archive-hero" aria-labelledby={id} style={heroStyle}>
+    <div class="archive-hero__copy">
+      <div class="archive-hero__kicker">
+        <span class="archive-hero__rule" aria-hidden="true"></span>
+        {kicker}
+      </div>
+      <h1 id={id}>{title}<span>.</span></h1>
+      <p>{description}</p>
+      <a href={ctaHref}>{ctaLabel} <span aria-hidden="true">↗</span></a>
+    </div>
+    <div class="archive-hero__visual" aria-hidden="true"></div>
+  </section>
+</div>
+
+<style>
+  .archive-hero-shell {
+    width: min(calc(100% - 48px), 1716px);
+    margin-inline: auto;
+    padding-top: 22px;
+  }
+
+  .archive-hero {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    grid-template-columns: 43% 57%;
+    min-height: clamp(440px, 34vw, 620px);
+    overflow: hidden;
+    color: #f5f3ec;
+    background-color: #080d0e;
+    background-image:
+      linear-gradient(90deg, rgba(4, 8, 9, .96) 0%, rgba(4, 8, 9, .78) 34%, rgba(4, 8, 9, .18) 58%, transparent 76%),
+      var(--archive-hero-image, none);
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+    border-inline: 1px solid rgba(248, 158, 55, .48);
+    border-block: 0;
+    border-radius: 18px;
+    box-shadow: 0 15px 48px rgba(0, 0, 0, .2);
+  }
+
+  .archive-hero__copy {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    padding: clamp(42px, 5vw, 78px) 0 clamp(44px, 5vw, 78px) clamp(42px, 4.6vw, 78px);
+  }
+
+  .archive-hero__kicker {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 28px;
+    color: #f6a43e;
+    font-size: 11px;
+    font-weight: 780;
+    line-height: 1.4;
+    letter-spacing: .15em;
+    text-transform: uppercase;
+  }
+
+  .archive-hero__rule {
+    display: inline-block;
+    width: 34px;
+    height: 2px;
+    flex: 0 0 auto;
+    background: #f6a43e;
+  }
+
+  h1 {
+    margin: 0 0 25px;
+    color: #f5f3ec;
+    font-size: clamp(54px, 5.35vw, 96px);
+    font-weight: 850;
+    line-height: 1.02;
+    letter-spacing: -.055em;
+  }
+
+  h1 span {
+    color: #ffae4d;
+  }
+
+  p {
+    max-width: 520px;
+    margin: 0 0 30px;
+    color: #f0ece6;
+    font-size: clamp(15px, 1.25vw, 18px);
+    font-weight: 430;
+    line-height: 1.58;
+  }
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    gap: 20px;
+    padding-bottom: 9px;
+    border-bottom: 1px solid currentColor;
+    color: #f8a748;
+    font-size: 13px;
+    font-weight: 780;
+    text-decoration: none;
+    transition: color .16s, border-color .16s;
+  }
+
+  a:hover {
+    color: #ffce94;
+  }
+
+  a:focus-visible {
+    outline: 2px solid #ffbe70;
+    outline-offset: 5px;
+  }
+
+  .archive-hero__visual {
+    min-width: 0;
+  }
+
+  @media (max-width: 1050px) {
+    .archive-hero {
+      grid-template-columns: 48% 52%;
+      min-height: 440px;
+    }
+
+    .archive-hero__copy {
+      padding-left: 36px;
+    }
+
+    h1 {
+      font-size: clamp(50px, 7vw, 72px);
+    }
+  }
+
+  @media (max-width: 760px) {
+    .archive-hero-shell {
+      width: calc(100% - 32px);
+      padding-top: 14px;
+    }
+
+    .archive-hero {
+      display: flex;
+      min-height: 390px;
+      flex-direction: column;
+      background-image:
+        linear-gradient(90deg, rgba(4, 8, 9, .96) 0%, rgba(4, 8, 9, .82) 52%, rgba(4, 8, 9, .28) 100%),
+        var(--archive-hero-image, none);
+      background-position: 64% center;
+      border-radius: 13px;
+    }
+
+    .archive-hero__copy {
+      min-height: 390px;
+      padding: 34px 26px;
+    }
+
+    .archive-hero__kicker {
+      margin-bottom: 20px;
+      font-size: 10px;
+      letter-spacing: .12em;
+    }
+
+    h1 {
+      margin-bottom: 18px;
+      font-size: clamp(48px, 12vw, 68px);
+    }
+
+    p {
+      max-width: 390px;
+      margin-bottom: 24px;
+      font-size: 14px;
+    }
+
+    .archive-hero__visual {
+      display: none;
+    }
+  }
+
+  @media (max-width: 420px) {
+    .archive-hero-shell {
+      width: calc(100% - 24px);
+    }
+
+    .archive-hero,
+    .archive-hero__copy {
+      min-height: 360px;
+    }
+
+    .archive-hero__copy {
+      padding: 29px 21px;
+    }
+
+    h1 {
+      font-size: 50px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    a {
+      transition: none;
+    }
+  }
+</style>

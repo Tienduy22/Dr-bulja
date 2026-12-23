@@ -1,0 +1,1846 @@
+{
+  "version": 1,
+  "description": "WordPress orphan media sources, imported directly into EmDash Media Library after initial Admin bootstrap; not a CMS collection. Four archival formula transcriptions remain here for provenance.",
+  "items": [
+    {
+      "source_id": "wp-media-16-d4578b78664b",
+      "drive_id": "1X4mc_U5xMeCGFHCosk0Y73y65u1pq-kc",
+      "url": "https://drive.google.com/uc?export=download&id=1X4mc_U5xMeCGFHCosk0Y73y65u1pq-kc",
+      "filename": "figure-1.jpg",
+      "source_wp_attachment_id": 16,
+      "source_wp_path": "wp-content/uploads/2022/12/figure-1.jpg",
+      "source_sha256": "1efec9e63fb9c7798f926ecb4a28fb0cbbed8e5e12127006554665ea100ad717",
+      "source_size_bytes": 37696
+    },
+    {
+      "source_id": "wp-media-25-6215fb0efcbe",
+      "drive_id": "18SUGL4E8aWYU-GDuFzQwI8-UV5rJeq64",
+      "url": "https://drive.google.com/uc?export=download&id=18SUGL4E8aWYU-GDuFzQwI8-UV5rJeq64",
+      "filename": "figure-10.jpg",
+      "source_wp_attachment_id": 25,
+      "source_wp_path": "wp-content/uploads/2022/12/figure-10.jpg",
+      "source_sha256": "805a17e2b1da68b2de58a7f2852ac9d4b940a002f9f63e403ab8042df4c628dc",
+      "source_size_bytes": 35022
+    },
+    {
+      "source_id": "wp-media-26-62ec7ad84432",
+      "drive_id": "1yYfVrEf70Li-0DfzxMc4YHWwxbyJg4IO",
+      "url": "https://drive.google.com/uc?export=download&id=1yYfVrEf70Li-0DfzxMc4YHWwxbyJg4IO",
+      "filename": "figure-11.jpg",
+      "source_wp_attachment_id": 26,
+      "source_wp_path": "wp-content/uploads/2022/12/figure-11.jpg",
+      "source_sha256": "08d1bbe4308ea6be754298e97f0120d540ffb29968c3996e03b63848530a3886",
+      "source_size_bytes": 66077
+    },
+    {
+      "source_id": "wp-media-27-410d96161f94",
+      "drive_id": "1tjVwrufeMIZml7LY5HFWGCTqFG-NQPls",
+      "url": "https://drive.google.com/uc?export=download&id=1tjVwrufeMIZml7LY5HFWGCTqFG-NQPls",
+      "filename": "figure-12.jpg",
+      "source_wp_attachment_id": 27,
+      "source_wp_path": "wp-content/uploads/2022/12/figure-12.jpg",
+      "source_sha256": "07dbc736e55e59549f9a1dc8537e1e69697824cf5ffe36fa239a93133c7d802b",
+      "source_size_bytes": 69084
+    },
+    {
+      "source_id": "wp-media-28-1f15c7eef86d",
+      "drive_id": "1ZAxai9utuyM1BX6lzY7x8lvXXDzG8baw",
+      "url": "https://drive.google.com/uc?export=download&id=1ZAxai9utuyM1BX6lzY7x8lvXXDzG8baw",
+      "filename": "figure-13.jpg",
+      "source_wp_attachment_id": 28,
+      "source_wp_path": "wp-content/uploads/2022/12/figure-13.jpg",
+      "source_sha256": "32df7e5cc5b1358da266fc760b920c56644869cfb117930539c1a03f7b9069cf",
+      "source_size_bytes": 46461
+    },
+    {
+      "source_id": "wp-media-29-a344c68122dc",
+      "drive_id": "15JusBMHo_SEvnQSaRHw_C2MXnykM-uXD",
+      "url": "https://drive.google.com/uc?export=download&id=15JusBMHo_SEvnQSaRHw_C2MXnykM-uXD",
+      "filename": "figure-14.jpg",
+      "source_wp_attachment_id": 29,
+      "source_wp_path": "wp-content/uploads/2022/12/figure-14.jpg",
+      "source_sha256": "3f1ffd27a97ed781651d1f8b4cd3e45d4c7556d62931f2772b443c87718347aa",
+      "source_size_bytes": 50909
+    },
+    {
+      "source_id": "wp-media-30-81224f6b5154",
+      "drive_id": "1AnWeBOk2ADdiAkRFAdQJPKH7yjO4WhY8",
+      "url": "https://drive.google.com/uc?export=download&id=1AnWeBOk2ADdiAkRFAdQJPKH7yjO4WhY8",
+      "filename": "figure-15.jpg",
+      "source_wp_attachment_id": 30,
+      "source_wp_path": "wp-content/uploads/2022/12/figure-15.jpg",
+      "source_sha256": "17a3976fcb5c2db97b3bb275aeab24f012dc0062fb47995ee32ed5ce119a35c4",
+      "source_size_bytes": 49732
+    },
+    {
+      "source_id": "wp-media-31-1c6117415bb4",
+      "drive_id": "1tFlKtutbMdtj584B4cDg7hRMj4xfQIZR",
+      "url": "https://drive.google.com/uc?export=download&id=1tFlKtutbMdtj584B4cDg7hRMj4xfQIZR",
+      "filename": "figure-16.jpg",
+      "source_wp_attachment_id": 31,
+      "source_wp_path": "wp-content/uploads/2022/12/figure-16.jpg",
+      "source_sha256": "e3eebe294566b63915188492a3bab9e6d64706422ff0e510e44960020f5b9bfd",
+      "source_size_bytes": 55109
+    },
+    {
+      "source_id": "wp-media-32-68088de7f73c",
+      "drive_id": "1QOVg9X4um_N-q_yE_L5Z36oOufdxP4yX",
+      "url": "https://drive.google.com/uc?export=download&id=1QOVg9X4um_N-q_yE_L5Z36oOufdxP4yX",
+      "filename": "figure-17.jpg",
+      "source_wp_attachment_id": 32,
+      "source_wp_path": "wp-content/uploads/2022/12/figure-17.jpg",
+      "source_sha256": "812c05d6fb2fc74afd960ab2b62b6552886d3c926c38f615e65d7c699e31fb5d",
+      "source_size_bytes": 50385
+    },
+    {
+      "source_id": "wp-media-33-8e31562ad527",
+      "drive_id": "1vw3hM_uoCF4AUWeOS5ZuqvU1jf3GFWB-",
+      "url": "https://drive.google.com/uc?export=download&id=1vw3hM_uoCF4AUWeOS5ZuqvU1jf3GFWB-",
+      "filename": "figure-18.jpg",
+      "source_wp_attachment_id": 33,
+      "source_wp_path": "wp-content/uploads/2022/12/figure-18.jpg",
+      "source_sha256": "e4c383f994a1d44106d8024359977873625009defd971022695fde775333299f",
+      "source_size_bytes": 51881
+    },
+    {
+      "source_id": "wp-media-34-314d6636b0c9",
+      "drive_id": "1oV6AFUdSQ4P56jzmPLIvWL_RXKayaOGG",
+      "url": "https://drive.google.com/uc?export=download&id=1oV6AFUdSQ4P56jzmPLIvWL_RXKayaOGG",
+      "filename": "figure-19.jpg",
+      "source_wp_attachment_id": 34,
+      "source_wp_path": "wp-content/uploads/2022/12/figure-19.jpg",
+      "source_sha256": "505fab9e2477425491daed0766ba5d326c8daddb615dfa218ed9cfc841ebdeeb",
+      "source_size_bytes": 44291
+    },
+    {
+      "source_id": "wp-media-35-11eea842ee18",
+      "drive_id": "1qYLiaQv8ix0ME1fA8Yfb4KBmeET83L6T",
+      "url": "https://drive.google.com/uc?export=download&id=1qYLiaQv8ix0ME1fA8Yfb4KBmeET83L6T",
+      "filename": "figure-20.jpg",
+      "source_wp_attachment_id": 35,
+      "source_wp_path": "wp-content/uploads/2022/12/figure-20.jpg",
+      "source_sha256": "da6fb32a01a44e42e3ed28c4b43c3e6587acad9ebe5f6c7b63d2838f42501055",
+      "source_size_bytes": 67253
+    },
+    {
+      "source_id": "wp-media-36-1e374cf3a38a",
+      "drive_id": "1qx0oQGF0BNbsFw8e9WYcUKg1hFqi7drV",
+      "url": "https://drive.google.com/uc?export=download&id=1qx0oQGF0BNbsFw8e9WYcUKg1hFqi7drV",
+      "filename": "figure-21.jpg",
+      "source_wp_attachment_id": 36,
+      "source_wp_path": "wp-content/uploads/2022/12/figure-21.jpg",
+      "source_sha256": "650e588b3f82696014f1ed1a20586e83e2a090059260e4a18e49986c6ace69af",
+      "source_size_bytes": 41236
+    },
+    {
+      "source_id": "wp-media-37-2ca8b2da666e",
+      "drive_id": "1fmwQrJtcB6bC-asEobS9TfQCsfa0f2uk",
+      "url": "https://drive.google.com/uc?export=download&id=1fmwQrJtcB6bC-asEobS9TfQCsfa0f2uk",
+      "filename": "figure-22.jpg",
+      "source_wp_attachment_id": 37,
+      "source_wp_path": "wp-content/uploads/2022/12/figure-22.jpg",
+      "source_sha256": "d7b0c2ad72ded4cc0f1091de5cc51bbeedf7d261174a7dd3a72761b1db548f22",
+      "source_size_bytes": 70999
+    },
+    {
+      "source_id": "wp-media-18-9b967661a849",
+      "drive_id": "14XHuJyzPAS8fYwU7bT0B8ND-PYKuHArp",
+      "url": "https://drive.google.com/uc?export=download&id=14XHuJyzPAS8fYwU7bT0B8ND-PYKuHArp",
+      "filename": "figure-3.jpg",
+      "source_wp_attachment_id": 18,
+      "source_wp_path": "wp-content/uploads/2022/12/figure-3.jpg",
+      "source_sha256": "04fa9b8a1c9c436ab1fa8c2bb9f325be0f31e20ee621bb787095cab20b4074e6",
+      "source_size_bytes": 105243
+    },
+    {
+      "source_id": "wp-media-19-6708ef3115c4",
+      "drive_id": "1MljIipefYlFDK5Q-hn7sEo2LimGBdsHz",
+      "url": "https://drive.google.com/uc?export=download&id=1MljIipefYlFDK5Q-hn7sEo2LimGBdsHz",
+      "filename": "figure-4.jpg",
+      "source_wp_attachment_id": 19,
+      "source_wp_path": "wp-content/uploads/2022/12/figure-4.jpg",
+      "source_sha256": "997ab0aded5e08d3eb2953b9294187516fbe1b63dc58c0ab40b2ca118b2ee4bf",
+      "source_size_bytes": 194405
+    },
+    {
+      "source_id": "wp-media-20-103f4d46ed21",
+      "drive_id": "1op7HteFii2PuHmD5q8jI5MGvS_brYTck",
+      "url": "https://drive.google.com/uc?export=download&id=1op7HteFii2PuHmD5q8jI5MGvS_brYTck",
+      "filename": "figure-5.jpg",
+      "source_wp_attachment_id": 20,
+      "source_wp_path": "wp-content/uploads/2022/12/figure-5.jpg",
+      "source_sha256": "d1652e316397c427510d04f6fbb2bd2904f55385b12cea3d25e0a604269f0c96",
+      "source_size_bytes": 18393
+    },
+    {
+      "source_id": "wp-media-21-c6297a3fa81e",
+      "drive_id": "1YS5IGlssJBNZAUk4P598aZ8Nbjwzmk4M",
+      "url": "https://drive.google.com/uc?export=download&id=1YS5IGlssJBNZAUk4P598aZ8Nbjwzmk4M",
+      "filename": "figure-6.jpg",
+      "source_wp_attachment_id": 21,
+      "source_wp_path": "wp-content/uploads/2022/12/figure-6.jpg",
+      "source_sha256": "7de45ac59a7da8c330b67c204993da71aee854d3a2d46ec00c151577aae17611",
+      "source_size_bytes": 122690
+    },
+    {
+      "source_id": "wp-media-22-121c83730f21",
+      "drive_id": "1gAWBL0a-3PkNfaQ-qv2WyOIqS9qS6ATw",
+      "url": "https://drive.google.com/uc?export=download&id=1gAWBL0a-3PkNfaQ-qv2WyOIqS9qS6ATw",
+      "filename": "figure-7.jpg",
+      "source_wp_attachment_id": 22,
+      "source_wp_path": "wp-content/uploads/2022/12/figure-7.jpg",
+      "source_sha256": "8b6fa4b269fb3cfcf85c8e45c0fc434a320fd83af8d6355334f4e7c17e6a76f7",
+      "source_size_bytes": 126681
+    },
+    {
+      "source_id": "wp-media-23-d97f39a859f7",
+      "drive_id": "1TJfNO5uBdCC9rw5lMz7Byj9xZ6n9mxwH",
+      "url": "https://drive.google.com/uc?export=download&id=1TJfNO5uBdCC9rw5lMz7Byj9xZ6n9mxwH",
+      "filename": "figure-8.jpg",
+      "source_wp_attachment_id": 23,
+      "source_wp_path": "wp-content/uploads/2022/12/figure-8.jpg",
+      "source_sha256": "695c9c7d00ac2a12e837cbf798d95a4d7cd3cf65167fb3076f613eb407deec8a",
+      "source_size_bytes": 81377
+    },
+    {
+      "source_id": "wp-media-24-d079a9aa5362",
+      "drive_id": "1W01HCn8BNE0Pd5C1KXHzdgEH7jwV0mi6",
+      "url": "https://drive.google.com/uc?export=download&id=1W01HCn8BNE0Pd5C1KXHzdgEH7jwV0mi6",
+      "filename": "figure-9.jpg",
+      "source_wp_attachment_id": 24,
+      "source_wp_path": "wp-content/uploads/2022/12/figure-9.jpg",
+      "source_sha256": "dc8c5dc51c583d4977b8c9a69983f2df5c84019b153c688186c652adeae22190",
+      "source_size_bytes": 61150
+    },
+    {
+      "source_id": "wp-media-284-bd8eb5fd54b3",
+      "drive_id": "1gj3MCb7cDPs6GGqefYh1PYQcgvhgTCwy",
+      "url": "https://drive.google.com/uc?export=download&id=1gj3MCb7cDPs6GGqefYh1PYQcgvhgTCwy",
+      "filename": "115.jpg",
+      "source_wp_attachment_id": 284,
+      "source_wp_path": "wp-content/uploads/2023/01/115.jpg",
+      "source_sha256": "62d427b9f50ba4b3a71f9133b1d99fd3906999be55c783058e53e9b590b7ff53",
+      "source_size_bytes": 24966
+    },
+    {
+      "source_id": "wp-media-607-c6931114bdb4",
+      "drive_id": "1__Xvkx6Zoli63YRcObqtW1FxdqY0PJZ6",
+      "url": "https://drive.google.com/uc?export=download&id=1__Xvkx6Zoli63YRcObqtW1FxdqY0PJZ6",
+      "filename": "12-1.jpg",
+      "source_wp_attachment_id": 607,
+      "source_wp_path": "wp-content/uploads/2023/01/12-1.jpg",
+      "source_sha256": "b5fd5d56ccc60bf2ec3dab67d020f88e616ff75511710649244f55b1744d5260",
+      "source_size_bytes": 123891
+    },
+    {
+      "source_id": "wp-media-190-d797465c440f",
+      "drive_id": "1IYQz7CuKJC6qtv4iReF0jxGmR27TndtV",
+      "url": "https://drive.google.com/uc?export=download&id=1IYQz7CuKJC6qtv4iReF0jxGmR27TndtV",
+      "filename": "14.jpg",
+      "source_wp_attachment_id": 190,
+      "source_wp_path": "wp-content/uploads/2023/01/14.jpg",
+      "source_sha256": "4caa2d6c215e3fd68ff6a974d12a07be3496128f6e8a4e90847c3b72660b1a23",
+      "source_size_bytes": 41763
+    },
+    {
+      "source_id": "wp-media-592-21a9886f6e99",
+      "drive_id": "103T35bGRZ7Aj4HMBHPqA78q5-02aMTYx",
+      "url": "https://drive.google.com/uc?export=download&id=103T35bGRZ7Aj4HMBHPqA78q5-02aMTYx",
+      "filename": "27.jpg",
+      "source_wp_attachment_id": 592,
+      "source_wp_path": "wp-content/uploads/2023/01/27.jpg",
+      "source_sha256": "bcc63fc60644df4569c765908a2ea460864d4f298c0223de9cd21ffea5ff05b9",
+      "source_size_bytes": 55883
+    },
+    {
+      "source_id": "wp-media-138-72c3327bd59b",
+      "drive_id": "1gr_mEDHoYxQkT_6VtXBAdKu7nMyZPq7h",
+      "url": "https://drive.google.com/uc?export=download&id=1gr_mEDHoYxQkT_6VtXBAdKu7nMyZPq7h",
+      "filename": "a.jpg",
+      "source_wp_attachment_id": 138,
+      "source_wp_path": "wp-content/uploads/2023/01/a.jpg",
+      "source_sha256": "798bee105ceca63b9fee8405b6810d8e57de14237025b350bc7beba855ce2725",
+      "source_size_bytes": 32015
+    },
+    {
+      "source_id": "wp-media-61-4588c407c18f",
+      "drive_id": "1vP0ckBumTiIvd1AzM1b4MA-v01kzwq8E",
+      "url": "https://drive.google.com/uc?export=download&id=1vP0ckBumTiIvd1AzM1b4MA-v01kzwq8E",
+      "filename": "a1.jpg",
+      "source_wp_attachment_id": 61,
+      "source_wp_path": "wp-content/uploads/2023/01/a1.jpg",
+      "source_sha256": "e7b4d25ab39646336c0b3d586452d3a5bfca552ff5a17e0e9cb2770ebed02eac",
+      "source_size_bytes": 11228
+    },
+    {
+      "source_id": "wp-media-62-f704181d7742",
+      "drive_id": "1UVOfV2eeEJvFX_q5XqUOlBbZxT2x9sJM",
+      "url": "https://drive.google.com/uc?export=download&id=1UVOfV2eeEJvFX_q5XqUOlBbZxT2x9sJM",
+      "filename": "a2.jpg",
+      "source_wp_attachment_id": 62,
+      "source_wp_path": "wp-content/uploads/2023/01/a2.jpg",
+      "source_sha256": "fee13a614bb6b33d8ad5a977894afe6bb870b9301beb91fc8813a20d316ae263",
+      "source_size_bytes": 9443
+    },
+    {
+      "source_id": "wp-media-63-653b28f257b9",
+      "drive_id": "1rpYyWr7rfaIVU0FaKHacs0eV4Lcv0Aej",
+      "url": "https://drive.google.com/uc?export=download&id=1rpYyWr7rfaIVU0FaKHacs0eV4Lcv0Aej",
+      "filename": "a3.jpg",
+      "source_wp_attachment_id": 63,
+      "source_wp_path": "wp-content/uploads/2023/01/a3.jpg",
+      "source_sha256": "cb39e6e8d91f9678323340b68940f02c039ced71f0b3dd69c53e96cc8e981591",
+      "source_size_bytes": 13190
+    },
+    {
+      "source_id": "wp-media-299-f788c99e1eb6",
+      "drive_id": "11hv6zuNFtv_kIfcYILIO5TJNLMDL8AJE",
+      "url": "https://drive.google.com/uc?export=download&id=11hv6zuNFtv_kIfcYILIO5TJNLMDL8AJE",
+      "filename": "amplifiers-1.jpg",
+      "source_wp_attachment_id": 299,
+      "source_wp_path": "wp-content/uploads/2023/01/amplifiers-1.jpg",
+      "source_sha256": "8b8cf89e215cf12f2bfe4c0baf4d828c5e72cbca103d3fcf6322f29d789c7451",
+      "source_size_bytes": 99717
+    },
+    {
+      "source_id": "wp-media-289-2153c925e19c",
+      "drive_id": "1B7TEe2ehouK-LCH__YvYPH03eTSj5cPL",
+      "url": "https://drive.google.com/uc?export=download&id=1B7TEe2ehouK-LCH__YvYPH03eTSj5cPL",
+      "filename": "amplifiers-transformed.png",
+      "source_wp_attachment_id": 289,
+      "source_wp_path": "wp-content/uploads/2023/01/amplifiers-transformed.png",
+      "source_sha256": "e07b5935d86fe937dbbb082502c647de9ed3f9a2099660eef68ff6cc66e84690",
+      "source_size_bytes": 520041
+    },
+    {
+      "source_id": "wp-media-295-57987ab9b634",
+      "drive_id": "1KubQQ5rCKsmmkHyg7zkU5Rp8UuKtIMZx",
+      "url": "https://drive.google.com/uc?export=download&id=1KubQQ5rCKsmmkHyg7zkU5Rp8UuKtIMZx",
+      "filename": "amplifiers.jpg",
+      "source_wp_attachment_id": 295,
+      "source_wp_path": "wp-content/uploads/2023/01/amplifiers.jpg",
+      "source_sha256": "8b8cf89e215cf12f2bfe4c0baf4d828c5e72cbca103d3fcf6322f29d789c7451",
+      "source_size_bytes": 99717
+    },
+    {
+      "source_id": "wp-media-214-6c750e6f14d9",
+      "drive_id": "14ePHGS4wuElBlrKo8v4hUApUXPzKflyD",
+      "url": "https://drive.google.com/uc?export=download&id=14ePHGS4wuElBlrKo8v4hUApUXPzKflyD",
+      "filename": "avatar.jpg",
+      "source_wp_attachment_id": 214,
+      "source_wp_path": "wp-content/uploads/2023/01/avatar.jpg",
+      "source_sha256": "8a3701b8b4f97ce36e52e2ac3ef74349f99bc7c4003d15c46b39eae1ad371c84",
+      "source_size_bytes": 11319
+    },
+    {
+      "source_id": "wp-media-139-294c41b16943",
+      "drive_id": "13EhHpcAp0MAaSVN0PJTQS8Z_rYie-Sws",
+      "url": "https://drive.google.com/uc?export=download&id=13EhHpcAp0MAaSVN0PJTQS8Z_rYie-Sws",
+      "filename": "b.jpg",
+      "source_wp_attachment_id": 139,
+      "source_wp_path": "wp-content/uploads/2023/01/b.jpg",
+      "source_sha256": "16e17c77808100793f98af5dc79ccab1e16d1190c091ba7b7acc69328d77295d",
+      "source_size_bytes": 39718
+    },
+    {
+      "source_id": "wp-media-95-1f4abcedfd59",
+      "drive_id": "1vdWc-kgH_NogCMlrH9_EBhppjBbPTQ1s",
+      "url": "https://drive.google.com/uc?export=download&id=1vdWc-kgH_NogCMlrH9_EBhppjBbPTQ1s",
+      "filename": "fig-1-11-by-11-multi-layered-pcb-integrated-distributed-resonator-left-and-designed-two-pole-multi-layered-pcb-filter-housing-not-shown-for-clarity.jpg",
+      "source_wp_attachment_id": 95,
+      "source_wp_path": "wp-content/uploads/2023/01/fig-1-11-by-11-multi-layered-pcb-integrated-distributed-resonator-left-and-designed-two-pole-multi-layered-pcb-filter-housing-not-shown-for-clarity.jpg",
+      "source_sha256": "9a8866241e8ba15b7fb157954679d29c28fd161a5531c854912f25263ee2d294",
+      "source_size_bytes": 30644
+    },
+    {
+      "source_id": "wp-media-70-ebe65d8d1440",
+      "drive_id": "1PmZ7J_SdR_CfC-mvCPdCcZgpyYIw3E_b",
+      "url": "https://drive.google.com/uc?export=download&id=1PmZ7J_SdR_CfC-mvCPdCcZgpyYIw3E_b",
+      "filename": "fig-1.jpg",
+      "source_wp_attachment_id": 70,
+      "source_wp_path": "wp-content/uploads/2023/01/fig-1.jpg",
+      "source_sha256": "88b36dd73c85310e38c9eaf58d4254bae87867305e3241b6fd5f8c6ed93fe3e8",
+      "source_size_bytes": 66943
+    },
+    {
+      "source_id": "wp-media-94-cdeb45c5dab2",
+      "drive_id": "1hDQTcZCBG8xyalfnhvnhc1_nYOokYr96",
+      "url": "https://drive.google.com/uc?export=download&id=1hDQTcZCBG8xyalfnhvnhc1_nYOokYr96",
+      "filename": "fig-2.png",
+      "source_wp_attachment_id": 94,
+      "source_wp_path": "wp-content/uploads/2023/01/fig-2.png",
+      "source_sha256": "feb596f84d07cb0e626f637be505fbe17442308b4166c5b8d63aae310de09c03",
+      "source_size_bytes": 139801
+    },
+    {
+      "source_id": "wp-media-115-e2ab1de1b29d",
+      "drive_id": "1VSb9UIninRrQJmX9vMuei9J5R1ObmQ6Y",
+      "url": "https://drive.google.com/uc?export=download&id=1VSb9UIninRrQJmX9vMuei9J5R1ObmQ6Y",
+      "filename": "figure-16.gif",
+      "source_wp_attachment_id": 115,
+      "source_wp_path": "wp-content/uploads/2023/01/figure-16.gif",
+      "source_sha256": "d69cceed03cfc561cdf340fb5f06877232b9e312b3cee95eaf5bd1185e179d91",
+      "source_size_bytes": 82514
+    },
+    {
+      "source_id": "wp-media-66-35a163e7ebd8",
+      "drive_id": "1M_oikKBA6ilIMXfpuWNdgDCv-xHr2CRG",
+      "url": "https://drive.google.com/uc?export=download&id=1M_oikKBA6ilIMXfpuWNdgDCv-xHr2CRG",
+      "filename": "figure-8.gif",
+      "source_wp_attachment_id": 66,
+      "source_wp_path": "wp-content/uploads/2023/01/figure-8.gif",
+      "source_sha256": "8cfc3f4be5a4a891def4424e1e663584145bcb64b063c3d96b9ef5dc4f78ac3f",
+      "source_size_bytes": 168733
+    },
+    {
+      "source_id": "wp-media-301-fbe61476e023",
+      "drive_id": "1mdwAV-stMDdpt8Jqe1dPsAgsfYokX9Iv",
+      "url": "https://drive.google.com/uc?export=download&id=1mdwAV-stMDdpt8Jqe1dPsAgsfYokX9Iv",
+      "filename": "phase-shilfers-1.jpg",
+      "source_wp_attachment_id": 301,
+      "source_wp_path": "wp-content/uploads/2023/01/phase-shilfers-1.jpg",
+      "source_sha256": "b4ad92a88653c4696584fe313467a0a6eb794feade4b32e5a9d3e5aea573bdfd",
+      "source_size_bytes": 108657
+    },
+    {
+      "source_id": "wp-media-297-a44567bd2b9c",
+      "drive_id": "1N3gNjZub5190tWB_7-yDwo1UwJHveCmF",
+      "url": "https://drive.google.com/uc?export=download&id=1N3gNjZub5190tWB_7-yDwo1UwJHveCmF",
+      "filename": "phase-shilfers.jpg",
+      "source_wp_attachment_id": 297,
+      "source_wp_path": "wp-content/uploads/2023/01/phase-shilfers.jpg",
+      "source_sha256": "b4ad92a88653c4696584fe313467a0a6eb794feade4b32e5a9d3e5aea573bdfd",
+      "source_size_bytes": 108657
+    },
+    {
+      "source_id": "wp-media-291-1fa57373a349",
+      "drive_id": "1aWmCxrGy5S4diISoOFrduTFhpHB9PjYz",
+      "url": "https://drive.google.com/uc?export=download&id=1aWmCxrGy5S4diISoOFrduTFhpHB9PjYz",
+      "filename": "phase_shifters-removebg-preview.png",
+      "source_wp_attachment_id": 291,
+      "source_wp_path": "wp-content/uploads/2023/01/phase_shifters-removebg-preview.png",
+      "source_sha256": "f7404e9ecbf7201d46fb684ba60e02eae615ebb2611a1dd24fe33693be2f8642",
+      "source_size_bytes": 395709
+    },
+    {
+      "source_id": "wp-media-293-1c29a6a70644",
+      "drive_id": "1KpPURzYSMTdB5gmZ5N_J5ixgFh8MUB4q",
+      "url": "https://drive.google.com/uc?export=download&id=1KpPURzYSMTdB5gmZ5N_J5ixgFh8MUB4q",
+      "filename": "reflect-array.jpg",
+      "source_wp_attachment_id": 293,
+      "source_wp_path": "wp-content/uploads/2023/01/reflect-array.jpg",
+      "source_sha256": "c01b27be0b1616b4cd88afbf5cb2d910f5c111a636940329df5ce55aadfb9fd3",
+      "source_size_bytes": 64822
+    },
+    {
+      "source_id": "wp-media-292-fae6ccce19fc",
+      "drive_id": "1ZJ7ikji69NqDxP_4TjjemsyYYXdcelW9",
+      "url": "https://drive.google.com/uc?export=download&id=1ZJ7ikji69NqDxP_4TjjemsyYYXdcelW9",
+      "filename": "reflect_array-removebg-preview.png",
+      "source_wp_attachment_id": 292,
+      "source_wp_path": "wp-content/uploads/2023/01/reflect_array-removebg-preview.png",
+      "source_sha256": "159dd046254c5a986a5b85e547ff4fe6de624795f6f0c3ecfa0747c4c3e0df67",
+      "source_size_bytes": 281477
+    },
+    {
+      "source_id": "wp-media-300-a806f0894a2b",
+      "drive_id": "1bOGMdmsWPs-hB3c_hkLBGO67nBJ-WHrs",
+      "url": "https://drive.google.com/uc?export=download&id=1bOGMdmsWPs-hB3c_hkLBGO67nBJ-WHrs",
+      "filename": "rf-attenuators-1.jpg",
+      "source_wp_attachment_id": 300,
+      "source_wp_path": "wp-content/uploads/2023/01/rf-attenuators-1.jpg",
+      "source_sha256": "a929a9221800f788d6dceae7b1ccac274a2227e8354a0968288292de93eb6fc4",
+      "source_size_bytes": 67150
+    },
+    {
+      "source_id": "wp-media-296-d40a2fc9a103",
+      "drive_id": "1Xbk-0BudVA0kEpHSQvPWDFIRUP5UwAod",
+      "url": "https://drive.google.com/uc?export=download&id=1Xbk-0BudVA0kEpHSQvPWDFIRUP5UwAod",
+      "filename": "rf-attenuators.jpg",
+      "source_wp_attachment_id": 296,
+      "source_wp_path": "wp-content/uploads/2023/01/rf-attenuators.jpg",
+      "source_sha256": "a929a9221800f788d6dceae7b1ccac274a2227e8354a0968288292de93eb6fc4",
+      "source_size_bytes": 67150
+    },
+    {
+      "source_id": "wp-media-298-4c4e033f5458",
+      "drive_id": "1xcYmphlyiAdGzydXpZLkRLIYdPZ33E9q",
+      "url": "https://drive.google.com/uc?export=download&id=1xcYmphlyiAdGzydXpZLkRLIYdPZ33E9q",
+      "filename": "rf-filter-1.jpg",
+      "source_wp_attachment_id": 298,
+      "source_wp_path": "wp-content/uploads/2023/01/rf-filter-1.jpg",
+      "source_sha256": "75708863d0a785b672289a300382f967a0034f8b89d2262ad8cf6acbfa4c48e2",
+      "source_size_bytes": 58702
+    },
+    {
+      "source_id": "wp-media-294-e1b9ab6234a8",
+      "drive_id": "1ONTjL5XYrtxmCBUj3axOJTcGc5P5sLB0",
+      "url": "https://drive.google.com/uc?export=download&id=1ONTjL5XYrtxmCBUj3axOJTcGc5P5sLB0",
+      "filename": "rf-filter.jpg",
+      "source_wp_attachment_id": 294,
+      "source_wp_path": "wp-content/uploads/2023/01/rf-filter.jpg",
+      "source_sha256": "75708863d0a785b672289a300382f967a0034f8b89d2262ad8cf6acbfa4c48e2",
+      "source_size_bytes": 58702
+    },
+    {
+      "source_id": "wp-media-287-2018a3903ebf",
+      "drive_id": "1W_IzQAjlDaHL6NGrz-ce1DAdeirkY55I",
+      "url": "https://drive.google.com/uc?export=download&id=1W_IzQAjlDaHL6NGrz-ce1DAdeirkY55I",
+      "filename": "rf-filters-scaled.jpg",
+      "source_wp_attachment_id": 287,
+      "source_wp_path": "wp-content/uploads/2023/01/rf-filters-scaled.jpg",
+      "source_sha256": "f488fecb16e08ffc7d64647b2b328fd0b467ae66bdd36f246f7d1e82f8529055",
+      "source_size_bytes": 673029
+    },
+    {
+      "source_id": "wp-media-287-23e865f84c78",
+      "drive_id": "1_l6FUx0xU5ucZaslLOgrJ1qzqe9lwSxN",
+      "url": "https://drive.google.com/uc?export=download&id=1_l6FUx0xU5ucZaslLOgrJ1qzqe9lwSxN",
+      "filename": "rf-filters.jpg",
+      "source_wp_attachment_id": 287,
+      "source_wp_path": "wp-content/uploads/2023/01/rf-filters.jpg",
+      "source_sha256": "e5e9a60ec33e99ea399e33fd99c8aa0fcdd7c064c91d29ea1daa36ee84dd61dd",
+      "source_size_bytes": 11212646
+    },
+    {
+      "source_id": "wp-media-290-6bc8e11d9764",
+      "drive_id": "14eGDJ_ox0SsnbKCj_xTHxorEx0JEgnZ0",
+      "url": "https://drive.google.com/uc?export=download&id=14eGDJ_ox0SsnbKCj_xTHxorEx0JEgnZ0",
+      "filename": "rf_attenuators-removebg-preview.png",
+      "source_wp_attachment_id": 290,
+      "source_wp_path": "wp-content/uploads/2023/01/rf_attenuators-removebg-preview.png",
+      "source_sha256": "747fa0334533c2c3218c9e37db92b042081e90619aaa4e52fb3d2fb74d66ed67",
+      "source_size_bytes": 238085
+    },
+    {
+      "source_id": "wp-media-288-750b476e98eb",
+      "drive_id": "1hbqmdcGwdKya0RAZH2i6HNXkUkqyJB4J",
+      "url": "https://drive.google.com/uc?export=download&id=1hbqmdcGwdKya0RAZH2i6HNXkUkqyJB4J",
+      "filename": "rf_filters_-removebg-preview.png",
+      "source_wp_attachment_id": 288,
+      "source_wp_path": "wp-content/uploads/2023/01/rf_filters_-removebg-preview.png",
+      "source_sha256": "f131b88e5784c1822db7344427ebea528116d20fd08cc41643930bf47e62b2ac",
+      "source_size_bytes": 185660
+    },
+    {
+      "source_id": "wp-media-556-6060f8c04969",
+      "drive_id": "1vd6g8KGV0AFLYKw5ZAbHjJw-O_m_NY-r",
+      "url": "https://drive.google.com/uc?export=download&id=1vd6g8KGV0AFLYKw5ZAbHjJw-O_m_NY-r",
+      "filename": "1.jpg",
+      "source_wp_attachment_id": 556,
+      "source_wp_path": "wp-content/uploads/2023/02/1.jpg",
+      "source_sha256": "3f30ec69f29332a8455addce8fbe90a365eef4a396b36153315745be1b268784",
+      "source_size_bytes": 66160
+    },
+    {
+      "source_id": "wp-media-568-7992ede1dd93",
+      "drive_id": "1G6LBQfEGSzSl8DwH2eHWcfrqOEgsuoHi",
+      "url": "https://drive.google.com/uc?export=download&id=1G6LBQfEGSzSl8DwH2eHWcfrqOEgsuoHi",
+      "filename": "10.jpg",
+      "source_wp_attachment_id": 568,
+      "source_wp_path": "wp-content/uploads/2023/02/10.jpg",
+      "source_sha256": "58915b3a94240e9ce60fb6257de28fcd817c6fe27bab7db9e7baa6ad6cf6d4cb",
+      "source_size_bytes": 72433
+    },
+    {
+      "source_id": "wp-media-574-c7b0a3cf6001",
+      "drive_id": "1H_ouoealKAJQ2AWAOdjP9K79Z-PxiNoU",
+      "url": "https://drive.google.com/uc?export=download&id=1H_ouoealKAJQ2AWAOdjP9K79Z-PxiNoU",
+      "filename": "14-1.jpg",
+      "source_wp_attachment_id": 574,
+      "source_wp_path": "wp-content/uploads/2023/02/14-1.jpg",
+      "source_sha256": "40ad3e12ef3d9868b63374bb740ba90d9fc11ab1100c91c37d4e5e9c4be5f683",
+      "source_size_bytes": 99721
+    },
+    {
+      "source_id": "wp-media-576-c8593ee9db8f",
+      "drive_id": "1IUf5NmYDoSlXdlmcQWfU44ddCdX9vC5f",
+      "url": "https://drive.google.com/uc?export=download&id=1IUf5NmYDoSlXdlmcQWfU44ddCdX9vC5f",
+      "filename": "15-1.jpg",
+      "source_wp_attachment_id": 576,
+      "source_wp_path": "wp-content/uploads/2023/02/15-1.jpg",
+      "source_sha256": "0c3cd0f50667c6c00ce45e96054fa1621b5ded1eefe26e9f3a15bd2ea538b165",
+      "source_size_bytes": 56135
+    },
+    {
+      "source_id": "wp-media-578-3c6ea4e57f11",
+      "drive_id": "19F-3qieHukd751YmxmLMlXaJpx9ADuwm",
+      "url": "https://drive.google.com/uc?export=download&id=19F-3qieHukd751YmxmLMlXaJpx9ADuwm",
+      "filename": "16-1.jpg",
+      "source_wp_attachment_id": 578,
+      "source_wp_path": "wp-content/uploads/2023/02/16-1.jpg",
+      "source_sha256": "f2bdd4d6add7834605836221d1d4eb2dbf87e1f9f48a506f414f06682f21f057",
+      "source_size_bytes": 54681
+    },
+    {
+      "source_id": "wp-media-580-9a7361df067b",
+      "drive_id": "1LaxvOhR7BWtJgXsSRrTD3yAmhoMd3SEv",
+      "url": "https://drive.google.com/uc?export=download&id=1LaxvOhR7BWtJgXsSRrTD3yAmhoMd3SEv",
+      "filename": "17-1.jpg",
+      "source_wp_attachment_id": 580,
+      "source_wp_path": "wp-content/uploads/2023/02/17-1.jpg",
+      "source_sha256": "4984cb3768522c0d663dc5077de6f2faace795a15e685b73104236433dc58730",
+      "source_size_bytes": 80720
+    },
+    {
+      "source_id": "wp-media-584-5873dffb6aa2",
+      "drive_id": "1Gtc7PTl4AxJPQ8gCat0AWlsh_UGfrH6y",
+      "url": "https://drive.google.com/uc?export=download&id=1Gtc7PTl4AxJPQ8gCat0AWlsh_UGfrH6y",
+      "filename": "20.jpg",
+      "source_wp_attachment_id": 584,
+      "source_wp_path": "wp-content/uploads/2023/02/20.jpg",
+      "source_sha256": "52286f4c5862fc307f211ff24e3f769d7c05248e93898984e5e2fbdd2ad985e7",
+      "source_size_bytes": 141301
+    },
+    {
+      "source_id": "wp-media-649-4e325275feb9",
+      "drive_id": "1bjSK9_RIHy3LkB6inX8IcJA12xDVBA-d",
+      "url": "https://drive.google.com/uc?export=download&id=1bjSK9_RIHy3LkB6inX8IcJA12xDVBA-d",
+      "filename": "23-1.jpg",
+      "source_wp_attachment_id": 649,
+      "source_wp_path": "wp-content/uploads/2023/02/23-1.jpg",
+      "source_sha256": "c9811852cc47ad9b2f7df10a2fef33d9850a1d3b3b8f5381ebf054a76b9001e9",
+      "source_size_bytes": 72742
+    },
+    {
+      "source_id": "wp-media-560-7db2326fa7f1",
+      "drive_id": "1n2xQoQE8nNpfF5F2ZT7CcSj9L5uIaT47",
+      "url": "https://drive.google.com/uc?export=download&id=1n2xQoQE8nNpfF5F2ZT7CcSj9L5uIaT47",
+      "filename": "4.jpg",
+      "source_wp_attachment_id": 560,
+      "source_wp_path": "wp-content/uploads/2023/02/4.jpg",
+      "source_sha256": "007914fd7c90a389660671c3356360ddf59db630566d09896aa8f38b5229a5ea",
+      "source_size_bytes": 64007
+    },
+    {
+      "source_id": "wp-media-565-484927f58dbb",
+      "drive_id": "17tHP-1VA8g8GVrLazFtKBfJUvmmsHhUP",
+      "url": "https://drive.google.com/uc?export=download&id=17tHP-1VA8g8GVrLazFtKBfJUvmmsHhUP",
+      "filename": "8.jpg",
+      "source_wp_attachment_id": 565,
+      "source_wp_path": "wp-content/uploads/2023/02/8.jpg",
+      "source_sha256": "171f2c592924c30452b634013cfda8787acce271900fabc0779758a5494ce1d0",
+      "source_size_bytes": 52989
+    },
+    {
+      "source_id": "wp-media-383-cda483fcb3f4",
+      "drive_id": "1tM11SvH30UDlaookmjnZzSI82k-ZTvcH",
+      "url": "https://drive.google.com/uc?export=download&id=1tM11SvH30UDlaookmjnZzSI82k-ZTvcH",
+      "filename": "avatar.jpg",
+      "source_wp_attachment_id": 383,
+      "source_wp_path": "wp-content/uploads/2023/02/avatar.jpg",
+      "source_sha256": "e7d5554a55e09c1ffb43454e8cb7a58a72d8bc3cd61db7acebf9f89371bebfe3",
+      "source_size_bytes": 278679
+    },
+    {
+      "source_id": "wp-media-346-1a4a6c74f127",
+      "drive_id": "13sI4A85v5F8zFt4DHpZ5D8LO4KyotPQx",
+      "url": "https://drive.google.com/uc?export=download&id=13sI4A85v5F8zFt4DHpZ5D8LO4KyotPQx",
+      "filename": "avt.jpg",
+      "source_wp_attachment_id": 346,
+      "source_wp_path": "wp-content/uploads/2023/02/avt.jpg",
+      "source_sha256": "f2075d4779f4e2b67232377b7c93468168e33c5b9ee497fd373a76ce4ad7c788",
+      "source_size_bytes": 275670
+    },
+    {
+      "source_id": "wp-media-313-7de7bbd851a3",
+      "drive_id": "1rK0SS4y8_cBfmnL0F8XR_u1x27CzemrV",
+      "url": "https://drive.google.com/uc?export=download&id=1rK0SS4y8_cBfmnL0F8XR_u1x27CzemrV",
+      "filename": "avtar.jpg",
+      "source_wp_attachment_id": 313,
+      "source_wp_path": "wp-content/uploads/2023/02/avtar.jpg",
+      "source_sha256": "1eb68953a666abed2244ddafc9dedb4f3966292aa628467be1a402e446215e08",
+      "source_size_bytes": 162237
+    },
+    {
+      "source_id": "wp-media-670-a427bcf1db90",
+      "drive_id": "1pGjZWvE0a8QVUKFHs2EgyYAF0NrxQu3T",
+      "url": "https://drive.google.com/uc?export=download&id=1pGjZWvE0a8QVUKFHs2EgyYAF0NrxQu3T",
+      "filename": "bia.jpg",
+      "source_wp_attachment_id": 670,
+      "source_wp_path": "wp-content/uploads/2023/02/bia.jpg",
+      "source_sha256": "6ea5dbfacc3420f3550d774336c0e935530b9b28d583920eea93c9905a21a838",
+      "source_size_bytes": 41347
+    },
+    {
+      "source_id": "wp-media-403-74ffed9f69b2",
+      "drive_id": "1I6ToFMLgasFKxkgPLNt4YPyFHl86Ygy6",
+      "url": "https://drive.google.com/uc?export=download&id=1I6ToFMLgasFKxkgPLNt4YPyFHl86Ygy6",
+      "filename": "fig-1-4.jpg",
+      "source_wp_attachment_id": 403,
+      "source_wp_path": "wp-content/uploads/2023/02/fig-1-4.jpg",
+      "source_sha256": "eebfbd853fda0f246843245a2333ec05f85f79dc0b155f81a1071ea6045d4bab",
+      "source_size_bytes": 68036
+    },
+    {
+      "source_id": "wp-media-407-8b1a9445e535",
+      "drive_id": "18pkoQDCsNHaUGLqFEl0pwIiVUsubROun",
+      "url": "https://drive.google.com/uc?export=download&id=18pkoQDCsNHaUGLqFEl0pwIiVUsubROun",
+      "filename": "fig-2-1.jpg",
+      "source_wp_attachment_id": 407,
+      "source_wp_path": "wp-content/uploads/2023/02/fig-2-1.jpg",
+      "source_sha256": "a252d5e848e67af9f52364d37e793b87dccf40a5985611246b85d1aec76d87f6",
+      "source_size_bytes": 39573
+    },
+    {
+      "source_id": "wp-media-400-e58e37c556c1",
+      "drive_id": "1nkFjFcofz84PRWjgX2JL8NJO705kYEJO",
+      "url": "https://drive.google.com/uc?export=download&id=1nkFjFcofz84PRWjgX2JL8NJO705kYEJO",
+      "filename": "fig-5.jpg",
+      "source_wp_attachment_id": 400,
+      "source_wp_path": "wp-content/uploads/2023/02/fig-5.jpg",
+      "source_sha256": "9729dcd4e937530172674ff8191d19c185420ef6f70859893aea786ce7219332",
+      "source_size_bytes": 68755
+    },
+    {
+      "source_id": "wp-media-307-5dfe370c07e2",
+      "drive_id": "1ktDjNNc0Bx4-RGikiy4Tx3kHs0qMU5eV",
+      "url": "https://drive.google.com/uc?export=download&id=1ktDjNNc0Bx4-RGikiy4Tx3kHs0qMU5eV",
+      "filename": "fig1-1.jpg",
+      "source_wp_attachment_id": 307,
+      "source_wp_path": "wp-content/uploads/2023/02/fig1-1.jpg",
+      "source_sha256": "1e5b60595c24a8271cc5661576bdd6fc8959cb3b5d01e5145626d561ceda46b1",
+      "source_size_bytes": 87802
+    },
+    {
+      "source_id": "wp-media-305-0c0f7136b5c4",
+      "drive_id": "1j0RU04r0XGXEiX3afvHOPgrU8fEqGsEb",
+      "url": "https://drive.google.com/uc?export=download&id=1j0RU04r0XGXEiX3afvHOPgrU8fEqGsEb",
+      "filename": "fig1.jpg",
+      "source_wp_attachment_id": 305,
+      "source_wp_path": "wp-content/uploads/2023/02/fig1.jpg",
+      "source_sha256": "095ba74bbf0ec83c41c657bc80cbc8e52a9f4fb503571e10d6439274eedfe76c",
+      "source_size_bytes": 87341
+    },
+    {
+      "source_id": "wp-media-658-a617fcc69d03",
+      "drive_id": "1t0GlUiEGkyQTR2fmzVxJ2NpppGMhGbhW",
+      "url": "https://drive.google.com/uc?export=download&id=1t0GlUiEGkyQTR2fmzVxJ2NpppGMhGbhW",
+      "filename": "filter-specification.jpg",
+      "source_wp_attachment_id": 658,
+      "source_wp_path": "wp-content/uploads/2023/02/filter-specification.jpg",
+      "source_sha256": "c6174c8ba0f2cd52a8d15fac7a77caf090c52021928674ff0e8317df02dbdcd1",
+      "source_size_bytes": 81710
+    },
+    {
+      "source_id": "wp-media-384-eb197a32d27f",
+      "drive_id": "1gR_LgcJ-fZdWHUH-IBoDHfTIM221zYAz",
+      "url": "https://drive.google.com/uc?export=download&id=1gR_LgcJ-fZdWHUH-IBoDHfTIM221zYAz",
+      "filename": "icon1.svg",
+      "source_wp_attachment_id": 384,
+      "source_wp_path": "wp-content/uploads/2023/02/icon1.svg",
+      "source_sha256": "98122f83fe7f43955045dd65d7074d7adfccc74daaae7965674a2227ec9580c8",
+      "source_size_bytes": 15502,
+      "upload_png": "media-archive-assets/1gR_LgcJ-fZdWHUH-IBoDHfTIM221zYAz.png"
+    },
+    {
+      "source_id": "wp-media-385-ddd3672292d0",
+      "drive_id": "1X9-5IQoPdf01qiwlIrZYlhLzUAeJFiz2",
+      "url": "https://drive.google.com/uc?export=download&id=1X9-5IQoPdf01qiwlIrZYlhLzUAeJFiz2",
+      "filename": "icon2.svg",
+      "source_wp_attachment_id": 385,
+      "source_wp_path": "wp-content/uploads/2023/02/icon2.svg",
+      "source_sha256": "690c1709df267ea6be3290e01102b7cb3e242505d31ecea5c53af88c572fce48",
+      "source_size_bytes": 8461,
+      "upload_png": "media-archive-assets/1X9-5IQoPdf01qiwlIrZYlhLzUAeJFiz2.png"
+    },
+    {
+      "source_id": "wp-media-386-9b6985a5223e",
+      "drive_id": "1o6sL551J7Zdf3iUazPDPNqAOoNpciL2B",
+      "url": "https://drive.google.com/uc?export=download&id=1o6sL551J7Zdf3iUazPDPNqAOoNpciL2B",
+      "filename": "icon3.svg",
+      "source_wp_attachment_id": 386,
+      "source_wp_path": "wp-content/uploads/2023/02/icon3.svg",
+      "source_sha256": "1aafe9a1d69b0785e9e90737466cc29cf0d5f94b017ba5188b17d3230d1db56e",
+      "source_size_bytes": 5299,
+      "upload_png": "media-archive-assets/1o6sL551J7Zdf3iUazPDPNqAOoNpciL2B.png"
+    },
+    {
+      "source_id": "wp-media-364-d6256889139c",
+      "drive_id": "1_aLlSfg-PkCDGpPQn76rPd2Lrg6r2lRW",
+      "url": "https://drive.google.com/uc?export=download&id=1_aLlSfg-PkCDGpPQn76rPd2Lrg6r2lRW",
+      "filename": "rf-tranceiver.jpg",
+      "source_wp_attachment_id": 364,
+      "source_wp_path": "wp-content/uploads/2023/02/rf-tranceiver.jpg",
+      "source_sha256": "3a05a939c579c02c72e2ea4f892e58a25bd89068226508c7acf6e3f2b79b473d",
+      "source_size_bytes": 51447
+    },
+    {
+      "source_id": "wp-media-382-519a816c5c4d",
+      "drive_id": "1U6tAaiNDY1tdvosCxYg124MCVygj8e2M",
+      "url": "https://drive.google.com/uc?export=download&id=1U6tAaiNDY1tdvosCxYg124MCVygj8e2M",
+      "filename": "rf.jpg",
+      "source_wp_attachment_id": 382,
+      "source_wp_path": "wp-content/uploads/2023/02/rf.jpg",
+      "source_sha256": "3683c4fedc49237de6af5352e3933e5f804929495794c563567b975155feb0a1",
+      "source_size_bytes": 156068
+    },
+    {
+      "source_id": "wp-media-632-de6d514b5072",
+      "drive_id": "13gGre3Vt3aTew4Ic45-qB7SgU_U4cIL5",
+      "url": "https://drive.google.com/uc?export=download&id=13gGre3Vt3aTew4Ic45-qB7SgU_U4cIL5",
+      "filename": "10.jpg",
+      "source_wp_attachment_id": 632,
+      "source_wp_path": "wp-content/uploads/2023/03/10.jpg",
+      "source_sha256": "c0343b5ce3939823f481f9a2314d402a8fcd3e62b57062dd17fe4ebeb96154ae",
+      "source_size_bytes": 55477
+    },
+    {
+      "source_id": "wp-media-635-dfa7a0da38f2",
+      "drive_id": "13V4naVva3fNNffYdD0cY1aIG0N49188k",
+      "url": "https://drive.google.com/uc?export=download&id=13V4naVva3fNNffYdD0cY1aIG0N49188k",
+      "filename": "13.jpg",
+      "source_wp_attachment_id": 635,
+      "source_wp_path": "wp-content/uploads/2023/03/13.jpg",
+      "source_sha256": "87f9481bfb44d62dfec67259a774adef399eebb932abe0c91fd7a022d951f340",
+      "source_size_bytes": 58120
+    },
+    {
+      "source_id": "wp-media-636-d1394f60e178",
+      "drive_id": "14SibO4UGzfxW3ZrKIW08MVaRTiYbZJQY",
+      "url": "https://drive.google.com/uc?export=download&id=14SibO4UGzfxW3ZrKIW08MVaRTiYbZJQY",
+      "filename": "14.jpg",
+      "source_wp_attachment_id": 636,
+      "source_wp_path": "wp-content/uploads/2023/03/14.jpg",
+      "source_sha256": "44e90b519401a973cb6c73273490328fe187e64406a1940bb3aea8c01a277986",
+      "source_size_bytes": 56526
+    },
+    {
+      "source_id": "wp-media-643-e9d8a04ea322",
+      "drive_id": "1BeBdoQjL-jzCROTtenq7vjQtlrPAoBfc",
+      "url": "https://drive.google.com/uc?export=download&id=1BeBdoQjL-jzCROTtenq7vjQtlrPAoBfc",
+      "filename": "17-1.jpg",
+      "source_wp_attachment_id": 643,
+      "source_wp_path": "wp-content/uploads/2023/03/17-1.jpg",
+      "source_sha256": "7fdb1b1046f56605c9997110e656696cc9f98ed97e2b78c474fa379bc967a797",
+      "source_size_bytes": 78310
+    },
+    {
+      "source_id": "wp-media-644-23f7c00fca72",
+      "drive_id": "1AJeFKIxzmNHmYK3Wasqn7itPNYQmauLO",
+      "url": "https://drive.google.com/uc?export=download&id=1AJeFKIxzmNHmYK3Wasqn7itPNYQmauLO",
+      "filename": "18.jpg",
+      "source_wp_attachment_id": 644,
+      "source_wp_path": "wp-content/uploads/2023/03/18.jpg",
+      "source_sha256": "0b65b89bdca709b3876b08519615f2c6e07bb3bb8bfb5105204a8f66346ce427",
+      "source_size_bytes": 72057
+    },
+    {
+      "source_id": "wp-media-626-e9f3eb5a67c1",
+      "drive_id": "1eXS-c0VlEQ7kMwHhhRJJdp0_Ra1GovgJ",
+      "url": "https://drive.google.com/uc?export=download&id=1eXS-c0VlEQ7kMwHhhRJJdp0_Ra1GovgJ",
+      "filename": "5-1.jpg",
+      "source_wp_attachment_id": 626,
+      "source_wp_path": "wp-content/uploads/2023/03/5-1.jpg",
+      "source_sha256": "b7cce8f28f10a37213eefe0e969870f3d3bac8b180b75df38163cfd59f9fe6f8",
+      "source_size_bytes": 59652
+    },
+    {
+      "source_id": "wp-media-620-367d9fe99bd7",
+      "drive_id": "1Ez4bdpJY-1o4Kt2SSuiiZu60WERMoK5M",
+      "url": "https://drive.google.com/uc?export=download&id=1Ez4bdpJY-1o4Kt2SSuiiZu60WERMoK5M",
+      "filename": "9.jpg",
+      "source_wp_attachment_id": 620,
+      "source_wp_path": "wp-content/uploads/2023/03/9.jpg",
+      "source_sha256": "d4c305abf6620ece71f3cda2b3000310c946d45ec1a0e74755cb2b25ac877bf6",
+      "source_size_bytes": 59362
+    },
+    {
+      "source_id": "wp-media-443-244103140dac",
+      "drive_id": "131ninGWpezgvulVxG09AnlwhAGW-ZdVe",
+      "url": "https://drive.google.com/uc?export=download&id=131ninGWpezgvulVxG09AnlwhAGW-ZdVe",
+      "filename": "fig-1-an-example-of-a-distributed-mini-coaxial-resonator-with-individual-resonator-elements-arranged-in-a-folded-fashion-1.jpg",
+      "source_wp_attachment_id": 443,
+      "source_wp_path": "wp-content/uploads/2023/03/fig-1-an-example-of-a-distributed-mini-coaxial-resonator-with-individual-resonator-elements-arranged-in-a-folded-fashion-1.jpg",
+      "source_sha256": "e1af0c31f56cfac899c65916d4003a047b24e15a994f3539bb6f8999db8cdb29",
+      "source_size_bytes": 53924
+    },
+    {
+      "source_id": "wp-media-424-ce705c9cd692",
+      "drive_id": "1jIawVXW1R4YGI96_NEAibsTUfr_SRdqC",
+      "url": "https://drive.google.com/uc?export=download&id=1jIawVXW1R4YGI96_NEAibsTUfr_SRdqC",
+      "filename": "fig-1-generic-high-frequency-phase-shifter-in-reflective-type-configuration.jpg",
+      "source_wp_attachment_id": 424,
+      "source_wp_path": "wp-content/uploads/2023/03/fig-1-generic-high-frequency-phase-shifter-in-reflective-type-configuration.jpg",
+      "source_sha256": "1613330332160f84721e18f77724f07b0da1fcce9f8d774ad078417120866707",
+      "source_size_bytes": 38752
+    },
+    {
+      "source_id": "wp-media-444-b4d96a363fdc",
+      "drive_id": "1XIvTscHoMPKrOL7hFBDrMrL5Rl8dtaHE",
+      "url": "https://drive.google.com/uc?export=download&id=1XIvTscHoMPKrOL7hFBDrMrL5Rl8dtaHE",
+      "filename": "fig-2-dielectric-constant-a-and-loss-tangent-of-a-3-layer-composite-material.jpg",
+      "source_wp_attachment_id": 444,
+      "source_wp_path": "wp-content/uploads/2023/03/fig-2-dielectric-constant-a-and-loss-tangent-of-a-3-layer-composite-material.jpg",
+      "source_sha256": "ca49cd5eab8f694df728cc4185e2aa396f833948490b9113195f01a0d88bdd3f",
+      "source_size_bytes": 47188
+    },
+    {
+      "source_id": "wp-media-454-294a3e4b449d",
+      "drive_id": "1RY6g49IitnMJm9pTzJpMGDrBJG4GR3q1",
+      "url": "https://drive.google.com/uc?export=download&id=1RY6g49IitnMJm9pTzJpMGDrBJG4GR3q1",
+      "filename": "figure-1-basic-structure-of-standard-inorganic-ec-cell-1.jpg",
+      "source_wp_attachment_id": 454,
+      "source_wp_path": "wp-content/uploads/2023/03/figure-1-basic-structure-of-standard-inorganic-ec-cell-1.jpg",
+      "source_sha256": "f89863191f0eb45e247fb2afe0b8e71bfaf35a95cff08ae9a1873af8a0770a5f",
+      "source_size_bytes": 26333
+    },
+    {
+      "source_id": "wp-media-432-f210171bbdcd",
+      "drive_id": "1mQEhGpqs1MUQRhIHkLp3_SQ-8Yq3h5PS",
+      "url": "https://drive.google.com/uc?export=download&id=1mQEhGpqs1MUQRhIHkLp3_SQ-8Yq3h5PS",
+      "filename": "figure-1-basic-structure-of-standard-inorganic-ec-cell.jpg",
+      "source_wp_attachment_id": 432,
+      "source_wp_path": "wp-content/uploads/2023/03/figure-1-basic-structure-of-standard-inorganic-ec-cell.jpg",
+      "source_sha256": "fe3452c6409e71a4150e019925923545aca18a7c3ef7ea7a703f631aafb7f1da",
+      "source_size_bytes": 26235
+    },
+    {
+      "source_id": "wp-media-467-2881393d711b",
+      "drive_id": "1ihQ_EYF9ndFl_UNqezqfu3MFhj-ILmbP",
+      "url": "https://drive.google.com/uc?export=download&id=1ihQ_EYF9ndFl_UNqezqfu3MFhj-ILmbP",
+      "filename": "figure-1-multi-layer-pcb-implementation-1.jpg",
+      "source_wp_attachment_id": 467,
+      "source_wp_path": "wp-content/uploads/2023/03/figure-1-multi-layer-pcb-implementation-1.jpg",
+      "source_sha256": "518bfd902affda79760ff04614224aa9d9e1e5cd923bed67e4914d62f0d58eca",
+      "source_size_bytes": 90940
+    },
+    {
+      "source_id": "wp-media-455-9c2195deef88",
+      "drive_id": "14IhNvq7u_UdhYsrWCbqj_CZdg_7BY_lC",
+      "url": "https://drive.google.com/uc?export=download&id=14IhNvq7u_UdhYsrWCbqj_CZdg_7BY_lC",
+      "filename": "figure-2-basic-structure-of-new-proposed-ec-cell-1.jpg",
+      "source_wp_attachment_id": 455,
+      "source_wp_path": "wp-content/uploads/2023/03/figure-2-basic-structure-of-new-proposed-ec-cell-1.jpg",
+      "source_sha256": "56f26eaff638af9504921654f9b9c11ba2c0e18c61ad9b738bd440498f2ff628",
+      "source_size_bytes": 30909
+    },
+    {
+      "source_id": "wp-media-541-16598c30e7d1",
+      "drive_id": "1DEyF9TGpYRB9QpgmB1qWkxKKuIJWuTqp",
+      "url": "https://drive.google.com/uc?export=download&id=1DEyF9TGpYRB9QpgmB1qWkxKKuIJWuTqp",
+      "filename": "icons8-facebook.svg",
+      "source_wp_attachment_id": 541,
+      "source_wp_path": "wp-content/uploads/2023/03/icons8-facebook.svg",
+      "source_sha256": "74e4d18466118d73a082a3865984afbeda5858ee8c483dd54f8410d5f3d5ec7b",
+      "source_size_bytes": 695,
+      "upload_png": "media-archive-assets/1DEyF9TGpYRB9QpgmB1qWkxKKuIJWuTqp.png"
+    },
+    {
+      "source_id": "wp-media-550-a06357a5857a",
+      "drive_id": "1c7wvRepKs9r-851A1zZfzMkBm9zbOHmL",
+      "url": "https://drive.google.com/uc?export=download&id=1c7wvRepKs9r-851A1zZfzMkBm9zbOHmL",
+      "filename": "icons8-instagram-logo-50-1.png",
+      "source_wp_attachment_id": 550,
+      "source_wp_path": "wp-content/uploads/2023/03/icons8-instagram-logo-50-1.png",
+      "source_sha256": "fae5a2f36775d29a1a1826b5e815cb6a3b71be79fc9eeb5bbb53ce145b163ed0",
+      "source_size_bytes": 1269
+    },
+    {
+      "source_id": "wp-media-544-6e2e043735b6",
+      "drive_id": "1A3eTXE403BvlQ7MsB5INPECBmIy5YCCO",
+      "url": "https://drive.google.com/uc?export=download&id=1A3eTXE403BvlQ7MsB5INPECBmIy5YCCO",
+      "filename": "icons8-linkedin.svg",
+      "source_wp_attachment_id": 544,
+      "source_wp_path": "wp-content/uploads/2023/03/icons8-linkedin.svg",
+      "source_sha256": "7dcff0938e611ba870a2afadf31217ed09b30cfde4dfa11a8d04acd1cde365b6",
+      "source_size_bytes": 898,
+      "upload_png": "media-archive-assets/1A3eTXE403BvlQ7MsB5INPECBmIy5YCCO.png"
+    },
+    {
+      "source_id": "wp-media-543-216c9625b984",
+      "drive_id": "1ikbJwx9LpnUr5BsnGUG_Scbe_AG2Yhyy",
+      "url": "https://drive.google.com/uc?export=download&id=1ikbJwx9LpnUr5BsnGUG_Scbe_AG2Yhyy",
+      "filename": "icons8-twitter-squared-50.png",
+      "source_wp_attachment_id": 543,
+      "source_wp_path": "wp-content/uploads/2023/03/icons8-twitter-squared-50.png",
+      "source_sha256": "842efba643d33cad5a140acb921f770933d42fc0f47526c75d0471355aa6feb8",
+      "source_size_bytes": 906
+    },
+    {
+      "source_id": "wp-media-549-3ba80445ffe3",
+      "drive_id": "1YgF7hjIePTTjRsNZaJW_uWPRihoSlRyE",
+      "url": "https://drive.google.com/uc?export=download&id=1YgF7hjIePTTjRsNZaJW_uWPRihoSlRyE",
+      "filename": "icons8-whatsapp-messenger-cross-platform-mobile-devices-messaging-application-50-1.png",
+      "source_wp_attachment_id": 549,
+      "source_wp_path": "wp-content/uploads/2023/03/icons8-whatsapp-messenger-cross-platform-mobile-devices-messaging-application-50-1.png",
+      "source_sha256": "db00a813392372221bf5f10faf50708ef8e4a908b7dfe4d652c875bcab09e68b",
+      "source_size_bytes": 1312
+    },
+    {
+      "source_id": "wp-media-749-643a9dbee86f",
+      "drive_id": "1EpSxiJh8kvUZBsMtAW7rsy6zd1O6siCZ",
+      "url": "https://drive.google.com/uc?export=download&id=1EpSxiJh8kvUZBsMtAW7rsy6zd1O6siCZ",
+      "filename": "10.jpg",
+      "source_wp_attachment_id": 749,
+      "source_wp_path": "wp-content/uploads/2023/04/10.jpg",
+      "source_sha256": "dac9113d08beadd0ffbd14142ce3cea1664c7863f776869d690052b4970ab8d2",
+      "source_size_bytes": 63600
+    },
+    {
+      "source_id": "wp-media-750-488d22162d6d",
+      "drive_id": "1DpLkULsLeABaoQKHncvaRordOcoEEtSE",
+      "url": "https://drive.google.com/uc?export=download&id=1DpLkULsLeABaoQKHncvaRordOcoEEtSE",
+      "filename": "11.jpg",
+      "source_wp_attachment_id": 750,
+      "source_wp_path": "wp-content/uploads/2023/04/11.jpg",
+      "source_sha256": "e0096b4fdc6e845be9840e0cdfdef360ab4e6e3477652445af48703a73393f55",
+      "source_size_bytes": 57334
+    },
+    {
+      "source_id": "wp-media-751-8b4b2be7e0bd",
+      "drive_id": "1P_CQKr0TuspM1Wf_Zh_snWJkBbcmx4gs",
+      "url": "https://drive.google.com/uc?export=download&id=1P_CQKr0TuspM1Wf_Zh_snWJkBbcmx4gs",
+      "filename": "12.jpg",
+      "source_wp_attachment_id": 751,
+      "source_wp_path": "wp-content/uploads/2023/04/12.jpg",
+      "source_sha256": "335224cc554324056d5cb294e7b43c9c7b82cf63c2ff8fc7390045d311fb447f",
+      "source_size_bytes": 49116
+    },
+    {
+      "source_id": "wp-media-752-b40eb971088a",
+      "drive_id": "1a_DiGrv0NN0WxQjaTnNK3d-06yuOrR6K",
+      "url": "https://drive.google.com/uc?export=download&id=1a_DiGrv0NN0WxQjaTnNK3d-06yuOrR6K",
+      "filename": "13.jpg",
+      "source_wp_attachment_id": 752,
+      "source_wp_path": "wp-content/uploads/2023/04/13.jpg",
+      "source_sha256": "ee36eebd21bcb206ad0723683283f856b60374a7ad0e0332f58012f0aee390b3",
+      "source_size_bytes": 78510
+    },
+    {
+      "source_id": "wp-media-753-a48d52e4cf2e",
+      "drive_id": "11zzTbPFvqRJ0RPbABynOIv6pUOPLqjoH",
+      "url": "https://drive.google.com/uc?export=download&id=11zzTbPFvqRJ0RPbABynOIv6pUOPLqjoH",
+      "filename": "14.jpg",
+      "source_wp_attachment_id": 753,
+      "source_wp_path": "wp-content/uploads/2023/04/14.jpg",
+      "source_sha256": "c8d78279946e77eed0153c9482cd6937219e5b0ff171b2e17ce1c5197e60e185",
+      "source_size_bytes": 75036
+    },
+    {
+      "source_id": "wp-media-754-4b29e59fd847",
+      "drive_id": "1psq8Y8omBkUIjHQz2_xxghl1lxgMCFx6",
+      "url": "https://drive.google.com/uc?export=download&id=1psq8Y8omBkUIjHQz2_xxghl1lxgMCFx6",
+      "filename": "15.jpg",
+      "source_wp_attachment_id": 754,
+      "source_wp_path": "wp-content/uploads/2023/04/15.jpg",
+      "source_sha256": "acf3b188e5ae972f42e87e6bef8373a042cccf51b35dee7ee3d0838b56db166b",
+      "source_size_bytes": 66647
+    },
+    {
+      "source_id": "wp-media-755-3688144e0fbb",
+      "drive_id": "1GqugTAsB9Tt8C7iQqlNqO_Y-LhCzjRhu",
+      "url": "https://drive.google.com/uc?export=download&id=1GqugTAsB9Tt8C7iQqlNqO_Y-LhCzjRhu",
+      "filename": "16.jpg",
+      "source_wp_attachment_id": 755,
+      "source_wp_path": "wp-content/uploads/2023/04/16.jpg",
+      "source_sha256": "27cf14fd07d881af24091f263a1a88ecde4589ab79ea0e329779ec503af2f01a",
+      "source_size_bytes": 73691
+    },
+    {
+      "source_id": "wp-media-729-97115569750b",
+      "drive_id": "17gQLrmW4f6-zcxBuL_dEXTLzw0VnxJv4",
+      "url": "https://drive.google.com/uc?export=download&id=17gQLrmW4f6-zcxBuL_dEXTLzw0VnxJv4",
+      "filename": "2-5.jpg",
+      "source_wp_attachment_id": 729,
+      "source_wp_path": "wp-content/uploads/2023/04/2-5.jpg",
+      "source_sha256": "d960f6c4a6494c9cdf8fc6979841ea09d3c209973679f02f04e60121ed9a19da",
+      "source_size_bytes": 66133
+    },
+    {
+      "source_id": "wp-media-741-91091048bc49",
+      "drive_id": "1fnsubxs8OxMAtFdCPdwefElBwDZWH0Hg",
+      "url": "https://drive.google.com/uc?export=download&id=1fnsubxs8OxMAtFdCPdwefElBwDZWH0Hg",
+      "filename": "2-6.jpg",
+      "source_wp_attachment_id": 741,
+      "source_wp_path": "wp-content/uploads/2023/04/2-6.jpg",
+      "source_sha256": "072d7a7a16475198f01ca7e8b430b644c6d699e37d676caf132f0e5cb1ca5063",
+      "source_size_bytes": 107815
+    },
+    {
+      "source_id": "wp-media-675-774fc0ccaa6d",
+      "drive_id": "1snjchHUFYStsOAV_ZhVDTLE_eSDOLpMi",
+      "url": "https://drive.google.com/uc?export=download&id=1snjchHUFYStsOAV_ZhVDTLE_eSDOLpMi",
+      "filename": "2.jpg",
+      "source_wp_attachment_id": 675,
+      "source_wp_path": "wp-content/uploads/2023/04/2.jpg",
+      "source_sha256": "c4ab52a0757bc5c307843153f32c5398f932f5be71c4fd4967190e192bc36e41",
+      "source_size_bytes": 70902
+    },
+    {
+      "source_id": "wp-media-716-5e48cd7f493d",
+      "drive_id": "12jR8lzI1FNxns_wF3fVbejAU3SDG0xwv",
+      "url": "https://drive.google.com/uc?export=download&id=12jR8lzI1FNxns_wF3fVbejAU3SDG0xwv",
+      "filename": "3-3.jpg",
+      "source_wp_attachment_id": 716,
+      "source_wp_path": "wp-content/uploads/2023/04/3-3.jpg",
+      "source_sha256": "b293bb15f0e2948c47c301df76135b7fc56fb4100df23b1f3af45f5102589769",
+      "source_size_bytes": 34548
+    },
+    {
+      "source_id": "wp-media-730-ae8da4b402ca",
+      "drive_id": "1LbURShxvtN-rfCM9xWmb5IFYKD0U18Sp",
+      "url": "https://drive.google.com/uc?export=download&id=1LbURShxvtN-rfCM9xWmb5IFYKD0U18Sp",
+      "filename": "3-5.jpg",
+      "source_wp_attachment_id": 730,
+      "source_wp_path": "wp-content/uploads/2023/04/3-5.jpg",
+      "source_sha256": "eb91470b91b41ba660188e25d4b1e0496c6626e128e766d25dc868844bca7cc3",
+      "source_size_bytes": 88801
+    },
+    {
+      "source_id": "wp-media-742-6b2f042a02a6",
+      "drive_id": "19wwVGO1cCQCEnvdMgagxVA7kSnvW4l5_",
+      "url": "https://drive.google.com/uc?export=download&id=19wwVGO1cCQCEnvdMgagxVA7kSnvW4l5_",
+      "filename": "3-6.jpg",
+      "source_wp_attachment_id": 742,
+      "source_wp_path": "wp-content/uploads/2023/04/3-6.jpg",
+      "source_sha256": "ce32f66cb4bf1a0116ecf333e1052f0cbe3a5906442ff35dbfe078e932765bc7",
+      "source_size_bytes": 53626
+    },
+    {
+      "source_id": "wp-media-743-1c4f36b7adb7",
+      "drive_id": "1gCOX0ktPEBDX87tLyEH6J6TjZ-pWlsfQ",
+      "url": "https://drive.google.com/uc?export=download&id=1gCOX0ktPEBDX87tLyEH6J6TjZ-pWlsfQ",
+      "filename": "4-5.jpg",
+      "source_wp_attachment_id": 743,
+      "source_wp_path": "wp-content/uploads/2023/04/4-5.jpg",
+      "source_sha256": "f3a1af43679c0f7bc4a863d8d186630c0710c27e70038a1f36c329a2272dacc6",
+      "source_size_bytes": 42980
+    },
+    {
+      "source_id": "wp-media-720-3ab2686067ff",
+      "drive_id": "1QYWzLc0YzFqwDYqgjF-OoSE4uQvMdDSx",
+      "url": "https://drive.google.com/uc?export=download&id=1QYWzLc0YzFqwDYqgjF-OoSE4uQvMdDSx",
+      "filename": "7-3.jpg",
+      "source_wp_attachment_id": 720,
+      "source_wp_path": "wp-content/uploads/2023/04/7-3.jpg",
+      "source_sha256": "c813b20f25e31f8a17cf8fc61bfc3d58202c28480b5fa74f3de87ae2c6df0723",
+      "source_size_bytes": 52621
+    },
+    {
+      "source_id": "wp-media-746-eef840b57d4e",
+      "drive_id": "1a8zFblVt7gjlYJ7wdJPX37HuQIy2rYEp",
+      "url": "https://drive.google.com/uc?export=download&id=1a8zFblVt7gjlYJ7wdJPX37HuQIy2rYEp",
+      "filename": "7-6.jpg",
+      "source_wp_attachment_id": 746,
+      "source_wp_path": "wp-content/uploads/2023/04/7-6.jpg",
+      "source_sha256": "5f177924e9f745b5257997057814fef76d21ab2c0f6f4c09107790f4d0997462",
+      "source_size_bytes": 95496
+    },
+    {
+      "source_id": "wp-media-747-3324c974eb92",
+      "drive_id": "1AOw9ZTdLfTAP7jhds_xfkUYX6Zkxlisi",
+      "url": "https://drive.google.com/uc?export=download&id=1AOw9ZTdLfTAP7jhds_xfkUYX6Zkxlisi",
+      "filename": "8-2.jpg",
+      "source_wp_attachment_id": 747,
+      "source_wp_path": "wp-content/uploads/2023/04/8-2.jpg",
+      "source_sha256": "614cadd4ef363a108e1702c8bbbf51c761b701ea4b8efdc20f05c7384629f552",
+      "source_size_bytes": 50560
+    },
+    {
+      "source_id": "wp-media-748-2144d550ca16",
+      "drive_id": "1YKTrrplgViFB27EMovY4YmWeDtGqjY4z",
+      "url": "https://drive.google.com/uc?export=download&id=1YKTrrplgViFB27EMovY4YmWeDtGqjY4z",
+      "filename": "9-1.jpg",
+      "source_wp_attachment_id": 748,
+      "source_wp_path": "wp-content/uploads/2023/04/9-1.jpg",
+      "source_sha256": "30e9df5f18e7b0c334c16c9d7bcf1f98e15771493bfd7006d55de399af83b256",
+      "source_size_bytes": 32132
+    },
+    {
+      "source_id": "wp-media-711-f452bce4175d",
+      "drive_id": "1ujsW3smcVJk9AswlGgBS2vLhV0oGu-UK",
+      "url": "https://drive.google.com/uc?export=download&id=1ujsW3smcVJk9AswlGgBS2vLhV0oGu-UK",
+      "filename": "anh-hien-thi-3.jpg",
+      "source_wp_attachment_id": 711,
+      "source_wp_path": "wp-content/uploads/2023/04/anh-hien-thi-3.jpg",
+      "source_sha256": "41ced2faca3f522634ebdac5ae804551178df892c2318947e152d6717f2c471b",
+      "source_size_bytes": 81895
+    },
+    {
+      "source_id": "wp-media-712-7851be18b029",
+      "drive_id": "1oqOmOLTIQGlGZptOt31tMlLAbLKw1ku3",
+      "url": "https://drive.google.com/uc?export=download&id=1oqOmOLTIQGlGZptOt31tMlLAbLKw1ku3",
+      "filename": "anh-hien-thi-4.jpg",
+      "source_wp_attachment_id": 712,
+      "source_wp_path": "wp-content/uploads/2023/04/anh-hien-thi-4.jpg",
+      "source_sha256": "e94445ba51161b0c812803e7eaaf1152f68859ecd18833df0a620ecfee241099",
+      "source_size_bytes": 78251
+    },
+    {
+      "source_id": "wp-media-723-5a02410a0c7e",
+      "drive_id": "1f9_KVa0JcVpHXB32z3HNte2OQa069XkR",
+      "url": "https://drive.google.com/uc?export=download&id=1f9_KVa0JcVpHXB32z3HNte2OQa069XkR",
+      "filename": "anh-hien-thi-5.jpg",
+      "source_wp_attachment_id": 723,
+      "source_wp_path": "wp-content/uploads/2023/04/anh-hien-thi-5.jpg",
+      "source_sha256": "a68bf9e86dcdfbb3c49b475197e3d319192e15c6764dd6fa5c9d0fd5a13b4ae2",
+      "source_size_bytes": 45318
+    },
+    {
+      "source_id": "wp-media-737-54e5434aee3b",
+      "drive_id": "1HKuPw7YXiytZi6cPVa_oiwrj0a208sHo",
+      "url": "https://drive.google.com/uc?export=download&id=1HKuPw7YXiytZi6cPVa_oiwrj0a208sHo",
+      "filename": "anh-hien-thi-6.jpg",
+      "source_wp_attachment_id": 737,
+      "source_wp_path": "wp-content/uploads/2023/04/anh-hien-thi-6.jpg",
+      "source_sha256": "4de8dd09a656de1a178575df812a11d014fc25126db1f5d63980e0724f03556f",
+      "source_size_bytes": 88026
+    },
+    {
+      "source_id": "wp-media-756-f0086055e3b4",
+      "drive_id": "1DFow8NEjgaF3o-DnRCNMtAOdVoOfnlpG",
+      "url": "https://drive.google.com/uc?export=download&id=1DFow8NEjgaF3o-DnRCNMtAOdVoOfnlpG",
+      "filename": "anh-hien-thi-7.jpg",
+      "source_wp_attachment_id": 756,
+      "source_wp_path": "wp-content/uploads/2023/04/anh-hien-thi-7.jpg",
+      "source_sha256": "19cfb15156a3074f1e664bb0afad4c04c03eefecdc5997382a3a8048daa92b50",
+      "source_size_bytes": 104578
+    },
+    {
+      "source_id": "wp-media-770-c59566182991",
+      "drive_id": "1qvc7iTvy8JdQjnNA7sOqViPo_r9njM5A",
+      "url": "https://drive.google.com/uc?export=download&id=1qvc7iTvy8JdQjnNA7sOqViPo_r9njM5A",
+      "filename": "fig-2-1.jpg",
+      "source_wp_attachment_id": 770,
+      "source_wp_path": "wp-content/uploads/2023/04/fig-2-1.jpg",
+      "source_sha256": "ea2ef1d5ee931a5acbba3aa7d1cec54edaf5a61b5f17d70140b382acb1016106",
+      "source_size_bytes": 57374
+    },
+    {
+      "source_id": "wp-media-772-56f71666903e",
+      "drive_id": "1WVRyxfhRRsyFjZZk99f-0UJqWE2c1zLm",
+      "url": "https://drive.google.com/uc?export=download&id=1WVRyxfhRRsyFjZZk99f-0UJqWE2c1zLm",
+      "filename": "fig-6.jpg",
+      "source_wp_attachment_id": 772,
+      "source_wp_path": "wp-content/uploads/2023/04/fig-6.jpg",
+      "source_sha256": "b7bdaeef8b4900e0bfea814acbb619c303fe4bf9010df61d41fd7710af1f52cc",
+      "source_size_bytes": 93741
+    },
+    {
+      "source_id": "wp-media-656-6b4fed928312",
+      "drive_id": "1Yw3NhBp7OJcDvEP5EHTwCuncRdPu0Q_R",
+      "url": "https://drive.google.com/uc?export=download&id=1Yw3NhBp7OJcDvEP5EHTwCuncRdPu0Q_R",
+      "filename": "phase-shifters-1.jpg",
+      "source_wp_attachment_id": 656,
+      "source_wp_path": "wp-content/uploads/2023/04/phase-shifters-1.jpg",
+      "source_sha256": "f4cab3037a4035b71e0d99be386e64bff150112a936b113057d3094dd9053bfa",
+      "source_size_bytes": 82525
+    },
+    {
+      "source_id": "wp-media-655-978c835822de",
+      "drive_id": "1EVJMfk2N0HRHLh9b5EGXtvb3oMbJXt6T",
+      "url": "https://drive.google.com/uc?export=download&id=1EVJMfk2N0HRHLh9b5EGXtvb3oMbJXt6T",
+      "filename": "phase-shifters.jpg",
+      "source_wp_attachment_id": 655,
+      "source_wp_path": "wp-content/uploads/2023/04/phase-shifters.jpg",
+      "source_sha256": "f4cab3037a4035b71e0d99be386e64bff150112a936b113057d3094dd9053bfa",
+      "source_size_bytes": 82525
+    },
+    {
+      "source_id": "wp-media-786-621cd45e6000",
+      "drive_id": "1yX5canIFe6d2fdXt0dYqqiEdednLfgHD",
+      "url": "https://drive.google.com/uc?export=download&id=1yX5canIFe6d2fdXt0dYqqiEdednLfgHD",
+      "filename": "1.jpg",
+      "source_wp_attachment_id": 786,
+      "source_wp_path": "wp-content/uploads/2023/05/1.jpg",
+      "source_sha256": "9e2d50c1c3fbbfc6b498b58afe5508ca63dfe0e376e34e082f63df46acde860a",
+      "source_size_bytes": 56705
+    },
+    {
+      "source_id": "wp-media-797-6300fe3cd219",
+      "drive_id": "1CDwOfy962a2cysDsU__7P48NCcv-G3Bs",
+      "url": "https://drive.google.com/uc?export=download&id=1CDwOfy962a2cysDsU__7P48NCcv-G3Bs",
+      "filename": "3.jpg",
+      "source_wp_attachment_id": 797,
+      "source_wp_path": "wp-content/uploads/2023/05/3.jpg",
+      "source_sha256": "01d4ab0b63e241699f5f860040dee691e007bfb552fd64c0f0fe008ef445161a",
+      "source_size_bytes": 110668
+    },
+    {
+      "source_id": "wp-media-799-c62b440c6625",
+      "drive_id": "1Ogspby7pUcSqij4iOezueLxRu7zroidE",
+      "url": "https://drive.google.com/uc?export=download&id=1Ogspby7pUcSqij4iOezueLxRu7zroidE",
+      "filename": "4-1.jpg",
+      "source_wp_attachment_id": 799,
+      "source_wp_path": "wp-content/uploads/2023/05/4-1.jpg",
+      "source_sha256": "37850b7927bed5109e96aeea53ccff67975ea25e4b64843583624b717e2a7da3",
+      "source_size_bytes": 44571
+    },
+    {
+      "source_id": "wp-media-798-29b2dad87d6f",
+      "drive_id": "1p_Nowad14NPn_HEWMHzRyK2sS6KW896Z",
+      "url": "https://drive.google.com/uc?export=download&id=1p_Nowad14NPn_HEWMHzRyK2sS6KW896Z",
+      "filename": "4.jpg",
+      "source_wp_attachment_id": 798,
+      "source_wp_path": "wp-content/uploads/2023/05/4.jpg",
+      "source_sha256": "37850b7927bed5109e96aeea53ccff67975ea25e4b64843583624b717e2a7da3",
+      "source_size_bytes": 44571
+    },
+    {
+      "source_id": "wp-media-800-aa6ad85ec092",
+      "drive_id": "19wuU4ad2VY-z-o25HYs7OEQGqgZAbRdu",
+      "url": "https://drive.google.com/uc?export=download&id=19wuU4ad2VY-z-o25HYs7OEQGqgZAbRdu",
+      "filename": "5.jpg",
+      "source_wp_attachment_id": 800,
+      "source_wp_path": "wp-content/uploads/2023/05/5.jpg",
+      "source_sha256": "773e669b8528bbdb2488fdd3cf921edc9ed1b5e4366e2c9e9a94a4dc17435573",
+      "source_size_bytes": 83657
+    },
+    {
+      "source_id": "wp-media-804-f59d9a0e118b",
+      "drive_id": "1ZnjZ9tdKyamgcvNpvTd5LTeLVtuRFbAZ",
+      "url": "https://drive.google.com/uc?export=download&id=1ZnjZ9tdKyamgcvNpvTd5LTeLVtuRFbAZ",
+      "filename": "6.jpg",
+      "source_wp_attachment_id": 804,
+      "source_wp_path": "wp-content/uploads/2023/05/6.jpg",
+      "source_sha256": "a22f91f241cbec9f87e24dee64afd4c69d829fce9c8177b74cec2620ad81948d",
+      "source_size_bytes": 56079
+    },
+    {
+      "source_id": "wp-media-803-e067ce575395",
+      "drive_id": "1quvF7g_TQmMDxYTWKs_auNxEtz4dSHEO",
+      "url": "https://drive.google.com/uc?export=download&id=1quvF7g_TQmMDxYTWKs_auNxEtz4dSHEO",
+      "filename": "7.jpg",
+      "source_wp_attachment_id": 803,
+      "source_wp_path": "wp-content/uploads/2023/05/7.jpg",
+      "source_sha256": "490b5ea72454873425cddaf5038dcaa72036c67c6c92d9464e1eb03f8feafae5",
+      "source_size_bytes": 68899
+    },
+    {
+      "source_id": "wp-media-808-50ee59fdfd39",
+      "drive_id": "1NJvcQbAvXNVGm1j93BdrtIhivyADziTZ",
+      "url": "https://drive.google.com/uc?export=download&id=1NJvcQbAvXNVGm1j93BdrtIhivyADziTZ",
+      "filename": "8.jpg",
+      "source_wp_attachment_id": 808,
+      "source_wp_path": "wp-content/uploads/2023/05/8.jpg",
+      "source_sha256": "c2e97e2e9339e40ce05b81588039ee4f85a5d1ba77003ff1044aa6e03e8d1305",
+      "source_size_bytes": 44585
+    },
+    {
+      "source_id": "wp-media-809-821ba2a91e96",
+      "drive_id": "18ai0LcZ7P5P1KdEaJT1WSHvSj1MzdZro",
+      "url": "https://drive.google.com/uc?export=download&id=18ai0LcZ7P5P1KdEaJT1WSHvSj1MzdZro",
+      "filename": "9.jpg",
+      "source_wp_attachment_id": 809,
+      "source_wp_path": "wp-content/uploads/2023/05/9.jpg",
+      "source_sha256": "336917eef2139c27d8b96d9798b6e7de489777603822c23e2dc088b915b3a4c7",
+      "source_size_bytes": 87395
+    },
+    {
+      "source_id": "wp-media-840-7c389ffcfdde",
+      "drive_id": "1rNBN50-8qH5P-eOWJyNmiSAp67w0iEv1",
+      "url": "https://drive.google.com/uc?export=download&id=1rNBN50-8qH5P-eOWJyNmiSAp67w0iEv1",
+      "filename": "distributed_resonator_2.png",
+      "source_wp_attachment_id": 840,
+      "source_wp_path": "wp-content/uploads/2023/05/distributed_resonator_2.png",
+      "source_sha256": "ec6d81589524fbbcd5f3ef818a3a39b5c07f717d0192eb104e92c576513121a1",
+      "source_size_bytes": 204877
+    },
+    {
+      "source_id": "wp-media-885-5131fbb89a8a",
+      "drive_id": "1f45tF7q1lLfuLbdllMsdd7sYuO8GBQq1",
+      "url": "https://drive.google.com/uc?export=download&id=1f45tF7q1lLfuLbdllMsdd7sYuO8GBQq1",
+      "filename": "fig-1-monopole-antenna.png",
+      "source_wp_attachment_id": 885,
+      "source_wp_path": "wp-content/uploads/2023/05/fig-1-monopole-antenna.png",
+      "source_sha256": "1d8c8d3988602d66fef772729a4456ee0b899ca938134d9187bb6dc5b4bbbd2c",
+      "source_size_bytes": 122192
+    },
+    {
+      "source_id": "wp-media-783-f154d8a1eb09",
+      "drive_id": "1BnKhQNgz-t18xIDuqdgooN3cwWpmH_k3",
+      "url": "https://drive.google.com/uc?export=download&id=1BnKhQNgz-t18xIDuqdgooN3cwWpmH_k3",
+      "filename": "fig-1.jpg",
+      "source_wp_attachment_id": 783,
+      "source_wp_path": "wp-content/uploads/2023/05/fig-1.jpg",
+      "source_sha256": "6f9706ce2a722dbc05f1a95fce48ab6018a77a1f7a09231381cd44148219ddb7",
+      "source_size_bytes": 53899
+    },
+    {
+      "source_id": "wp-media-789-dee7e4a802ee",
+      "drive_id": "1GMf3xLjoWmWRVwVEYrXuhlGfFn7g5MqF",
+      "url": "https://drive.google.com/uc?export=download&id=1GMf3xLjoWmWRVwVEYrXuhlGfFn7g5MqF",
+      "filename": "phase-shilfter.jpg",
+      "source_wp_attachment_id": 789,
+      "source_wp_path": "wp-content/uploads/2023/05/phase-shilfter.jpg",
+      "source_sha256": "868ba2b36b0b59c9da0eb08becede93d5f0703ea3688859040d29126eea33cb3",
+      "source_size_bytes": 112991
+    },
+    {
+      "source_id": "wp-media-792-6733e6d18d1c",
+      "drive_id": "12ON0L173l3QjJlYG3PFA-uhS6OacPTCj",
+      "url": "https://drive.google.com/uc?export=download&id=12ON0L173l3QjJlYG3PFA-uhS6OacPTCj",
+      "filename": "rf-transceivers.jpg",
+      "source_wp_attachment_id": 792,
+      "source_wp_path": "wp-content/uploads/2023/05/rf-transceivers.jpg",
+      "source_sha256": "00fb5794e1792d4d33f07aa40a921ac934414500d33e57858f2e781beb1fe335",
+      "source_size_bytes": 112836
+    },
+    {
+      "source_id": "wp-media-901-24b87f4e59d8",
+      "drive_id": "1rmsSUioTYsofr78-y-ida6l7Zy9aSzef",
+      "url": "https://drive.google.com/uc?export=download&id=1rmsSUioTYsofr78-y-ida6l7Zy9aSzef",
+      "filename": "fig1-1.png",
+      "source_wp_attachment_id": 901,
+      "source_wp_path": "wp-content/uploads/2023/06/fig1-1.png",
+      "source_sha256": "8d82ff54a3d2e0f93ce5339a388723d1481635c4e55e4fb8fa75677c04acff42",
+      "source_size_bytes": 5984
+    },
+    {
+      "source_id": "wp-media-899-1001732f95fc",
+      "drive_id": "1CIT7ElWZRJHHCxd6WyseLQ5BkZXUfPZ8",
+      "url": "https://drive.google.com/uc?export=download&id=1CIT7ElWZRJHHCxd6WyseLQ5BkZXUfPZ8",
+      "filename": "screen-shot-2023-06-12-at-16-10-17.png",
+      "source_wp_attachment_id": 899,
+      "source_wp_path": "wp-content/uploads/2023/06/screen-shot-2023-06-12-at-16-10-17.png",
+      "source_sha256": "de9e2122164cf9375db1267fbeffe40a89dd5b92cf9ae543222f3af43fb58ece",
+      "source_size_bytes": 172107
+    },
+    {
+      "source_id": "wp-media-908-d030e2854101",
+      "drive_id": "1TLnBUcaTElz_KL9sEgJbBvcjHzc_9bm2",
+      "url": "https://drive.google.com/uc?export=download&id=1TLnBUcaTElz_KL9sEgJbBvcjHzc_9bm2",
+      "filename": "screen-shot-2023-06-13-at-08-23-42-2.png",
+      "source_wp_attachment_id": 908,
+      "source_wp_path": "wp-content/uploads/2023/06/screen-shot-2023-06-13-at-08-23-42-2.png",
+      "source_sha256": "5cf3a2f86cc6fe9f23e125456baf64847f0ddc5a2bdde0a5dcff19b863d832b7",
+      "source_size_bytes": 16730
+    },
+    {
+      "source_id": "wp-media-909-48a40d1a405e",
+      "drive_id": "18ZaS3DrwSTjbmLXvg4rhRg2K9KEgPQov",
+      "url": "https://drive.google.com/uc?export=download&id=18ZaS3DrwSTjbmLXvg4rhRg2K9KEgPQov",
+      "filename": "screen-shot-2023-06-13-at-08-28-57.png",
+      "source_wp_attachment_id": 909,
+      "source_wp_path": "wp-content/uploads/2023/06/screen-shot-2023-06-13-at-08-28-57.png",
+      "source_sha256": "04e4ee22b873d0c699acc8c71984e8ee28ba191bf57ffab6bc920be329857dcc",
+      "source_size_bytes": 12382
+    },
+    {
+      "source_id": "wp-media-910-fedcee8bad41",
+      "drive_id": "1tbBaJn6zGcW82kcqN1V3Re_rmTeJXw6s",
+      "url": "https://drive.google.com/uc?export=download&id=1tbBaJn6zGcW82kcqN1V3Re_rmTeJXw6s",
+      "filename": "screen-shot-2023-06-13-at-08-30-54.png",
+      "source_wp_attachment_id": 910,
+      "source_wp_path": "wp-content/uploads/2023/06/screen-shot-2023-06-13-at-08-30-54.png",
+      "source_sha256": "4acc2927bc8851a384749a67edff8dc0c038f85afaa87dbf7e7b54565cbe7d1e",
+      "source_size_bytes": 31851
+    },
+    {
+      "source_id": "wp-media-911-2f4c43ed1e2d",
+      "drive_id": "1oADv3ZN_Y8sNz13YekbA_gou_CEW33Wk",
+      "url": "https://drive.google.com/uc?export=download&id=1oADv3ZN_Y8sNz13YekbA_gou_CEW33Wk",
+      "filename": "screen-shot-2023-06-13-at-08-33-37.png",
+      "source_wp_attachment_id": 911,
+      "source_wp_path": "wp-content/uploads/2023/06/screen-shot-2023-06-13-at-08-33-37.png",
+      "source_sha256": "4de75d31d9c036eff4768e8139a1f4c0ad2ef95fd8379094fc2b411ff32a516c",
+      "source_size_bytes": 18828
+    },
+    {
+      "source_id": "wp-media-914-d3800f42cecc",
+      "drive_id": "1F5qVuV8FyqwFqIWoKqKY3j73rwd_QepU",
+      "url": "https://drive.google.com/uc?export=download&id=1F5qVuV8FyqwFqIWoKqKY3j73rwd_QepU",
+      "filename": "screen-shot-2023-06-13-at-08-37-14.png",
+      "source_wp_attachment_id": 914,
+      "source_wp_path": "wp-content/uploads/2023/06/screen-shot-2023-06-13-at-08-37-14.png",
+      "source_sha256": "7fbc34611b42b2bddf463a714159ea90c45fecd112cfbef1d730eac19fb268af",
+      "source_size_bytes": 76757
+    },
+    {
+      "source_id": "wp-media-916-bd4d88d93049",
+      "drive_id": "1cJasHBLXOiZ1ZHiADCwNeRVBqK9iKbf9",
+      "url": "https://drive.google.com/uc?export=download&id=1cJasHBLXOiZ1ZHiADCwNeRVBqK9iKbf9",
+      "filename": "screen-shot-2023-06-13-at-08-39-11.png",
+      "source_wp_attachment_id": 916,
+      "source_wp_path": "wp-content/uploads/2023/06/screen-shot-2023-06-13-at-08-39-11.png",
+      "source_sha256": "793e12f3e22c8590dcaefdc55aca31910d76e3e5fdfc731e79a402cd76c8daf9",
+      "source_size_bytes": 114006
+    },
+    {
+      "source_id": "wp-media-917-68e7c4f81e6f",
+      "drive_id": "1rDeVwjEPVJXAn3SzqfwSHC-aLWfNifNv",
+      "url": "https://drive.google.com/uc?export=download&id=1rDeVwjEPVJXAn3SzqfwSHC-aLWfNifNv",
+      "filename": "screen-shot-2023-06-13-at-08-45-28.png",
+      "source_wp_attachment_id": 917,
+      "source_wp_path": "wp-content/uploads/2023/06/screen-shot-2023-06-13-at-08-45-28.png",
+      "source_sha256": "c698971352de0b33d5d2e13f8a86c3b548d7b98ec56f28ce7151ea148854f84e",
+      "source_size_bytes": 10865
+    },
+    {
+      "source_id": "wp-media-918-879086ead30e",
+      "drive_id": "1qaNqVfrfE7SOZTP9yEhCiK71IRAt74Ok",
+      "url": "https://drive.google.com/uc?export=download&id=1qaNqVfrfE7SOZTP9yEhCiK71IRAt74Ok",
+      "filename": "screen-shot-2023-06-13-at-08-47-50.png",
+      "source_wp_attachment_id": 918,
+      "source_wp_path": "wp-content/uploads/2023/06/screen-shot-2023-06-13-at-08-47-50.png",
+      "source_sha256": "45f4e83131d6eb2cddd66e3cd2e7b2273407237c41a79f0d4588b88f15d89217",
+      "source_size_bytes": 21722
+    },
+    {
+      "source_id": "wp-media-966-7d578e5fce46",
+      "drive_id": "1MCMHbF3KuUtkEJmvcFolJNn9WZTsxFBs",
+      "url": "https://drive.google.com/uc?export=download&id=1MCMHbF3KuUtkEJmvcFolJNn9WZTsxFBs",
+      "filename": "patent-1.png",
+      "source_wp_attachment_id": 966,
+      "source_wp_path": "wp-content/uploads/2023/07/patent-1.png",
+      "source_sha256": "14733de7236a89a499c06fbb2a0dbcd89a638250d326c40c98d47e2b6c5c4774",
+      "source_size_bytes": 166466
+    },
+    {
+      "source_id": "wp-media-967-6a58aae325ee",
+      "drive_id": "10iCHBMVUNR64lT0WT0u1kZIjmwPFlGv-",
+      "url": "https://drive.google.com/uc?export=download&id=10iCHBMVUNR64lT0WT0u1kZIjmwPFlGv-",
+      "filename": "research-1-1.png",
+      "source_wp_attachment_id": 967,
+      "source_wp_path": "wp-content/uploads/2023/07/research-1-1.png",
+      "source_sha256": "46d556b1215263ba6e77510d8a21ae9661e566205c26c5fed548835d495cbb64",
+      "source_size_bytes": 177100
+    },
+    {
+      "source_id": "wp-media-968-cccc3ca54a1f",
+      "drive_id": "1cfucqrVFhIbacFTJiBAvm5OO36jyEFml",
+      "url": "https://drive.google.com/uc?export=download&id=1cfucqrVFhIbacFTJiBAvm5OO36jyEFml",
+      "filename": "workshop-1.png",
+      "source_wp_attachment_id": 968,
+      "source_wp_path": "wp-content/uploads/2023/07/workshop-1.png",
+      "source_sha256": "942fe9df733f29daf80287f9c197f1d72e81ccdcbfb737e64143dfb2c3d0df3d",
+      "source_size_bytes": 232130
+    },
+    {
+      "source_id": "wp-media-1184-a24aa87f9deb",
+      "drive_id": "1WrnYyNnZ7-EM7ktD6jkDhsBCXTpSDW73",
+      "url": "https://drive.google.com/uc?export=download&id=1WrnYyNnZ7-EM7ktD6jkDhsBCXTpSDW73",
+      "filename": "analogue-phase-detector.png",
+      "source_wp_attachment_id": 1184,
+      "source_wp_path": "wp-content/uploads/2023/08/analogue-phase-detector.png",
+      "source_sha256": "8e0919070ecd1b5621591954c318f54dfaa63edd99156a579f23c279f7ce5d3a",
+      "source_size_bytes": 39031
+    },
+    {
+      "source_id": "wp-media-1267-438d5ecdcbe7",
+      "drive_id": "1LrwKA9VRDqdwny6faAmDqdzaJ-rlyz73",
+      "url": "https://drive.google.com/uc?export=download&id=1LrwKA9VRDqdwny6faAmDqdzaJ-rlyz73",
+      "filename": "bulja-1.jpg",
+      "source_wp_attachment_id": 1267,
+      "source_wp_path": "wp-content/uploads/2023/08/bulja-1.jpg",
+      "source_sha256": "f6715e90a71fe631ec7724f13cc69fbc5ad31314af1de1012cff07a398b52682",
+      "source_size_bytes": 18048
+    },
+    {
+      "source_id": "wp-media-1271-c84ffe17c5ab",
+      "drive_id": "1_nK_eFDePhkogmtcUeUFimtO2M6XkcRy",
+      "url": "https://drive.google.com/uc?export=download&id=1_nK_eFDePhkogmtcUeUFimtO2M6XkcRy",
+      "filename": "bulja-3.jpg",
+      "source_wp_attachment_id": 1271,
+      "source_wp_path": "wp-content/uploads/2023/08/bulja-3.jpg",
+      "source_sha256": "351ebfc2ec44916c0a230d801feca071de5b88b59a54b725f568faa590d40312",
+      "source_size_bytes": 104180
+    },
+    {
+      "source_id": "wp-media-1291-230a56d7ee02",
+      "drive_id": "174boSdCxCuMP1_qLfAruGhe_2kB9RiRj",
+      "url": "https://drive.google.com/uc?export=download&id=174boSdCxCuMP1_qLfAruGhe_2kB9RiRj",
+      "filename": "ceramic1-removebg-preview.png",
+      "source_wp_attachment_id": 1291,
+      "source_wp_path": "wp-content/uploads/2023/08/ceramic1-removebg-preview.png",
+      "source_sha256": "8285fcb35ed8db05263fcae1c7779df16a7078a6eb370475ed08e9c39a046851",
+      "source_size_bytes": 132286
+    },
+    {
+      "source_id": "wp-media-1294-aa198ed03ea4",
+      "drive_id": "110v5YjDfVklvsASGG7KtD_POSuJoKEw9",
+      "url": "https://drive.google.com/uc?export=download&id=110v5YjDfVklvsASGG7KtD_POSuJoKEw9",
+      "filename": "ceramic1.jpg",
+      "source_wp_attachment_id": 1294,
+      "source_wp_path": "wp-content/uploads/2023/08/ceramic1.jpg",
+      "source_sha256": "9ad16d51610752c441d8d8558633253167b0276e68cd2c687ea5611f473667b0",
+      "source_size_bytes": 49444
+    },
+    {
+      "source_id": "wp-media-1303-5d135d471a8e",
+      "drive_id": "17nTYgFN97GfXYj_dUgBDqPSQt_yxy-bM",
+      "url": "https://drive.google.com/uc?export=download&id=17nTYgFN97GfXYj_dUgBDqPSQt_yxy-bM",
+      "filename": "pcb-1.jpg",
+      "source_wp_attachment_id": 1303,
+      "source_wp_path": "wp-content/uploads/2023/08/pcb-1.jpg",
+      "source_sha256": "00233168da9bcb7d54b316d9d5f8c4d83d9f81d643dca476b93d9d491e4ecb8e",
+      "source_size_bytes": 69555
+    },
+    {
+      "source_id": "wp-media-1304-47a5053a2e25",
+      "drive_id": "1I5g_G-IoEdxHw_x_zQwcfAT8JVGtqD1s",
+      "url": "https://drive.google.com/uc?export=download&id=1I5g_G-IoEdxHw_x_zQwcfAT8JVGtqD1s",
+      "filename": "pcb-2.jpg",
+      "source_wp_attachment_id": 1304,
+      "source_wp_path": "wp-content/uploads/2023/08/pcb-2.jpg",
+      "source_sha256": "d9a577a49c1fabe31bff8701c20ce7593bfa6dba2327726ff2d16e7cff486842",
+      "source_size_bytes": 68646
+    },
+    {
+      "source_id": "wp-media-1305-c093d347a0d7",
+      "drive_id": "18fFv_1Ms4mokOW1pigsLUKebyaF_j1qX",
+      "url": "https://drive.google.com/uc?export=download&id=18fFv_1Ms4mokOW1pigsLUKebyaF_j1qX",
+      "filename": "pcb-3.jpg",
+      "source_wp_attachment_id": 1305,
+      "source_wp_path": "wp-content/uploads/2023/08/pcb-3.jpg",
+      "source_sha256": "9dc097f963bbf66636584d2e667cc595d1d5cc1e6b3870bdf094cdbdf429c961",
+      "source_size_bytes": 78893
+    },
+    {
+      "source_id": "wp-media-1400-11ea2d31d459",
+      "drive_id": "15dmEhMu9kTzXCeNO3_66k0H7uYXRBL7S",
+      "url": "https://drive.google.com/uc?export=download&id=15dmEhMu9kTzXCeNO3_66k0H7uYXRBL7S",
+      "filename": "img.png",
+      "source_wp_attachment_id": 1400,
+      "source_wp_path": "wp-content/uploads/2023/12/img.png",
+      "source_sha256": "38322bc0ed356ddf041b6a5c286f3f4e0b69ff76d7cdfcb11ba15c4aacb6c9d8",
+      "source_size_bytes": 601338
+    },
+    {
+      "source_id": "wp-media-1415-eb2b9760efab",
+      "drive_id": "1WFrlxnzTomJVR1RAk3mlobFmrLtt28Jy",
+      "url": "https://drive.google.com/uc?export=download&id=1WFrlxnzTomJVR1RAk3mlobFmrLtt28Jy",
+      "filename": "10.png",
+      "source_wp_attachment_id": 1415,
+      "source_wp_path": "wp-content/uploads/2024/01/10.png",
+      "source_sha256": "fa823026757f0549f2218372708609cbc3482e558e8cf9db67d18a905f102629",
+      "source_size_bytes": 151297
+    },
+    {
+      "source_id": "wp-media-1416-9d5e6feebce1",
+      "drive_id": "1tUJPPy39X9LOlE4wgD7FDr78uX6NbVv4",
+      "url": "https://drive.google.com/uc?export=download&id=1tUJPPy39X9LOlE4wgD7FDr78uX6NbVv4",
+      "filename": "11.png",
+      "source_wp_attachment_id": 1416,
+      "source_wp_path": "wp-content/uploads/2024/01/11.png",
+      "source_sha256": "e8f06449b5bc71fb9cbb46dae15f97f47fcc0b7fc3e36a8d7c2e575daf9308cb",
+      "source_size_bytes": 129099
+    },
+    {
+      "source_id": "wp-media-1419-341a286bec48",
+      "drive_id": "1a3pF12DuhrLPuyAkwEl6BDN4nmh0ywCf",
+      "url": "https://drive.google.com/uc?export=download&id=1a3pF12DuhrLPuyAkwEl6BDN4nmh0ywCf",
+      "filename": "14.png",
+      "source_wp_attachment_id": 1419,
+      "source_wp_path": "wp-content/uploads/2024/01/14.png",
+      "source_sha256": "42d5caa46fb94051690a882a9349512548166e9cc90312c5dba539e2373e3623",
+      "source_size_bytes": 75896
+    },
+    {
+      "source_id": "wp-media-1420-2400333ca7f3",
+      "drive_id": "1RYWEkwU9yivp45xmF2djQRakawYWr8aJ",
+      "url": "https://drive.google.com/uc?export=download&id=1RYWEkwU9yivp45xmF2djQRakawYWr8aJ",
+      "filename": "15.png",
+      "source_wp_attachment_id": 1420,
+      "source_wp_path": "wp-content/uploads/2024/01/15.png",
+      "source_sha256": "25c3bae416f2ecfdcc9699dba007e6f7a4c10994e4642f9a05a2e36e0f971efc",
+      "source_size_bytes": 216752
+    },
+    {
+      "source_id": "wp-media-1404-390d7cbb58e5",
+      "drive_id": "1HA7ZvoKRFU5y7qZ_5T7Q6NX1XsSslzgD",
+      "url": "https://drive.google.com/uc?export=download&id=1HA7ZvoKRFU5y7qZ_5T7Q6NX1XsSslzgD",
+      "filename": "2.png",
+      "source_wp_attachment_id": 1404,
+      "source_wp_path": "wp-content/uploads/2024/01/2.png",
+      "source_sha256": "f4eac9bfb2c7f01d36ce33331b5766faa469035ad0d16c2f8ceaf4f358e99716",
+      "source_size_bytes": 95208,
+      "formula_transcription_html": "<div class=\"drbulja-archive-math-transcription\" data-review=\"visually-transcribed-formula-only\">\n<div class=\"drbulja-scientific-equation\">\\[\nK=\\begin{bmatrix}\n0 & 0.02016 & 0 \\\\\n0.02016 & 0 & 0.02016 \\\\\n0 & 0.02016 & 0\n\\end{bmatrix} \\tag{1}\n\\]</div>\n<p>with external (input and output couplings) \\(K_{01}=K_{34}=0.02162\\).</p>\n<p>Or in the <strong>normalized</strong> form using the equality \\(M_{ij}=K_{ij}\\frac{f_0}{BW}\\), the K matrix (1) becomes:</p>\n<div class=\"drbulja-scientific-equation\">\\[\nM=\\begin{bmatrix}\n0 & 0.9071 & 0 \\\\\n0.9071 & 0 & 0.9071 \\\\\n0 & 0.9071 & 0\n\\end{bmatrix} \\tag{2}\n\\]</div>\n<p>with external (input and output couplings) \\(M_{01}=M_{34}=0.9728\\).</p>\n</div>"
+    },
+    {
+      "source_id": "wp-media-1405-bd2bf8ab0933",
+      "drive_id": "1OLnK5_uZ_3IbgWKpilfKtfAtatCVTf9j",
+      "url": "https://drive.google.com/uc?export=download&id=1OLnK5_uZ_3IbgWKpilfKtfAtatCVTf9j",
+      "filename": "3.png",
+      "source_wp_attachment_id": 1405,
+      "source_wp_path": "wp-content/uploads/2024/01/3.png",
+      "source_sha256": "72ddb463f92b7bd8ee67687eb8687a6dd9d6dbfc45f2293ed11663bff2bb8749",
+      "source_size_bytes": 63446
+    },
+    {
+      "source_id": "wp-media-1406-ac2f392faba5",
+      "drive_id": "15NGqM0T7ypdDL8wwBpiqWPvcIrwFrbi_",
+      "url": "https://drive.google.com/uc?export=download&id=15NGqM0T7ypdDL8wwBpiqWPvcIrwFrbi_",
+      "filename": "33.png",
+      "source_wp_attachment_id": 1406,
+      "source_wp_path": "wp-content/uploads/2024/01/33.png",
+      "source_sha256": "f5941829ceec7ea890c816df6fc424737d83b7401144bec49da119defb27d5f2",
+      "source_size_bytes": 149906
+    },
+    {
+      "source_id": "wp-media-1407-897e4697925c",
+      "drive_id": "1_ZiiRJvnKBkq5U-EqIaVism9_dLustIG",
+      "url": "https://drive.google.com/uc?export=download&id=1_ZiiRJvnKBkq5U-EqIaVism9_dLustIG",
+      "filename": "44.png",
+      "source_wp_attachment_id": 1407,
+      "source_wp_path": "wp-content/uploads/2024/01/44.png",
+      "source_sha256": "e6a19ac1d371566e99abf93e67ea601f4719641fb709b6f7400a4dea7ece052a",
+      "source_size_bytes": 170390,
+      "formula_transcription_html": "<div class=\"drbulja-archive-math-transcription\" data-review=\"visually-transcribed-formula-only\">\n<div class=\"drbulja-scientific-equation\">\\[\nf_1=\\frac{\\sqrt{L_0^{2}Y_t^{2}+4L_0C_0}+L_0Y_t}{4\\pi L_0C_0}\\quad\\text{and}\\quad\nf_2=\\frac{\\sqrt{L_0^{2}Y_t^{2}+4L_0C_0}-L_0Y_t}{4\\pi L_0C_0}\\tag{3}\n\\]</div>\n<p>The difference between these two frequencies:</p>\n<div class=\"drbulja-scientific-equation\">\\[\\Delta f=f_1-f_2=\\frac{Y_t}{2\\pi C_0}\\tag{4}\\]</div>\n<p>is proportional to \\(Y_t\\). Or in other words, the frequency separation increases as the coupling between the two resonators increases. The coupling between two resonators as depicted in Fig. 3 is calculated from the two knowledge of the distinct resonant frequencies \\(f_1\\) and \\(f_2\\) in the following way:</p>\n<div class=\"drbulja-scientific-equation\">\\[K=\\frac{\\Delta f}{f_{mid}},\\quad\\text{where}\\quad f_{mid}=\\frac{f_1+f_2}{2}\\tag{5}\\]</div>\n<p>Manipulating (4) and (5) yields the relationship between the actual coupling coefficient, \\(K\\), and the values of the admittance transformer, \\(Y_t\\):</p>\n<div class=\"drbulja-scientific-equation\">\\[K=\\frac{Y_t}{\\pi C_0(f_1+f_2)}\\quad\\text{or}\\quad Y_t=K\\pi C_0(f_1+f_2)\\tag{6}\\]</div>\n</div>"
+    },
+    {
+      "source_id": "wp-media-1408-81bedceda652",
+      "drive_id": "1unvQbd8RoB3PW1sWL6Wg16djazVEwpIv",
+      "url": "https://drive.google.com/uc?export=download&id=1unvQbd8RoB3PW1sWL6Wg16djazVEwpIv",
+      "filename": "45.png",
+      "source_wp_attachment_id": 1408,
+      "source_wp_path": "wp-content/uploads/2024/01/45.png",
+      "source_sha256": "2abf9048eb7c6e6cac6dfd0620e5b3676039b0226f1068dae761dbcd73ec7dda",
+      "source_size_bytes": 17581
+    },
+    {
+      "source_id": "wp-media-1410-7e148329d8f5",
+      "drive_id": "1yJEDrZQ3H3SWfT5EIEtJ_foI1FSKMWR-",
+      "url": "https://drive.google.com/uc?export=download&id=1yJEDrZQ3H3SWfT5EIEtJ_foI1FSKMWR-",
+      "filename": "6.png",
+      "source_wp_attachment_id": 1410,
+      "source_wp_path": "wp-content/uploads/2024/01/6.png",
+      "source_sha256": "917f96088a2a75b00aeac8c299632fff8932b7ab33ecd3616f18a682e905dbac",
+      "source_size_bytes": 15527,
+      "formula_transcription_html": "<div class=\"drbulja-archive-math-transcription\" data-review=\"visually-transcribed-formula-only\">\n<div class=\"drbulja-scientific-equation\">\\[\nQ_{ext}=\\frac{f_0}{BW(M_{01}^{2})}\\quad\\text{or}\\quad Q_{ext}=\\frac{BW}{f_0(K_{01}^{2})}\\tag{7}\n\\]</div>\n</div>"
+    },
+    {
+      "source_id": "wp-media-1412-ec780ec4bbd3",
+      "drive_id": "13Qd2k0hmZZgowyVS-t5Nnvr0mG_9GVO-",
+      "url": "https://drive.google.com/uc?export=download&id=13Qd2k0hmZZgowyVS-t5Nnvr0mG_9GVO-",
+      "filename": "7.png",
+      "source_wp_attachment_id": 1412,
+      "source_wp_path": "wp-content/uploads/2024/01/7.png",
+      "source_sha256": "8c590cb842ab849f144c04b39d3f85f4ed4f0fe12db53032bac1877ddc1e8b00",
+      "source_size_bytes": 92721
+    },
+    {
+      "source_id": "wp-media-1413-428a43aa0db1",
+      "drive_id": "1tNSc1PW8IYUi7llsU93P30APL9TxOC2P",
+      "url": "https://drive.google.com/uc?export=download&id=1tNSc1PW8IYUi7llsU93P30APL9TxOC2P",
+      "filename": "88.png",
+      "source_wp_attachment_id": 1413,
+      "source_wp_path": "wp-content/uploads/2024/01/88.png",
+      "source_sha256": "abd52da35d8bc377d2dee4bca0263b0a79657d55d651a2f993865bf48048449a",
+      "source_size_bytes": 158485
+    },
+    {
+      "source_id": "wp-media-1414-bee42002e0a3",
+      "drive_id": "1uDoiw8eUpK2AsX1meX5nh8_p6VUXkowg",
+      "url": "https://drive.google.com/uc?export=download&id=1uDoiw8eUpK2AsX1meX5nh8_p6VUXkowg",
+      "filename": "9.png",
+      "source_wp_attachment_id": 1414,
+      "source_wp_path": "wp-content/uploads/2024/01/9.png",
+      "source_sha256": "6b6165b296b3fa26fe94bce9a27d1fdf58f40e005d0915be6e7d7798108a134d",
+      "source_size_bytes": 108443
+    },
+    {
+      "source_id": "wp-media-1403-7fdb6506db56",
+      "drive_id": "1q4M-2oAC3WPSfuPrZPUV6iYL1W8q5BEO",
+      "url": "https://drive.google.com/uc?export=download&id=1q4M-2oAC3WPSfuPrZPUV6iYL1W8q5BEO",
+      "filename": "fig-1.png",
+      "source_wp_attachment_id": 1403,
+      "source_wp_path": "wp-content/uploads/2024/01/fig-1.png",
+      "source_sha256": "f94b552651490490b459c2080c9fac96f07de895dc7462fcb407af9206c7bced",
+      "source_size_bytes": 22722
+    },
+    {
+      "source_id": "wp-media-1417-57a905f3aeab",
+      "drive_id": "113TIbJGEP3RjYIBCr2AWDN55fdCjWUhW",
+      "url": "https://drive.google.com/uc?export=download&id=113TIbJGEP3RjYIBCr2AWDN55fdCjWUhW",
+      "filename": "fig-12-response-of-circuit-of-fig-11.png",
+      "source_wp_attachment_id": 1417,
+      "source_wp_path": "wp-content/uploads/2024/01/fig-12-response-of-circuit-of-fig-11.png",
+      "source_sha256": "c3d3e9f8043757486c057829e7b15a97f98d00c395dfdd49cea644da48dbc2d6",
+      "source_size_bytes": 72031
+    },
+    {
+      "source_id": "wp-media-1418-e7b5f657880f",
+      "drive_id": "13oGrHgMwJqxQeKF5MAkserqk_EvaY3Z8",
+      "url": "https://drive.google.com/uc?export=download&id=13oGrHgMwJqxQeKF5MAkserqk_EvaY3Z8",
+      "filename": "fig-13-filter-response-of-fig-8-after-applying-correction-to-capacitor-c2-c2-3-6-ff-the-remaining-capacitors-c1-and-c12-are-set-to-zero.png",
+      "source_wp_attachment_id": 1418,
+      "source_wp_path": "wp-content/uploads/2024/01/fig-13-filter-response-of-fig-8-after-applying-correction-to-capacitor-c2-c2-3-6-ff-the-remaining-capacitors-c1-and-c12-are-set-to-zero.png",
+      "source_sha256": "3be1bc3d6838a619a555f6c9a71b51a0073dc3a47019c36b26e66e46f8a98240",
+      "source_size_bytes": 72785
+    },
+    {
+      "source_id": "wp-media-1409-015a79636ed0",
+      "drive_id": "1FRlMwH6O07m8A4dgoPDiRKd8aaJLfwdS",
+      "url": "https://drive.google.com/uc?export=download&id=1FRlMwH6O07m8A4dgoPDiRKd8aaJLfwdS",
+      "filename": "fig-5-coupling-coefficient-as-function-of-wall-opening-between-two-resonators-of-fig-3.png",
+      "source_wp_attachment_id": 1409,
+      "source_wp_path": "wp-content/uploads/2024/01/fig-5-coupling-coefficient-as-function-of-wall-opening-between-two-resonators-of-fig-3.png",
+      "source_sha256": "e3beb87f8d64bfb573d2c59a988daf1b4a1017e4481bdad969874f5a640ead6f",
+      "source_size_bytes": 54351
+    },
+    {
+      "source_id": "wp-media-1411-d4ca518ec6f0",
+      "drive_id": "1uhLGqqe8VqlGpXsu3vlTsEbayaHiIjZi",
+      "url": "https://drive.google.com/uc?export=download&id=1uhLGqqe8VqlGpXsu3vlTsEbayaHiIjZi",
+      "filename": "fig-6-external-filter-excitation.png",
+      "source_wp_attachment_id": 1411,
+      "source_wp_path": "wp-content/uploads/2024/01/fig-6-external-filter-excitation.png",
+      "source_sha256": "23ab73d0cdb2a5d02cb13e84db3c1be522510a51fc0e42adb94762eedef70f78",
+      "source_size_bytes": 118044
+    },
+    {
+      "source_id": "wp-media-1439-c36d15e6abf3",
+      "drive_id": "17SeTEF6_qiFSWe1uPutsJy5k7GGS-Rxt",
+      "url": "https://drive.google.com/uc?export=download&id=17SeTEF6_qiFSWe1uPutsJy5k7GGS-Rxt",
+      "filename": "search.svg",
+      "source_wp_attachment_id": 1439,
+      "source_wp_path": "wp-content/uploads/2024/01/search.svg",
+      "source_sha256": "9279972ffcc4e065051b0542487ebb04473ee5d5dd3f704fb64f5ff9345cccf0",
+      "source_size_bytes": 1575,
+      "upload_png": "media-archive-assets/17SeTEF6_qiFSWe1uPutsJy5k7GGS-Rxt.png"
+    },
+    {
+      "source_id": "wp-media-1504-96f379456f70",
+      "drive_id": "1p3-3h1xzFO5XJDUO3QtqtRmkaS5x_NyQ",
+      "url": "https://drive.google.com/uc?export=download&id=1p3-3h1xzFO5XJDUO3QtqtRmkaS5x_NyQ",
+      "filename": "10-2.png",
+      "source_wp_attachment_id": 1504,
+      "source_wp_path": "wp-content/uploads/2024/02/10-2.png",
+      "source_sha256": "cfebaf27fa371fde7af23b0c99a802e8fc04daaffa5f070895bb98481d361449",
+      "source_size_bytes": 40257,
+      "formula_transcription_html": "<div class=\"drbulja-archive-math-transcription\" data-review=\"visually-transcribed-formula-only\">\n<div class=\"drbulja-scientific-equation\">\\[\nZ_{1,2}=\\frac{k_{11}^{2}\\pm\\sqrt{k_{11}^{4}-4Z_{0}^{2}k_{12}^{2}}}{2Z_0}\\tag{16}\n\\]</div>\n<p>The double zero condition is achieved when the discriminant in (16) is zero, which takes place when:</p>\n<div class=\"drbulja-scientific-equation\">\\[Z_0=\\frac{k_{11}^{2}}{2k_{12}}\\tag{17}\\]</div>\n<p>Inferring that the double zero of (13) occurs at:</p>\n<div class=\"drbulja-scientific-equation\">\\[Z_{1,2}=\\frac{k_{11}^{2}}{2Z_0}\\tag{18}\\]</div>\n<p>Equating (18) to \\(Z_0\\), as required by (14), one obtains the value for \\(k_{11}\\):</p>\n<div class=\"drbulja-scientific-equation\">\\[k_{11}=Z_0\\sqrt{2}\\tag{19}\\]</div>\n<p>Which upon substitution in (17), yields the value for \\(k_{12}\\):</p>\n<div class=\"drbulja-scientific-equation\">\\[k_{12}=Z_0\\tag{20}\\]</div>\n<p>According to (14), if conditions (19) and (20) are satisfied, the circuit of Fig. 4 (right) will deliver two times</p>\n</div>"
+    },
+    {
+      "source_id": "wp-media-1489-880f2c8be4c7",
+      "drive_id": "1Y49ke0GRnlixTWlLgRh_qn8ir9OUlQ38",
+      "url": "https://drive.google.com/uc?export=download&id=1Y49ke0GRnlixTWlLgRh_qn8ir9OUlQ38",
+      "filename": "9-2.jpg",
+      "source_wp_attachment_id": 1489,
+      "source_wp_path": "wp-content/uploads/2024/02/9-2.jpg",
+      "source_sha256": "d2723eb59fe4db2c9d20d261a2cc8f7d240596e94869e2abb1a09e5b773cd9fb",
+      "source_size_bytes": 91240
+    },
+    {
+      "source_id": "wp-media-1487-2aff4bff34b8",
+      "drive_id": "182MK6vPJV45ebVCIdjbyWy8MT4VxPQe9",
+      "url": "https://drive.google.com/uc?export=download&id=182MK6vPJV45ebVCIdjbyWy8MT4VxPQe9",
+      "filename": "fig7-1.jpg",
+      "source_wp_attachment_id": 1487,
+      "source_wp_path": "wp-content/uploads/2024/02/fig7-1.jpg",
+      "source_sha256": "b5b2849c12459077637eb6e657b4d712957c2b2f98f741e271392a40dcb85706",
+      "source_size_bytes": 64302
+    },
+    {
+      "source_id": "wp-media-1622-0c48cb725035",
+      "drive_id": "155sviE4pez5CqvoVIlszcEnq01N1kllx",
+      "url": "https://drive.google.com/uc?export=download&id=155sviE4pez5CqvoVIlszcEnq01N1kllx",
+      "filename": "avatar.jpg",
+      "source_wp_attachment_id": 1622,
+      "source_wp_path": "wp-content/uploads/2024/06/avatar.jpg",
+      "source_sha256": "3867116a6dec45d912826fbbabffc31a80bc2c809c7eb1b70fc8f029361ff678",
+      "source_size_bytes": 218642
+    },
+    {
+      "source_id": "wp-media-1684-eb112a51006c",
+      "drive_id": "1BNLv3_WEmp8ZZuVs2DVmpUNSHr572u_o",
+      "url": "https://drive.google.com/uc?export=download&id=1BNLv3_WEmp8ZZuVs2DVmpUNSHr572u_o",
+      "filename": "ai-bot-icon.png",
+      "source_wp_attachment_id": 1684,
+      "source_wp_path": "wp-content/uploads/2025/01/ai-bot-icon.png",
+      "source_sha256": "ae8d2023fdcb03df2e6b14e7f09f5f7c57bf3b7add7cc068452d3a8af07a70cf",
+      "source_size_bytes": 43176
+    }
+  ]
+}

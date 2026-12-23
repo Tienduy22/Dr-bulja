@@ -1,0 +1,48 @@
+---
+import { approvedUi, approvedUiScriptDictionary } from "@site/config/approved-ui-copy";
+import { resolveSiteLocale } from "@site/config/locale";
+import { localizePath } from "@site/config/url-policy";
+const locale = resolveSiteLocale(Astro.currentLocale);
+import { resolveMediaUrl } from "@components/media";
+import ArchiveHero from "../../components/page/ArchiveHero.astro";
+import type {PostCardDataProps} from "@components/post";
+import type {ProductCardDataProps} from "@components/product";
+interface ServiceItem {title:string;excerpt?:string|null;image?:unknown;href:string;lines?:readonly {label:string;slug:string}[]}
+interface Props { posts?:readonly PostCardDataProps[]; products?:readonly ProductCardDataProps[]; items?:readonly ServiceItem[]; selectedWorks?:readonly {title:string;href:string;image?:unknown;section?:string;year?:string}[]; services?:readonly ServiceItem[]; editorial?:Record<string,any>; archiveCopy?:Record<string,string>; totalCount?:number; pageSize?:number; labels?:Record<string,string>; allHref?:string; title?:string; summary?:string|null; heroImage?:unknown; editorialHtml?:string|null; editorialFigures?:readonly {key:string;image:unknown}[]; [key:string]:any}
+const {posts=[],products=[],items=[],services=[],selectedWorks=[],editorial={},archiveCopy={},labels={},allHref="/",title="",summary="",totalCount,editorialHtml,heroImage}=Astro.props;
+const cmsHeroUrl = resolveMediaUrl(heroImage);
+// Pass the exact media URL from EmDash to the approved hero CSS.
+const cmsHeroStyle = cmsHeroUrl ? `--drb-hero-image:url(${JSON.stringify(cmsHeroUrl)});` : undefined;
+const count = totalCount ?? posts.length;
+const img = (media:unknown) => typeof media === "string" ? media : resolveMediaUrl(media);
+const short = (t:string|undefined|null,n=145)=>t?.slice(0,n) || "";
+const groups = [...new Set(products.flatMap(p=>p.types?.map(x=>x.label)??[]))];
+const serviceGroups = [...new Set(items.flatMap(p=>p.lines?.map(x=>x.label)??[]))];
+const yearOf=(p:PostCardDataProps)=>p.published?.datetime?.slice(0,4)||"Undated";
+const patentYears=[...new Set(posts.map(yearOf))];
+const cleanTag=(s:string)=>s.toLowerCase().replace(/[^\p{L}\p{N}]+/gu,"-").replace(/(^-|-$)/g,"");
+const t = (english:string) => approvedUi(locale, english);
+---
+
+<div class="drb-approved drb-approved-researches" data-approved-page="researches" style={cmsHeroStyle} data-ui-copy={JSON.stringify(approvedUiScriptDictionary(locale))}>
+<div aria-hidden="true" class="reading-track" id="readingTrack"></div>
+
+<main id="main">
+<ArchiveHero id="research-title" kicker={t("ARCHIVE")} title={locale === "en" ? t("Researches") : (title && title !== "Researches" ? title : t("Researches"))} description={t("Scientific research, publications and technical studies in RF, microwave and wireless engineering.")} ctaLabel={t("EXPLORE RESEARCHES")} ctaHref="#archive" imageUrl={cmsHeroUrl} />
+<section aria-labelledby="featured-heading" class="feature-section section-wrap container" id="featured"><div class="section-line"><span class="section-label">{t("01 / EDITOR'S SELECTION")}</span><span class="line-fill"></span><a class="section-text-link" href="#archive">{t("VIEW FULL ARCHIVE")} <span>↗</span></a></div>
+{posts[0]&&<div class="featured-card"><div class="featured-art"><div class="featured-image-mat">{img(posts[0].featuredImage)&&<img src={img(posts[0].featuredImage)} alt={posts[0].title} loading="lazy"/>}</div><div class="featured-image-meta">{t("SCIENTIFIC RESEARCH")}</div></div><div class="featured-body"><div class="feature-kicker">{t("RESEARCH / SELECTED")}</div><h2>{posts[0].title}</h2><p>{short(posts[0].excerpt,400)}</p><div class="featured-bottom"><a class="btn" href={posts[0].href}>{t("READ RESEARCH ↗")}</a></div></div></div>}
+</section>
+<section aria-labelledby="archive-heading" class="archive-section section-wrap container" id="archive"><div class="archive-head"><div><div class="section-label">{t("02 / COMPLETE JOURNAL")}</div><h2 id="archive-heading">{t("Explore the research")}<span class="orange">.</span></h2><p>{t("Find the right study. Browse by discipline, explore the original figures, and open the full research at its source.")}</p></div><div class="total-number"><strong>{totalCount ?? posts.length}</strong><span>{t("ORIGINAL")}<br/>{t("RESEARCH TITLES")}</span></div></div>
+<div aria-label={t("Research archive search and filters")} class="explorer" role="search"><div class="filter-bar" id="topicFilters" aria-label={t("Filter research topics")}><button class="chip active" data-topic="All" aria-pressed="true" type="button">{t("All research")}</button>{[...new Set(posts.flatMap(p=>p.tags?.slice(0,1).map(x=>x.label)||[]))].slice(0,6).map(tag=><button class="chip" type="button" data-topic={tag} aria-pressed="false">{tag}</button>)}</div><div class="filter-utilities"><label class="search-field"><svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m16 16 5 5"></path></svg><input aria-label={t("Search research articles")} autocomplete="off" id="researchSearch" placeholder={t("Search visible research…")} type="search"/></label><label class="sort-wrap"><span class="sr-only">{t("Sort articles")}</span><select id="sortSelect"><option value="newest">{t("Newest first")}</option><option value="oldest">{t("Oldest first")}</option><option value="title">{t("Title A–Z")}</option></select></label><div aria-label={t("Display mode")} class="display-switch" role="group"><button aria-label={t("Grid view")} aria-pressed="true" class="view-btn active" id="gridView" type="button"><svg fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><rect height="7" rx="1" width="7" x="3" y="3"></rect><rect height="7" rx="1" width="7" x="14" y="3"></rect><rect height="7" rx="1" width="7" x="3" y="14"></rect><rect height="7" rx="1" width="7" x="14" y="14"></rect></svg></button><button aria-label={t("List view")} aria-pressed="false" class="view-btn" id="listView" type="button"><svg fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"></path></svg></button></div></div></div>
+<div class="archive-meta"><span id="resultSummary">{t("Showing the original research archive")}</span><button class="reset-filters" hidden="" id="resetFilters" type="button">{t("Clear filters")} <span>×</span></button></div>
+<div class="research-grid" id="researchGrid" aria-live="polite">{posts.map((post,i)=><article class="research-card" data-topic={post.tags?.[0]?.label || 'All research'} data-title={post.title.toLowerCase()} data-date={post.published?.datetime?.slice(0,10) || ''}><div class="card-media"><a class="card-image-wrap" href={post.href}>{img(post.featuredImage)&&<img src={img(post.featuredImage)} alt={post.title} loading="lazy"/>}</a>{img(post.featuredImage)&&<button class="figure-action" type="button" data-figure={img(post.featuredImage)} data-figure-title={post.title} data-figure-source={post.href} aria-label={`${t("Enlarge original scientific figure for")} ${post.title}`}>{t("⤢ View figure")}</button>}</div><div class="card-copy"><div class="card-meta"><span class="topic">{post.categories?.[0]?.label||t("RESEARCH")}</span><time datetime={post.published?.datetime}>{post.published?.datetime?.slice(0,10)}</time></div><h3 class="card-title"><a href={post.href}>{post.title}</a></h3><p class="card-desc">{short(post.excerpt,200)}</p><a class="card-link" href={post.href}>{t("READ ORIGINAL RESEARCH")} <span>↗</span></a></div></article>)}</div><div class="empty-state" hidden="" id="emptyState"><div class="empty-icon">⌕</div><h3>{t("No matching research")}</h3><p>{t("Try a broader keyword or choose a different topic.")}</p><button class="btn btn-outline" id="emptyReset" type="button">{t("Reset filters")} <span>↗</span></button></div>
+<div class="pagination"><span id="pageSummary"> </span><div class="page-buttons" id="pageButtons"></div></div>
+<noscript><p class="noscript-text">{t("JavaScript enables interactive filters. All visible articles remain linked above.")}</p></noscript>
+</section>
+<section class="closing-section"><div class="closing-inner container"><div class="closing-topline"><span class="section-label">{t("MORE THAN A PUBLICATION LIST")}</span><span aria-hidden="true" class="close-icon">✳</span></div><div class="closing-content"><div><h2>{t("Explore the thinking")}<br/><span>{t("behind the technology.")}</span></h2><p>{t("Discover the broader work in RF engineering, inventions and applied research.")}</p></div><div class="closing-links"><a href={localizePath("/patents/", locale)}>{t("Explore patents")} <span>↗</span></a><a href={localizePath("/about/", locale)}>{t("Meet Dr Bulja")} <span>↗</span></a><a href="mailto:contact@drbulja.com">{t("Discuss research")} <span>↗</span></a></div></div></div></section>
+</main>
+
+<div aria-hidden="true" aria-label={t("Original research figure")} aria-modal="true" class="lightbox" id="figureLightbox" role="dialog"><button aria-label={t("Close image viewer")} class="lightbox-close" id="lightboxClose" type="button">×</button><div class="lightbox-content"><div class="lightbox-image-wrap"><img alt="Original scientific figure" id="lightboxImage"/></div><div class="lightbox-foot"><div><span>{t("ORIGINAL RESEARCH FIGURE")}</span><strong id="lightboxTitle"></strong></div><div class="lightbox-tools"><button aria-label={t("Zoom out")} id="zoomOut" type="button">−</button><span id="zoomAmount">100%</span><button aria-label={t("Zoom in")} id="zoomIn" type="button">+</button><a href={localizePath("/researches/", locale)} id="lightboxOriginal" rel="noopener" target="_blank">{t("OPEN ORIGINAL ↗")}</a></div></div></div></div>
+</div>
+
+

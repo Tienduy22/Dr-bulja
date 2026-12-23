@@ -1,0 +1,73 @@
+---
+import { legacyHref } from "@site/config/legacy-permalinks";
+import { decodeSlug,getEmDashEntry,getSeoMeta } from "emdash";
+import Base from "@layouts/Base.astro";
+import { resolveMediaUrl } from "@components/media";
+import { loadSiteIdentity } from "@queries/site-identity";
+import ServiceDetail from "@site/compositions/ServiceDetail.astro";
+import { resolveSiteLocale, DEFAULT_SITE_LOCALE } from "@site/config/locale";
+import { getSiteMessages } from "@site/config/messages";
+import { entryHref,collectionIndexHref,homeHref } from "@site/config/url-policy";
+const locale=resolveSiteLocale(Astro.currentLocale);
+const messages=getSiteMessages(locale);
+const slug=decodeSlug(Astro.params.slug);
+if(!slug)return new Response(null,{status:404});
+// Services are a real seed-defined EmDash collection. Generated types are updated at clean bootstrap.
+const [result,identityResult]=await Promise.all([
+ getEmDashEntry("services" as any,slug,{locale}),loadSiteIdentity()
+]);
+if(result.error){console.error(`[services:${slug}] Failed to load entry`,result.error);return new Response("Unable to load service",{status:500});}
+if(!result.entry||result.fallbackLocale)return new Response(null,{status:404});
+if(Astro.cache?.enabled){Astro.cache.set(result.cacheHint);Astro.cache.set(identityResult.cacheHint)}
+const service=result.entry;
+const image=resolveMediaUrl(service.data.featured_image,Astro.url.origin);
+const seo=getSeoMeta(service as any,{siteTitle:identityResult.identity.siteTitle,siteUrl:(locale === DEFAULT_SITE_LOCALE ? legacyHref("services", slug) : undefined) ? "https://drbulja.com" : Astro.url.origin,path:((locale === DEFAULT_SITE_LOCALE ? legacyHref("services", slug) : undefined) ?? Astro.url.pathname).replace(/\/$/,""),defaultOgImage:image});
+const href=entryHref("services",service,locale);
+// The locale registry is the single source of supported locales. No dormant vi/zh fallbacks.
+const serviceCopy:Record<string,{label:string;contents:string;toc:string}> = {
+ en:{label:"Services",contents:"Service details",toc:"Service contents"},
+ fr:{label:"Services",contents:"Détails du service",toc:"Sommaire du service"},
+ de:{label:"Dienstleistungen",contents:"Leistungsdetails",toc:"Inhaltsübersicht"},
+ es:{label:"Servicios",contents:"Detalles del servicio",toc:"Índice del servicio"},
+ ja:{label:"サービス",contents:"サービスの詳細",toc:"サービス目次"},
+ ko:{label:"서비스",contents:"서비스 세부 정보",toc:"서비스 목차"},
+ "zh-CN":{label:"服务",contents:"服务详情",toc:"服务目录"},
+};
+const serviceLabels=serviceCopy[locale];
+const serviceLabel=serviceLabels.label;
+const breadcrumbs=[{label:messages.shell.home,href:homeHref(locale)},{label:serviceLabel,href:collectionIndexHref("services",locale)},{label:service.data.title,href}];
+const html=locale === DEFAULT_SITE_LOCALE ? (service.data as unknown as {content_html?:string}).content_html : undefined;
+const serviceData=service.data as unknown as {author_original?:unknown;download_file?:unknown};
+const originalAuthor=serviceData.author_original;
+const authorName=originalAuthor === "admin" ? "Dr. Senad Bulja" : typeof originalAuthor === "string" ? originalAuthor : "Dr. Senad Bulja";
+const published=service.data.publishedAt ? {
+ datetime:service.data.publishedAt.toISOString(),
+ label:new Intl.DateTimeFormat(locale,{day:"2-digit",month:"2-digit",year:"numeric"}).format(service.data.publishedAt),
+}:undefined;
+const downloadUrl=resolveMediaUrl(serviceData.download_file);
+const downloadFilename=serviceData.download_file && typeof serviceData.download_file === "object" && typeof (serviceData.download_file as {filename?:unknown}).filename === "string" ? (serviceData.download_file as {filename:string}).filename : undefined;
+---
+<Base title={seo.title} pageTitle={seo.ogTitle} description={seo.description} image={seo.ogImage} canonical={seo.canonical} robots={seo.robots} content={{collection:"services",id:service.data.id,slug:service.id}}>
+ <ServiceDetail
+  content={(service.data as unknown as {content?:import("emdash").PortableTextBlock[]}).content ?? []}
+  title={service.data.title}
+  html={html}
+  figures={(service.data as unknown as {scientific_figures?:{key:string;image:unknown}[]}).scientific_figures??[]}
+  {breadcrumbs}
+  contentId={service.data.id}
+  authors={[{displayName:authorName}]}
+  {published}
+  {downloadUrl}
+  {downloadFilename}
+  labels={{
+   breadcrumbs:messages.posts.breadcrumbs,
+   service:serviceLabel,
+   author:messages.posts.author,
+   date:messages.posts.published,
+   download:messages.posts.download,
+   contents:serviceLabels.contents,
+   tocLabel:serviceLabels.toc,
+   comments:messages.posts.comments,
+  }}
+ />
+</Base>

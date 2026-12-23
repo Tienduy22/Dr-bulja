@@ -1,0 +1,34 @@
+---
+import Base from "@layouts/Base.astro";
+import { ContentHeader } from "@components/content";
+import { Container, Section, Stack } from "@structure";
+import { resolveSiteLocale } from "@site/config/locale";
+import { getSiteMessages } from "@site/config/messages";
+import { homeHref } from "@site/config/url-policy";
+
+const locale = resolveSiteLocale(Astro.currentLocale);
+const messages = getSiteMessages(locale);
+---
+
+<Base title={messages.notFound.title}>
+	<Section space="xl" class="not-found">
+		<Container width="content">
+			<Stack gap="md" align="start">
+				<p class="eyebrow">404</p>
+				<ContentHeader
+					title={messages.notFound.title}
+					summary={messages.notFound.summary}
+				/>
+				<a class="button" href={homeHref(locale)}>{messages.notFound.home}</a>
+			</Stack>
+		</Container>
+	</Section>
+</Base>
+
+<style>
+	.not-found {
+		min-height: 60vh;
+		display: flex;
+		align-items: center;
+	}
+</style>

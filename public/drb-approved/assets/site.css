@@ -1,0 +1,46 @@
+/* Dr Bulja multi-page demo: scoped safety refinements; each page retains its approved CSS. */
+html { scroll-padding-top: 82px; }
+/* Contain the Services horizontal capability index on phones; maintain its own horizontal swipe. */
+@media (max-width: 1050px) {
+  body[data-page="services"] .capabilities-layout { min-width: 0; max-width: 100%; }
+  body[data-page="services"] .cap-nav, body[data-page="services"] .cap-content { min-width: 0; max-width: 100%; }
+  body[data-page="services"] .cap-nav { overflow: hidden; }
+  body[data-page="services"] .cap-nav-inner { max-width: 100%; min-width: 0; }
+}
+@media (min-width: 881px) and (max-width: 1230px) {
+  body[data-page="researches"] .site-header .nav { gap: 10px; }
+  body[data-page="researches"] .site-header .nav a { font-size: 10px; }
+  body[data-page="researches"] .site-header .head-inner { gap: 18px; }
+}
+@media (min-width: 1061px) and (max-width: 1350px) {
+  body[data-page="workshops"] .site-header .main-nav { gap: 10px; }
+  body[data-page="workshops"] .site-header .main-nav a { font-size: 11px; }
+  body[data-page="patents"] .site-header .main-nav { gap: 9px; }
+  body[data-page="patents"] .site-header .main-nav a { font-size: 11px; }
+}
+@media (min-width: 1021px) and (max-width: 1320px) {
+  body[data-page="tutorials"] .site-header .main-nav { gap: 10px; }
+  body[data-page="tutorials"] .site-header .main-nav a { font-size: 11px; }
+}
+@media (min-width: 1051px) and (max-width: 1320px) {
+  body[data-page="services"] .site-header .site-nav { gap: 10px; }
+  body[data-page="services"] .site-header .site-nav a { font-size: 11px; }
+}
+
+/* The approved archive JS sets element.hidden for filtering, local paging and
+   Show More. Authored display:grid/flex styles must not override [hidden]. */
+.drb-approved [hidden] { display: none !important; }
+
+/* Final approved accent override. This file loads after every page stylesheet. */
+body[data-page="researches"] .section-label,
+body[data-page="researches"] .mobile-hero-cta,
+body[data-page="workshops"] .index-label,
+body[data-page="products"] .catalogue-intro .eyebrow,
+body[data-page="tutorials"] .library .eyebrow,
+body[data-page="services"] .expertise-intro .eyebrow,
+body[data-page="services"] .cap-intro-left .eyebrow,
+body[data-page] .archive-hero__copy > a,
+body[data-page="homepage"] .hero-cta-line .button-primary,
+body[data-page="homepage"] .hero-cta-line .text-link {
+  color: #f8a748 !important;
+}

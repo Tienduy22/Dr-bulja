@@ -1,0 +1,237 @@
+---
+/**
+ * Shared editorial reading layout. The EmDash body is rendered by the existing
+ * Prose component; this component owns presentation only, not CMS queries.
+ * The TOC is generated from real H2/H3 elements in that same body.
+ */
+import type { HTMLAttributes } from "astro/types";
+import type { PortableTextBlock } from "emdash";
+import Prose from "./Prose.astro";
+import Toc from "./Toc.astro";
+import type { ScientificFigureItem } from "./scientific-html";
+
+interface Props {
+  id: string;
+  html?: string | null;
+  content?: PortableTextBlock[];
+  figures?: readonly ScientificFigureItem[];
+  scientificLabels?: {features:string;resources:string;resource:string};
+  contentEdit?: HTMLAttributes<"div">;
+  tocTitle: string;
+  tocLabel: string;
+  summary?: string | null;
+  sourceHref?: string | null;
+  sourceLabel?: string;
+  backHref?: string | null;
+  backLabel?: string;
+  fullWidth?: boolean;
+}
+
+const {
+  id, html, content = [], figures = [], scientificLabels, contentEdit = {},
+  tocTitle, tocLabel, summary, sourceHref, sourceLabel,
+  backHref, backLabel,
+  fullWidth = false,
+} = Astro.props;
+---
+
+<div class:list={["reading-frame", { "reading-frame--full": fullWidth }]}>
+  {!fullWidth && <aside class="reading-frame__aside" aria-label={tocLabel}>
+    <div class="reading-frame__side-inner">
+      <div class="reading-frame__rule" aria-hidden="true"></div>
+      <p class="reading-frame__label">{tocTitle}</p>
+      {summary && <p class="reading-frame__summary">{summary}</p>}
+      <Toc target={`#${id}`} title="" ariaLabel={tocLabel} />
+      {sourceHref && sourceLabel && <a class="reading-frame__source" href={sourceHref} target="_blank" rel="noopener noreferrer">{sourceLabel}<span aria-hidden="true"> ↗</span></a>}
+      {backHref && backLabel && <a class="reading-frame__source" href={backHref}>{backLabel}<span aria-hidden="true"> ↗</span></a>}
+    </div>
+  </aside>}
+  <div class="reading-frame__paper">
+    <Prose
+      {...contentEdit}
+      id={id}
+      data-toc-content
+      content={content}
+      html={html}
+      figures={figures}
+      scientificLabels={scientificLabels}
+      scale="large"
+    />
+  </div>
+</div>
+
+<style>
+  .reading-frame {
+    display: grid;
+    grid-template-columns: minmax(12.5rem, 16.25rem) minmax(0, 1fr);
+    gap: clamp(2rem, 4.2vw, 5.25rem);
+    align-items: start;
+    width: 100%;
+  }
+  .reading-frame--full { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .reading-frame--full .reading-frame__paper {
+    padding: 0;
+    background: transparent;
+    border: 0;
+  }
+  .reading-frame--full .reading-frame__paper :global(.prose) {
+    color: #f3f1ee;
+    font-size: clamp(1rem, 1.18vw, 1.125rem);
+    line-height: 1.55;
+  }
+  .reading-frame--full .reading-frame__paper :global(.prose :is(h2,h3,h4,h5,h6)) {
+    color: #f8a748;
+    font-weight: 750;
+  }
+  .reading-frame--full .reading-frame__paper :global(.prose a) { color: #f8a748; }
+  .reading-frame--full .reading-frame__paper :global(.prose img) {
+    padding: 0;
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+  }
+  .reading-frame--full .reading-frame__paper :global(.prose figcaption) {
+    color: #f3f1ee;
+    background: #353739;
+    padding: .7rem 1rem;
+  }
+  .reading-frame__aside { min-width: 0; align-self: stretch; }
+  .reading-frame__side-inner {
+    position: sticky;
+    top: calc(var(--nav-height, 5rem) + 1.65rem);
+    padding: .15rem .5rem 1rem 0;
+  }
+  .reading-frame__rule { height: 2px; width: 100%; background: #bc6b19; margin-bottom: 1.6rem; }
+  .reading-frame__label {
+    margin: 0 0 1.25rem;
+    color: #a65d19;
+    font-family: var(--font-mono);
+    font-size: .75rem;
+    font-weight: 650;
+    letter-spacing: .095em;
+    line-height: 1.5;
+    text-transform: uppercase;
+  }
+  .reading-frame__summary {
+    margin: 0 0 1.75rem;
+    font-size: .95rem;
+    line-height: 1.7;
+    color: #675e56;
+    overflow-wrap: anywhere;
+  }
+  .reading-frame__source {
+    display: inline-flex;
+    gap: .25rem;
+    align-items: center;
+    padding: .35rem 0;
+    margin-top: 1.55rem;
+    color: #a65d19;
+    border-bottom: 1px solid currentColor;
+    font-size: .79rem;
+    font-weight: 700;
+    line-height: 1.35;
+    text-decoration: none;
+  }
+  .reading-frame__source:hover { color: #26221e; }
+  .reading-frame__source:focus-visible { outline: 3px solid #bc6b19; outline-offset: 4px; }
+  .reading-frame__paper {
+    min-width: 0;
+    padding: clamp(1.5rem, 4vw, 4.4rem);
+    background: #fff;
+    border: 1px solid #e2d3c5;
+  }
+  /* All science images remain visible at their natural aspect ratio; tables
+     scroll inside the content region rather than clipping the whole page. */
+  .reading-frame__paper :global(.prose) {
+    width: 100%;
+    max-width: none;
+    font-size: clamp(1rem, 1.08vw, 1.125rem);
+    line-height: 1.7;
+    color: #26221e;
+  }
+  .reading-frame__paper :global(.prose p) { margin: 0 0 1.1em; line-height: 1.7; }
+  .reading-frame__paper :global(.prose h2) {
+    margin: 2rem 0 .95rem;
+    font-size: 1.2em;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+    scroll-margin-top: calc(var(--nav-height, 5rem) + 1.5rem);
+  }
+  .reading-frame__paper :global(.prose h3) {
+    margin: 1.75rem 0 .8rem;
+    font-size: 1.1em;
+    line-height: 1.4;
+    scroll-margin-top: calc(var(--nav-height, 5rem) + 1.5rem);
+  }
+  .reading-frame__paper :global(.prose :is(h2,h3):first-child) { margin-top: 0; }
+  .reading-frame__paper :global(.prose :is(img,video,canvas)) {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    object-fit: contain;
+    margin-inline: auto;
+  }
+  /* Provide a warm, visibly bounded mat for figures with white/transparent
+     artwork so they remain distinguishable from the white reading paper. */
+  .reading-frame__paper :global(.prose img) {
+    box-sizing: border-box;
+    background: #f1ece5;
+    border: 1px solid #cfc2b4;
+    border-radius: 10px;
+    padding: clamp(.5rem, 1.5vw, .875rem);
+  }
+  .reading-frame__paper :global(.prose figure) { max-width: 100%; margin: 1.8rem 0; }
+  /* Detail-reading shell is unlayered; make CMS feature/resource styling win
+     over the generic h2 and img rules without modifying scientific figures. */
+  .reading-frame__paper :global(.prose .main-features > h2) {
+    color: #ffb265;
+    margin: 0 0 clamp(1.3rem, 2.6vw, 2.25rem);
+    font-size: clamp(1.6rem, 2.5vw, 2.2rem);
+    text-align: center;
+  }
+  .reading-frame__paper :global(.prose .main-features > div > div > img) {
+    display: block;
+    width: clamp(3.3rem, 6vw, 5rem);
+    height: clamp(3.3rem, 6vw, 5rem);
+    margin: 0 auto 1rem;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+  }
+  .reading-frame__paper :global(.prose .resources > a > img) {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    max-width: none;
+    padding: 0;
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    object-fit: cover;
+  }
+
+  .reading-frame__paper :global(.prose table) { max-width: 100%; }
+  .reading-frame__paper :global(.prose :is(ul,ol)) { margin-block: .8rem 1.25rem; }
+  .reading-frame__paper :global(.prose li) { margin-block: .35rem; }
+  .reading-frame__paper :global(.prose .katex-display) {
+    max-width: 100%;
+    overflow: hidden;
+    font-size: clamp(.72rem, 1.35vw, 1rem);
+  }
+  @media (max-width: 920px) {
+    .reading-frame { grid-template-columns: minmax(0, 1fr); gap: 1.35rem; }
+    .reading-frame__side-inner { position: static; padding: 0; }
+    .reading-frame__rule { margin-bottom: .8rem; }
+    .reading-frame__label { margin-bottom: .8rem; }
+    .reading-frame__summary { margin-bottom: 1rem; }
+    .reading-frame__aside :global(.toc__list) { display: grid; grid-template-columns: repeat(auto-fit,minmax(9rem,1fr)); gap: .25rem .65rem; }
+    .reading-frame__paper { padding: clamp(1.25rem, 4vw, 2.3rem); }
+  }
+  @media (max-width: 520px) {
+    .reading-frame__aside :global(.toc__list) { grid-template-columns: 1fr; }
+    .reading-frame__paper { padding: 1.25rem; }
+  }
+</style>

@@ -1,0 +1,106 @@
+---
+import { decodeSlug, getTaxonomyTermsWithCacheHint } from "emdash";
+import Base from "@layouts/Base.astro";
+import { toProductCardProps } from "@components/product";
+import { loadCompleteListing } from "@queries/listing";
+import { loadTerm } from "@queries/term";
+import TaxonomyArchive from "@site/compositions/TaxonomyArchive.astro";
+import { resolveSiteLocale } from "@site/config/locale";
+import { getSiteMessages } from "@site/config/messages";
+import {
+	collectionIndexHref,
+	entryHref,
+	termHref,
+	toTermLinks,
+} from "@site/config/url-policy";
+
+const locale = resolveSiteLocale(Astro.currentLocale);
+const messages = getSiteMessages(locale);
+const slug = decodeSlug(Astro.params.slug);
+
+if (!slug) return new Response(null, { status: 404 });
+
+const {
+	term,
+	error: termError,
+	cacheHint: termCacheHint,
+} = await loadTerm("type", slug, { locale });
+
+if (termError) {
+	console.error(`[type:${locale}:${slug}] Failed to load term:`, termError);
+	return new Response("Unable to load product type", { status: 500 });
+}
+
+if (!term) return new Response(null, { status: 404 });
+
+
+const [listing, typeResult] = await Promise.all([
+	loadCompleteListing("products", {
+		locale,
+		where: { type: term.slug },
+		orderBy: { created_at: "asc" },
+		includeTerms: ["type", "tag"],
+	}),
+	getTaxonomyTermsWithCacheHint("type", {
+		includeCounts: false,
+		locale,
+	}),
+]);
+
+if (listing.error) {
+	console.error(`[type:${locale}:${term.slug}] Failed to load products:`, listing.error);
+	return new Response("Unable to load product type", { status: 500 });
+}
+
+if (Astro.cache?.enabled) {
+	Astro.cache.set(termCacheHint);
+	Astro.cache.set(listing.cacheHint);
+	Astro.cache.set(typeResult.cacheHint);
+}
+
+const productCards = listing.entries.map((product) =>
+	toProductCardProps(product, {
+		href: entryHref("products", product, locale),
+		types: toTermLinks(
+			"type",
+			listing.getTerms("type", product.data.id),
+			locale,
+		),
+		tags: toTermLinks(
+			"tag",
+			listing.getTerms("tag", product.data.id),
+			locale,
+		),
+	}),
+);
+
+const sections = [
+ { kind: "products" as const, items: productCards },
+];
+
+const navigation = {
+	ariaLabel: messages.taxonomy.type.navigation,
+	allHref: collectionIndexHref("products", locale),
+	links: typeResult.data.map((type) => ({
+		label: type.label,
+		href: termHref("type", type, locale),
+		current: type.slug === term.slug,
+	})),
+};
+---
+
+<Base
+	title={messages.taxonomy.type.title(term.label)}
+	description={messages.taxonomy.type.description(term.label)}
+>
+	<TaxonomyArchive
+		taxonomy="type"
+		label={term.label}
+		{sections}
+		{navigation}
+		emptyMessage={messages.taxonomy.type.empty}
+		labels={messages.taxonomy}
+		postLabels={messages.posts}
+		productLabels={messages.products}
+	/>
+</Base>

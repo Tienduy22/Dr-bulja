@@ -1,0 +1,86 @@
+---
+import { decodeSlug } from "emdash";
+import Base from "@layouts/Base.astro";
+import { toPostCardProps } from "@components/post";
+import { loadCompleteListing } from "@queries/listing";
+import { loadTerm } from "@queries/term";
+import TaxonomyArchive from "@site/compositions/TaxonomyArchive.astro";
+import { createDateFormatter, resolveSiteLocale } from "@site/config/locale";
+import { getSiteMessages } from "@site/config/messages";
+import { entryHref, toTermLinks } from "@site/config/url-policy";
+
+const locale = resolveSiteLocale(Astro.currentLocale);
+const messages = getSiteMessages(locale);
+const formatDate = createDateFormatter(locale);
+const slug = decodeSlug(Astro.params.slug);
+
+if (!slug) return new Response(null, { status: 404 });
+
+const {
+	term,
+	error: termError,
+	cacheHint: termCacheHint,
+} = await loadTerm("category", slug, { locale });
+
+if (termError) {
+	console.error(`[category:${locale}:${slug}] Failed to load term:`, termError);
+	return new Response("Unable to load category", { status: 500 });
+}
+
+if (!term) return new Response(null, { status: 404 });
+
+
+const listing = await loadCompleteListing("posts", {
+	locale,
+	where: { category: term.slug },
+	orderBy: { published_at: "desc" },
+	includeTerms: ["category", "tag"],
+});
+
+if (listing.error) {
+	console.error(
+		`[category:${locale}:${term.slug}] Failed to load posts:`,
+		listing.error,
+	);
+	return new Response("Unable to load category", { status: 500 });
+}
+
+if (Astro.cache?.enabled) {
+	Astro.cache.set(termCacheHint);
+	Astro.cache.set(listing.cacheHint);
+}
+
+const postCards = listing.entries.map((post) =>
+	toPostCardProps(post, {
+		href: entryHref("posts", post, locale),
+		categories: toTermLinks(
+			"category",
+			listing.getTerms("category", post.data.id),
+			locale,
+		),
+		tags: toTermLinks(
+			"tag",
+			listing.getTerms("tag", post.data.id),
+			locale,
+		),
+		formatDate,
+	}),
+);
+
+const sections = [
+ { kind: "posts" as const, items: postCards },
+];
+
+---
+
+<Base title={messages.taxonomy.category.title(term.label)} description={messages.taxonomy.category.description(term.label)}>
+	<TaxonomyArchive
+		taxonomy="category"
+		label={term.label}
+		{sections}
+		emptyMessage={messages.taxonomy.category.empty}
+		labels={messages.taxonomy}
+		postLabels={messages.posts}
+		productLabels={messages.products}
+	/>
+</Base>

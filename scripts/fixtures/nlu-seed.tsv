@@ -1,0 +1,107 @@
+# Synthetic manually authored examples. Not user logs. Split by independent phrase; test never used in runtime.
+# locale|intent|development utterance|holdout utterance
+en|greeting|Hello|Hey!
+en|company_information|Who is Dr Bulja?|Tell me about Dr Bulja's professional background.
+en|contact_information|How can I contact you?|What is your email address?
+en|service_inquiry|What services do you offer?|Describe your services.
+en|product_lookup|What is A49SNV1?|List your products.
+en|product_comparison|Compare two antennas.|What is the difference between patch and monopole antennas?
+en|technical_question|How does an RF filter work?|Explain the role of a cavity resonator.
+en|technical_calculation|Calculate the power after a 3 dB loss from 30 dBm.|Convert 20 dBm to mW.
+en|research_inquiry|Which publications discuss PIM?|Show me research on electrochromic materials.
+en|historical_inquiry|What was the specification as of 2024-01-01?|Show the timeline of filter development.
+en|custom_design_request|We need a custom RF filter.|Can you design a 28 GHz antenna for us?
+en|commercial_inquiry|Can I request a quote?|What is the approximate price?
+en|privacy_inquiry|Does the chatbot store proprietary data?|Can I upload confidential CAD drawings to the chatbot?
+en|human_handoff|Speak to an agent.|Connect me to a human.
+en|fallback|What is the weather?|Tell me a joke.
+fr|greeting|Bonjour|Salut !
+fr|company_information|Qui est Dr Bulja ?|Présentez le parcours professionnel de Dr Bulja.
+fr|contact_information|Quel est votre courriel ?|Comment vous contacter ?
+fr|service_inquiry|Quels services proposez-vous ?|Décrivez vos prestations.
+fr|product_lookup|Qu'est-ce que A49SNV1 ?|Montrez votre catalogue de produits.
+fr|product_comparison|Comparez deux antennes.|Quelle est la différence entre ces filtres ?
+fr|technical_question|Comment fonctionne un filtre RF ?|Expliquez le résonateur à cavité.
+fr|technical_calculation|Calculez la puissance après une perte de 3 dB à partir de 30 dBm.|Convertissez 20 dBm en mW.
+fr|research_inquiry|Quelles publications traitent du PIM ?|Montrez la recherche sur les antennes.
+fr|historical_inquiry|Quelle spécification au 2024-01-01 ?|Quelles étaient les données en 2023 ?
+fr|custom_design_request|Nous avons besoin d'un filtre RF sur mesure.|Pouvez-vous concevoir une antenne pour nous ?
+fr|commercial_inquiry|Je voudrais un devis.|Quel est le prix ?
+fr|privacy_inquiry|Quelle est votre politique de confidentialité ?|Puis-je transmettre des données confidentielles ?
+fr|human_handoff|Je veux parler à un conseiller.|Puis-je parler avec un agent ?
+fr|fallback|Quel temps fait-il ?|Racontez une blague.
+de|greeting|Hallo|Guten Tag!
+de|company_information|Wer ist Dr Bulja?|Beschreiben Sie den beruflichen Werdegang von Dr Bulja.
+de|contact_information|Wie lautet Ihre E-Mail?|Wie kann ich Kontakt aufnehmen?
+de|service_inquiry|Welche Dienstleistungen bieten Sie an?|Beschreiben Sie Ihre Services.
+de|product_lookup|Was ist A49SNV1?|Zeigen Sie Ihren Produktkatalog.
+de|product_comparison|Vergleich zweier Antennen.|Was ist der Unterschied zwischen diesen Filtern?
+de|technical_question|Wie funktioniert ein RF Filter?|Erklären Sie einen Hohlraumresonator.
+de|technical_calculation|Berechnen Sie die Leistung bei 3 dB Verlust und 30 dBm.|Rechnen Sie 20 dBm in mW um.
+de|research_inquiry|Welche Publikationen behandeln PIM?|Zeigen Sie Forschung über Antennen.
+de|historical_inquiry|Welche Spezifikation im Jahr 2024?|Wie waren die Daten im Jahr 2023?
+de|custom_design_request|Wir benötigen einen kundenspezifischen RF Filter.|Können Sie eine Antenne für uns entwickeln?
+de|commercial_inquiry|Ich brauche ein Angebot.|Wie hoch ist der Preis?
+de|privacy_inquiry|Wie ist Ihr Datenschutz geregelt?|Sind meine Daten vertraulich?
+de|human_handoff|Mit einem Mitarbeiter sprechen.|Kann ich mit einem Berater sprechen?
+de|fallback|Wie ist das Wetter?|Erzählen Sie einen Witz.
+es|greeting|Hola|Buenos días!
+es|company_information|¿Quién es Dr Bulja?|Describa la trayectoria profesional de Dr Bulja.
+es|contact_information|¿Cuál es su correo?|¿Cómo puedo contactar con ustedes?
+es|service_inquiry|¿Qué servicios ofrecen?|Explique sus servicios.
+es|product_lookup|¿Qué es A49SNV1?|Muestre su catálogo de productos.
+es|product_comparison|Compare dos antenas.|¿Cuál es la diferencia entre los filtros?
+es|technical_question|¿Cómo funciona un filtro RF?|Explique el resonador de cavidad.
+es|technical_calculation|Calcule la potencia después de 3 dB de pérdida desde 30 dBm.|Convierta 20 dBm a mW.
+es|research_inquiry|¿Qué publicaciones tratan PIM?|Muestre la investigación sobre antenas.
+es|historical_inquiry|¿Qué especificación había en 2024?|¿Cuáles eran los datos en 2023?
+es|custom_design_request|Necesitamos un filtro RF a medida.|¿Pueden diseñar una antena para nosotros?
+es|commercial_inquiry|Quiero un presupuesto.|¿Cuál es el precio?
+es|privacy_inquiry|¿Cuál es la política de privacidad?|¿Son confidenciales mis datos?
+es|human_handoff|Quiero hablar con un agente.|¿Puedo hablar con una persona?
+es|fallback|¿Qué tiempo hace?|Cuente un chiste.
+ja|greeting|こんにちは|こんばんは！
+ja|company_information|Dr Buljaとは誰ですか？|Dr Buljaの経歴を教えてください。
+ja|contact_information|連絡先を教えてください。|メールアドレスは何ですか？
+ja|service_inquiry|どんなサービスがありますか？|提供するサービスを説明してください。
+ja|product_lookup|A49SNV1とは何ですか？|製品カタログを見せてください。
+ja|product_comparison|二つのアンテナを比較してください。|フィルターの違いは何ですか？
+ja|technical_question|RFフィルターの仕組みは？|空洞共振器について説明してください。
+ja|technical_calculation|30 dBmから3 dB損失した電力を計算してください。|20 dBmをmWに変換してください。
+ja|research_inquiry|PIMに関する論文は？|アンテナの研究を教えてください。
+ja|historical_inquiry|2024-01-01時点の仕様は？|2023年当時の仕様は？
+ja|custom_design_request|カスタムRFフィルターが必要です。|アンテナを設計してもらえますか？
+ja|commercial_inquiry|見積をお願いします。|価格はいくらですか？
+ja|privacy_inquiry|プライバシーポリシーは？|機密データは安全ですか？
+ja|human_handoff|担当者と話したいです。|人間の担当者につないでください。
+ja|fallback|今日の天気は？|冗談を言ってください。
+ko|greeting|안녕하세요|안녕!
+ko|company_information|Dr Bulja는 누구인가요?|Dr Bulja의 경력을 알려주세요.
+ko|contact_information|연락처가 무엇인가요?|이메일 주소를 알려주세요.
+ko|service_inquiry|어떤 서비스를 제공하나요?|서비스를 설명해 주세요.
+ko|product_lookup|A49SNV1은 무엇인가요?|제품 카탈로그를 보여주세요.
+ko|product_comparison|안테나 두 개를 비교해 주세요.|필터의 차이는 무엇인가요?
+ko|technical_question|RF 필터의 원리는 무엇인가요?|공동 공진기를 설명해 주세요.
+ko|technical_calculation|30 dBm에서 3 dB 손실 후 전력을 계산해 주세요.|20 dBm을 mW로 변환해 주세요.
+ko|research_inquiry|PIM 관련 논문은 무엇인가요?|안테나 연구를 알려주세요.
+ko|historical_inquiry|2024-01-01 기준 사양은?|2023년 당시 사양은?
+ko|custom_design_request|맞춤형 RF 필터가 필요합니다.|안테나 설계를 의뢰하고 싶습니다.
+ko|commercial_inquiry|견적을 요청합니다.|가격은 얼마인가요?
+ko|privacy_inquiry|개인정보 정책은 무엇인가요?|기밀 정보는 안전한가요?
+ko|human_handoff|상담원과 연결해 주세요.|직원과 상담하고 싶습니다.
+ko|fallback|오늘 날씨는 어때요?|농담을 해주세요.
+zh-cn|greeting|你好|您好！
+zh-cn|company_information|Dr Bulja是谁？|介绍Dr Bulja的职业经历。
+zh-cn|contact_information|如何联系你们？|你们的邮箱是什么？
+zh-cn|service_inquiry|你们提供哪些服务？|介绍一下服务。
+zh-cn|product_lookup|A49SNV1是什么？|请展示产品目录。
+zh-cn|product_comparison|比较两种天线。|这两个滤波器有什么区别？
+zh-cn|technical_question|RF滤波器如何工作？|解释腔体谐振器的原理。
+zh-cn|technical_calculation|计算30 dBm经过3 dB损耗后的功率。|将20 dBm转换为mW。
+zh-cn|research_inquiry|有哪些PIM论文？|介绍天线研究。
+zh-cn|historical_inquiry|截至2024-01-01的规格是什么？|2023年的规格是什么？
+zh-cn|custom_design_request|我们需要定制RF滤波器。|能为我们设计天线吗？
+zh-cn|commercial_inquiry|请提供报价。|价格是多少？
+zh-cn|privacy_inquiry|你们的隐私政策是什么？|能保证资料保密吗？
+zh-cn|human_handoff|请转人工。|我要人工客服。
+zh-cn|fallback|今天的天气怎样？|讲个笑话。

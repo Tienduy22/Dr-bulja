@@ -1,0 +1,98 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { PortableText } from "emdash/ui";
+import { Navigation } from "@components/navigation";
+import type { LocalizedWidgetData } from "./shell-contract";
+
+interface Props extends HTMLAttributes<"div"> {
+	name: string;
+	widgets?: readonly LocalizedWidgetData[] | null;
+	navigationLabel: string;
+}
+
+const {
+	name,
+	widgets: rawWidgets,
+	navigationLabel,
+	class: className,
+	...rest
+} = Astro.props;
+
+const widgets = rawWidgets ?? [];
+---
+
+{
+	widgets.length > 0 && (
+		<div
+			class:list={["localized-widget-area", className]}
+			data-widget-area={name}
+			{...rest}
+		>
+			{widgets.map((widget) => (
+				<section class="widget" data-widget-id={widget.id}>
+					{widget.title && <h3 class="widget__title">{widget.title}</h3>}
+					<div class="widget__content">
+						{widget.type === "content" ? (
+							<PortableText value={widget.content} />
+						) : (
+							<Navigation
+								items={widget.items}
+								orientation="vertical"
+								label={widget.title || navigationLabel}
+								class="localized-widget-menu"
+							/>
+						)}
+					</div>
+				</section>
+			))}
+		</div>
+	)
+}
+
+<style>
+	.localized-widget-area {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr));
+		gap: var(--spacing-6);
+	}
+
+	.widget {
+		min-width: 0;
+		font-size: var(--font-size-sm);
+	}
+
+	.widget__title {
+		margin: 0 0 var(--spacing-3);
+		color: var(--color-muted);
+		font-size: var(--font-size-xs);
+		font-weight: 600;
+		letter-spacing: var(--tracking-wide);
+		text-transform: uppercase;
+	}
+
+	.widget__content {
+		color: var(--color-text-secondary);
+		line-height: var(--leading-relaxed);
+	}
+
+	.widget__content :global(p:first-child) {
+		margin-top: 0;
+	}
+
+	.widget__content :global(p:last-child) {
+		margin-bottom: 0;
+	}
+
+	.localized-widget-menu :global(.navigation-list) {
+		display: grid;
+		gap: var(--spacing-2);
+	}
+
+	.localized-widget-menu :global(.navigation-children) {
+		padding-left: var(--spacing-3);
+	}
+
+	.localized-widget-menu :global(a) {
+		font-size: var(--font-size-sm);
+	}
+</style>

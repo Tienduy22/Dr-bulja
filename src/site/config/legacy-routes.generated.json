@@ -1,0 +1,627 @@
+[
+  {
+    "collection": "posts",
+    "slug": "high-frequency-resistive-switching-behavior-of-amorphous-tio2-and-nio",
+    "legacyPath": "/high-frequency-resistive-switching-behavior-of-amorphous-tio2-and-nio-15/"
+  },
+  {
+    "collection": "posts",
+    "slug": "complex-dielectric-permittivity-extraction-based-on-multilayer-thin-film-microstrip-lines",
+    "legacyPath": "/complex-dielectric-permittivity-extraction-based-on-multilayer-thin-film-microstrip-lines-43/"
+  },
+  {
+    "collection": "posts",
+    "slug": "beamforming-network-based-on-novel-continuously-tunable-couplers",
+    "legacyPath": "/beamforming-network-based-on-novel-continuously-tunable-couplers-65/"
+  },
+  {
+    "collection": "posts",
+    "slug": "multi-layered-pcb-distributed-filter",
+    "legacyPath": "/multi-layered-pcb-distributed-filter-93/"
+  },
+  {
+    "collection": "posts",
+    "slug": "low-profile-and-low-volume-distributed-split-resonators-and-filters",
+    "legacyPath": "/low-profile-and-low-volume-distributed-split-resonators-and-filters-106/"
+  },
+  {
+    "collection": "posts",
+    "slug": "series-vs-parallel-reflection-type-phase-shifters",
+    "legacyPath": "/series-vs-parallel-reflection-type-phase-shifters-114/"
+  },
+  {
+    "collection": "posts",
+    "slug": "practical-mitigation-of-passive-intermodulation-in-microstrip-circuits",
+    "legacyPath": "/practical-mitigation-of-passive-intermodulation-in-microstrip-circuits-123/"
+  },
+  {
+    "collection": "posts",
+    "slug": "electro-chromic-structure-with-a-high-degree-of-dielectric-tunability",
+    "legacyPath": "/electro-chromic-structure-with-a-high-degree-of-dielectric-tunability-127/"
+  },
+  {
+    "collection": "posts",
+    "slug": "variable-temperature-broadband-microwave-and-millimeter-wave-characterization-of-electrochromic-wo3-linbo3-nio-thin-films",
+    "legacyPath": "/variable-temperature-broadband-microwave-and-millimeter-wave-characterization-of-electrochromic-wo3-linbo3-nio-thin-films-134/"
+  },
+  {
+    "collection": "posts",
+    "slug": "tuneable-dielectric-and-optical-characteristics-of-tailor-made-inorganic-electro-chromic-materials",
+    "legacyPath": "/tuneable-dielectric-and-optical-characteristics-of-tailor-made-inorganic-electro-chromic-materials-137/"
+  },
+  {
+    "collection": "posts",
+    "slug": "high-frequency-dielectric-characteristics-of-electrochromic-wo3-and-nio-films-with-linbo3-electrolyte",
+    "legacyPath": "/high-frequency-dielectric-characteristics-of-electrochromic-wo3-and-nio-films-with-linbo3-electrolyte-148/"
+  },
+  {
+    "collection": "posts",
+    "slug": "compact-coaxial-filters-for-bts-applications",
+    "legacyPath": "/compact-coaxial-filters-for-bts-applications-154/"
+  },
+  {
+    "collection": "posts",
+    "slug": "low-profile-distributed-cavity-resonators-and-filters",
+    "legacyPath": "/low-profile-distributed-cavity-resonators-and-filters-158/"
+  },
+  {
+    "collection": "posts",
+    "slug": "theory-analysis-and-design-of-high-order-reflective-absorptive-filters",
+    "legacyPath": "/theory-analysis-and-design-of-high-order-reflective-absorptive-filters-161/"
+  },
+  {
+    "collection": "posts",
+    "slug": "toward-a-more-generalized-doherty-power-amplifier-design-for-broadband-operation",
+    "legacyPath": "/toward-a-more-generalized-doherty-power-amplifier-design-for-broadband-operation-166/"
+  },
+  {
+    "collection": "posts",
+    "slug": "second-order-reflective-type-absorptive-notch-filter-with-lumped-elements",
+    "legacyPath": "/second-order-reflective-type-absorptive-notch-filter-with-lumped-elements-171/"
+  },
+  {
+    "collection": "posts",
+    "slug": "a-novel-variable-power-divider-with-continuous-power-division",
+    "legacyPath": "/a-novel-variable-power-divider-with-continuous-power-division-184/"
+  },
+  {
+    "collection": "posts",
+    "slug": "effective-dielectric-constant-of-top-grounded-cpw-on-liquid-crystal-superstrate",
+    "legacyPath": "/effective-dielectric-constant-of-top-grounded-cpw-on-liquid-crystal-superstrate-189/"
+  },
+  {
+    "collection": "posts",
+    "slug": "pin-diode-based-variable-directional-couple",
+    "legacyPath": "/pin-diode-based-variable-directional-couple-193/"
+  },
+  {
+    "collection": "posts",
+    "slug": "variable-reflection-type-attenuators-based-on-varactor-diodes",
+    "legacyPath": "/variable-reflection-type-attenuators-based-on-varactor-diodes-215/"
+  },
+  {
+    "collection": "posts",
+    "slug": "high-efficiency-doherty-power-amplifiers-historical-aspect-and-modern-trends",
+    "legacyPath": "/high-efficiency-doherty-power-amplifiers-historical-aspect-and-modern-trends-219/"
+  },
+  {
+    "collection": "posts",
+    "slug": "meander-line-millimetre-wave-liquid-crystal-based-phase-shifter",
+    "legacyPath": "/meander-line-millimetre-wave-liquid-crystal-based-phase-shifter-225/"
+  },
+  {
+    "collection": "posts",
+    "slug": "measurement-of-dielectric-properties-of-nematic-liquid-crystals-at-milimeter-wavelength",
+    "legacyPath": "/measurement-of-dielectric-properties-of-nematic-liquid-crystals-at-milimeter-wavelength-229/"
+  },
+  {
+    "collection": "posts",
+    "slug": "novel-wideband-transition-between-coplanar-waveguide-and-microstrip-line",
+    "legacyPath": "/novel-wideband-transition-between-coplanar-waveguide-and-microstrip-line-233/"
+  },
+  {
+    "collection": "posts",
+    "slug": "analysis-and-design-of-a-new-reflection-type-360-degrees-phase-shifter-with-combined-switch-and-varactor",
+    "legacyPath": "/analysis-and-design-of-a-new-reflection-type-360-degrees-phase-shifter-with-combined-switch-and-varactor-237/"
+  },
+  {
+    "collection": "posts",
+    "slug": "combined-low-frequency-and-third-harmonic-injection-in-amplifier-linearization",
+    "legacyPath": "/combined-low-frequency-and-third-harmonic-injection-in-amplifier-linearization-243/"
+  },
+  {
+    "collection": "posts",
+    "slug": "measurement-of-dielectric-constants-of-nematic-liquid-crystals-at-mm-wave-frequencies-using-a-patch-resonator",
+    "legacyPath": "/measurement-of-dielectric-constants-of-nematic-liquid-crystals-at-mm-wave-frequencies-using-a-patch-resonator-247/"
+  },
+  {
+    "collection": "posts",
+    "slug": "accurate-modelling-for-the-wideband-characterisation-of-nematic-liquid-crystals-for-microwave-applications",
+    "legacyPath": "/accurate-modelling-for-the-wideband-characterisation-of-nematic-liquid-crystals-for-microwave-applications-251/"
+  },
+  {
+    "collection": "posts",
+    "slug": "pcb-distributed-filters",
+    "legacyPath": "/pcb-distributed-filters-309/"
+  },
+  {
+    "collection": "posts",
+    "slug": "non-galvanic-pcb-feeding-method-of-cavity-filters",
+    "legacyPath": "/non-galvanic-pcb-feeding-method-of-cavity-filters-314/"
+  },
+  {
+    "collection": "posts",
+    "slug": "split-distributed-resonators-and-filters",
+    "legacyPath": "/split-distributed-resonators-and-filters-317/"
+  },
+  {
+    "collection": "posts",
+    "slug": "electrochromic-material-for-reconfigurable-antenna-applications",
+    "legacyPath": "/electrochromic-material-for-reconfigurable-antenna-applications-320/"
+  },
+  {
+    "collection": "posts",
+    "slug": "high-dynamic-range-reflection-type-attenuator",
+    "legacyPath": "/high-dynamic-range-reflection-type-attenuator-323/"
+  },
+  {
+    "collection": "posts",
+    "slug": "mitigation-of-passive-intermodulation-on-planar-microstrip-circuits-with-distributed-current-driven-nonlinearities",
+    "legacyPath": "/mitigation-of-passive-intermodulation-on-planar-microstrip-circuits-with-distributed-current-driven-nonlinearities-326/"
+  },
+  {
+    "collection": "posts",
+    "slug": "concentric-distributed-resonators-and-filters",
+    "legacyPath": "/concentric-distributed-resonators-and-filters-330/"
+  },
+  {
+    "collection": "posts",
+    "slug": "dielectric-powder-loaded-coaxial-cavity-filters",
+    "legacyPath": "/dielectric-powder-loaded-coaxial-cavity-filters-334/"
+  },
+  {
+    "collection": "posts",
+    "slug": "advances-in-lc-characterization-with-mm-wave-devices-development",
+    "legacyPath": "/advances-in-lc-characterization-with-mm-wave-devices-development-338/"
+  },
+  {
+    "collection": "posts",
+    "slug": "60-ghz-reflection-type-phase-shifter-based-on-liquid-crystal",
+    "legacyPath": "/60-ghz-reflection-type-phase-shifter-based-on-liquid-crystal-340/"
+  },
+  {
+    "collection": "posts",
+    "slug": "planar-transmission-line-method-for-measurement-of-dielectric-constants-of-liquid-crystals-in-the-60-ghz-band",
+    "legacyPath": "/planar-transmission-line-method-for-measurement-of-dielectric-constants-of-liquid-crystals-in-the-60-ghz-band-343/"
+  },
+  {
+    "collection": "posts",
+    "slug": "novel-wide-band-transition-between-finite-ground-coplanar-waveguide-fgcpw-and-balanced-stripline",
+    "legacyPath": "/novel-wide-band-transition-between-finite-ground-coplanar-waveguide-fgcpw-and-balanced-stripline-358/"
+  },
+  {
+    "collection": "posts",
+    "slug": "finite-element-analysis-of-a-balanced-microstrip-line-filled-with-nematic-liquid-crystal",
+    "legacyPath": "/finite-element-analysis-of-a-balanced-microstrip-line-filled-with-nematic-liquid-crystal-361/"
+  },
+  {
+    "collection": "posts",
+    "slug": "liquid-crystal-based-phase-shifters-in-60-ghz-band",
+    "legacyPath": "/liquid-crystal-based-phase-shifters-in-60-ghz-band-365/"
+  },
+  {
+    "collection": "posts",
+    "slug": "dielectric-characterisation-of-liquid-crystals-using-a-patch-resonator-measurement-of-dielectric-constants-of-nematic-liquid-crystals-at-mm-wave-frequencies-using-patch-resonator",
+    "legacyPath": "/dielectric-characterisation-of-liquid-crystals-using-a-patch-resonator-measurement-of-dielectric-constants-of-nematic-liquid-crystals-at-mm-wave-frequencies-using-patch-resonator-368/"
+  },
+  {
+    "collection": "posts",
+    "slug": "broadbanding-microstrip-antennas-using-unequal-patches",
+    "legacyPath": "/broadbanding-microstrip-antennas-using-unequal-patches-371/"
+  },
+  {
+    "collection": "posts",
+    "slug": "a-new-structure-for-reflection-type-phase-shifter-with-phase-control-range",
+    "legacyPath": "/a-new-structure-for-reflection-type-phase-shifter-with-phase-control-range-374/"
+  },
+  {
+    "collection": "posts",
+    "slug": "improved-model-for-hemts-mesfets-distortion",
+    "legacyPath": "/improved-model-for-hemts-mesfets-distortion-376/"
+  },
+  {
+    "collection": "posts",
+    "slug": "very-low-profile-multilayer-broadband-microstrip-antenna",
+    "legacyPath": "/very-low-profile-multilayer-broadband-microstrip-antenna-379/"
+  },
+  {
+    "collection": "posts",
+    "slug": "phase-shifting-device",
+    "legacyPath": "/phase-shifting-device-387/"
+  },
+  {
+    "collection": "posts",
+    "slug": "sensor-a-mobile-user-terminal-and-a-method-of-a-sensor-sensing-a-mobile-user-terminal",
+    "legacyPath": "/sensor-a-mobile-user-terminal-and-a-method-of-a-sensor-sensing-a-mobile-user-terminal-390/"
+  },
+  {
+    "collection": "posts",
+    "slug": "distance-estimation",
+    "legacyPath": "/distance-estimation-393/"
+  },
+  {
+    "collection": "posts",
+    "slug": "a-filter-assembly-and-a-method-of-filtering",
+    "legacyPath": "/a-filter-assembly-and-a-method-of-filtering-396/"
+  },
+  {
+    "collection": "posts",
+    "slug": "phase-shifting-device-2",
+    "legacyPath": "/phase-shifting-device-2-409/"
+  },
+  {
+    "collection": "posts",
+    "slug": "resonator-assembly-and-filter",
+    "legacyPath": "/resonator-assembly-and-filter-414/"
+  },
+  {
+    "collection": "posts",
+    "slug": "filter-assembly-and-a-method-of-filtering",
+    "legacyPath": "/filter-assembly-and-a-method-of-filtering-417/"
+  },
+  {
+    "collection": "posts",
+    "slug": "electrochromic-cell-for-radio-frequency-applications-2",
+    "legacyPath": "/electrochromic-cell-for-radio-frequency-applications-2-420/"
+  },
+  {
+    "collection": "posts",
+    "slug": "ec-cell-phase-shifter",
+    "legacyPath": "/ec-cell-phase-shifter-427/"
+  },
+  {
+    "collection": "posts",
+    "slug": "electrochromic-cell",
+    "legacyPath": "/electrochromic-cell-431/"
+  },
+  {
+    "collection": "posts",
+    "slug": "apparatus-comprising-a-first-and-second-layer-of-conductive-material-and-methods-of-manufacturing-and-operating-such-apparatus",
+    "legacyPath": "/apparatus-comprising-a-first-and-second-layer-of-conductive-material-and-methods-of-manufacturing-and-operating-such-apparatus-435/"
+  },
+  {
+    "collection": "posts",
+    "slug": "resonator-distributed-mini-coaxial-resonator",
+    "legacyPath": "/resonator-distributed-mini-coaxial-resonator-439/"
+  },
+  {
+    "collection": "posts",
+    "slug": "composite-substrate-for-radio-frequency-signals-and-method-of-manufacturing-a-composite-substrate",
+    "legacyPath": "/composite-substrate-for-radio-frequency-signals-and-method-of-manufacturing-a-composite-substrate-446/"
+  },
+  {
+    "collection": "posts",
+    "slug": "electrochromic-reflectarray-antenna",
+    "legacyPath": "/electrochromic-reflectarray-antenna-450/"
+  },
+  {
+    "collection": "posts",
+    "slug": "apparatus-for-radio-frequency-signals-and-method-of-manufacturing-such-apparatus",
+    "legacyPath": "/apparatus-for-radio-frequency-signals-and-method-of-manufacturing-such-apparatus-457/"
+  },
+  {
+    "collection": "posts",
+    "slug": "electrically-controllable-radio-frequency-circuit-element-having-an-electrochromic-material-3",
+    "legacyPath": "/electrically-controllable-radio-frequency-circuit-element-having-an-electrochromic-material-3-460/"
+  },
+  {
+    "collection": "posts",
+    "slug": "sensor-a-mobile-user-terminal-and-a-method-of-a-sensor-sensing-a-mobile-user-terminal-2",
+    "legacyPath": "/sensor-a-mobile-user-terminal-and-a-method-of-a-sensor-sensing-a-mobile-user-terminal-2-463/"
+  },
+  {
+    "collection": "posts",
+    "slug": "structure-and-method-of-manufacturing-a-structure-for-guiding-electromagnetic-waves-2",
+    "legacyPath": "/structure-and-method-of-manufacturing-a-structure-for-guiding-electromagnetic-waves-2-470/"
+  },
+  {
+    "collection": "posts",
+    "slug": "antenna-having-controlled-directivity",
+    "legacyPath": "/antenna-having-controlled-directivity-473/"
+  },
+  {
+    "collection": "posts",
+    "slug": "electrochromic-reflectarray-antenna-2",
+    "legacyPath": "/electrochromic-reflectarray-antenna-2-476/"
+  },
+  {
+    "collection": "posts",
+    "slug": "switchable-element",
+    "legacyPath": "/switchable-element-481/"
+  },
+  {
+    "collection": "posts",
+    "slug": "electrically-tunable-radio-frequency-components-and-circuits",
+    "legacyPath": "/electrically-tunable-radio-frequency-components-and-circuits-484/"
+  },
+  {
+    "collection": "posts",
+    "slug": "tunable-radio-frequency-device-having-electrochromic-and-electro-active-materials",
+    "legacyPath": "/tunable-radio-frequency-device-having-electrochromic-and-electro-active-materials-487/"
+  },
+  {
+    "collection": "posts",
+    "slug": "resonator-distributed-mini-coaxial-resonator-2",
+    "legacyPath": "/resonator-distributed-mini-coaxial-resonator-2-490/"
+  },
+  {
+    "collection": "posts",
+    "slug": "radio-frequency-switching-apparatus",
+    "legacyPath": "/radio-frequency-switching-apparatus-493/"
+  },
+  {
+    "collection": "posts",
+    "slug": "electrically-tunable-radio-frequency-components-and-circuits-2",
+    "legacyPath": "/electrically-tunable-radio-frequency-components-and-circuits-2-497/"
+  },
+  {
+    "collection": "posts",
+    "slug": "electroactive-material-controlled-smart-surface",
+    "legacyPath": "/electroactive-material-controlled-smart-surface-500/"
+  },
+  {
+    "collection": "posts",
+    "slug": "radio-frequency-switching-apparatus-2",
+    "legacyPath": "/radio-frequency-switching-apparatus-2-503/"
+  },
+  {
+    "collection": "posts",
+    "slug": "tunable-radio-frequency-device-having-electrochromic-and-electro-active-materials-2",
+    "legacyPath": "/tunable-radio-frequency-device-having-electrochromic-and-electro-active-materials-2-506/"
+  },
+  {
+    "collection": "posts",
+    "slug": "apparatus-for-radio-frequency-signals-and-method-of-manufacturing-such-apparatus-2",
+    "legacyPath": "/apparatus-for-radio-frequency-signals-and-method-of-manufacturing-such-apparatus-2-509/"
+  },
+  {
+    "collection": "posts",
+    "slug": "filtration-for-radio-access-technologies",
+    "legacyPath": "/filtration-for-radio-access-technologies-512/"
+  },
+  {
+    "collection": "posts",
+    "slug": "radio-communications",
+    "legacyPath": "/radio-communications-515/"
+  },
+  {
+    "collection": "posts",
+    "slug": "controllable-radio-frequency-switching-and-or-splitting-device",
+    "legacyPath": "/controllable-radio-frequency-switching-and-or-splitting-device-518/"
+  },
+  {
+    "collection": "posts",
+    "slug": "electrochromic-based-unit-cell-for-millimeter-wave-reconfigurable-reflectarrays-2",
+    "legacyPath": "/electrochromic-based-unit-cell-for-millimeter-wave-reconfigurable-reflectarrays-2-763/"
+  },
+  {
+    "collection": "posts",
+    "slug": "rf-attenuators",
+    "legacyPath": "/rf-attenuators-793/"
+  },
+  {
+    "collection": "posts",
+    "slug": "filters-and-tunable-materials-for-5g",
+    "legacyPath": "/filters-and-tunable-materials-for-5g-807/"
+  },
+  {
+    "collection": "posts",
+    "slug": "monopole-antennas-broadband-operation-and-radiation-characteristics",
+    "legacyPath": "/monopole-antennas-broadband-operation-and-radiation-characteristics-878/"
+  },
+  {
+    "collection": "posts",
+    "slug": "rectennas-limitations-and-influences-part-i",
+    "legacyPath": "/rectennas-limitations-and-influences-part-i-891/"
+  },
+  {
+    "collection": "posts",
+    "slug": "rectennas-limitations-and-influences-part-ii",
+    "legacyPath": "/rectennas-limitations-and-influences-part-ii-903/"
+  },
+  {
+    "collection": "posts",
+    "slug": "beamforming",
+    "legacyPath": "/beamforming-1106/"
+  },
+  {
+    "collection": "posts",
+    "slug": "analogue-phase-detectors",
+    "legacyPath": "/analogue-phase-detectors-1183/"
+  },
+  {
+    "collection": "posts",
+    "slug": "wireless-power-transfer",
+    "legacyPath": "/wireless-power-transfer-1387/"
+  },
+  {
+    "collection": "posts",
+    "slug": "6g-how-do-we-get-there",
+    "legacyPath": "/6g-how-do-we-get-there-1392/"
+  },
+  {
+    "collection": "posts",
+    "slug": "3-5-ghz-filter-lte-band-42",
+    "legacyPath": "/3-5-ghz-filter-lte-band-42-1396/"
+  },
+  {
+    "collection": "posts",
+    "slug": "how-to-design-and-tune-an-rf-filter",
+    "legacyPath": "/how-to-design-and-tune-an-rf-filter-1440/"
+  },
+  {
+    "collection": "posts",
+    "slug": "how-to-design-and-tune-a-microstrip-antenna",
+    "legacyPath": "/how-to-design-and-tune-a-microstrip-antenna-1463/"
+  },
+  {
+    "collection": "posts",
+    "slug": "how-to-design-a-phase-shifter",
+    "legacyPath": "/how-to-design-a-phase-shifter-1491/"
+  },
+  {
+    "collection": "posts",
+    "slug": "how-to-design-an-attenuator",
+    "legacyPath": "/how-to-design-an-attenuator-1525/"
+  },
+  {
+    "collection": "posts",
+    "slug": "reconfigurable-rf-materials-and-devices-for-6g-and-novel-architectures",
+    "legacyPath": "/reconfigurable-rf-materials-and-devices-for-6g-and-novel-architectures-1615/"
+  },
+  {
+    "collection": "posts",
+    "slug": "performance-estimation-of-in-vessel-resonant-communications",
+    "legacyPath": "/performance-estimation-of-in-vessel-resonant-communications-1618/"
+  },
+  {
+    "collection": "posts",
+    "slug": "in-vessel-resonant-communications",
+    "legacyPath": "/in-vessel-resonant-communications-1623/"
+  },
+  {
+    "collection": "posts",
+    "slug": "impedance-matching-and-transitions",
+    "legacyPath": "/impedance-matching-and-transitions-1628/"
+  },
+  {
+    "collection": "posts",
+    "slug": "characterisation-and-application-of-nematic-liquid-crystals-in-microwave-devices",
+    "legacyPath": "/characterisation-and-application-of-nematic-liquid-crystals-in-microwave-devices-1643/"
+  },
+  {
+    "collection": "posts",
+    "slug": "rf-and-mm-wave-filters",
+    "legacyPath": "/rf-and-mm-wave-filters-1649/"
+  },
+  {
+    "collection": "posts",
+    "slug": "rf-amplifiers",
+    "legacyPath": "/rf-amplifiers-1652/"
+  },
+  {
+    "collection": "posts",
+    "slug": "rf-phase-shifters",
+    "legacyPath": "/rf-phase-shifters-1655/"
+  },
+  {
+    "collection": "posts",
+    "slug": "analogue-computing-bulk-reconfigurable-materials-and-intelligent-surfaces",
+    "legacyPath": "/analogue-computing-bulk-reconfigurable-materials-and-intelligent-surfaces-1659/"
+  },
+  {
+    "collection": "posts",
+    "slug": "5g-filters-diplexers-from-sub-6-ghz-to-mm-waves-transmit-perspective",
+    "legacyPath": "/5g-filters-diplexers-from-sub-6-ghz-to-mm-waves-transmit-perspective-1667/"
+  },
+  {
+    "collection": "products",
+    "slug": "3-6-ghz-filter-mixed-ceramic-conductor",
+    "legacyPath": "/3-6-ghz-filter-mixed-ceramic-conductor-673/"
+  },
+  {
+    "collection": "products",
+    "slug": "3-6-ghz-ceramic-band-pass-filter",
+    "legacyPath": "/3-6-ghz-ceramic-band-pass-filter-677/"
+  },
+  {
+    "collection": "products",
+    "slug": "46-ghz-surface-mount-siw-bandpass-filter",
+    "legacyPath": "/46-ghz-surface-mount-siw-bandpass-filter-688/"
+  },
+  {
+    "collection": "products",
+    "slug": "49-ghz-surface-mount-siw-bandpass-filter",
+    "legacyPath": "/49-ghz-surface-mount-siw-bandpass-filter-701/"
+  },
+  {
+    "collection": "products",
+    "slug": "52-ghz-surface-mount-siw-bandpass-filter",
+    "legacyPath": "/52-ghz-surface-mount-siw-bandpass-filter-713/"
+  },
+  {
+    "collection": "products",
+    "slug": "10-ghz-power-divider",
+    "legacyPath": "/10-ghz-power-divider-727/"
+  },
+  {
+    "collection": "products",
+    "slug": "10-ghz-116-variable-power-divider",
+    "legacyPath": "/10-ghz-116-variable-power-divider-739/"
+  },
+  {
+    "collection": "services",
+    "slug": "monopole-antenna-design",
+    "legacyPath": "/services/monopole-antenna-design/"
+  },
+  {
+    "collection": "services",
+    "slug": "microstrip-patch-antenna-design",
+    "legacyPath": "/services/microstrip-patch-antenna-design/"
+  },
+  {
+    "collection": "services",
+    "slug": "lens-antenna-design",
+    "legacyPath": "/services/lens-antenna-design/"
+  },
+  {
+    "collection": "services",
+    "slug": "reflect-array-antenna-design",
+    "legacyPath": "/services/reflect-array-antenna-design/"
+  },
+  {
+    "collection": "services",
+    "slug": "cavity-bandpass-filters",
+    "legacyPath": "/services/cavity-bandpass-filters/"
+  },
+  {
+    "collection": "services",
+    "slug": "ceramic-bandpass-filters",
+    "legacyPath": "/services/ceramic-bandpass-filters/"
+  },
+  {
+    "collection": "services",
+    "slug": "pcb-filters",
+    "legacyPath": "/services/pcb-filters/"
+  },
+  {
+    "collection": "services",
+    "slug": "rectenna-design",
+    "legacyPath": "/services/rectenna-design/"
+  },
+  {
+    "collection": "services",
+    "slug": "phase-shifter-design",
+    "legacyPath": "/services/phase-shifter-design/"
+  },
+  {
+    "collection": "services",
+    "slug": "variable-power-dividers-and-couplers",
+    "legacyPath": "/services/variable-power-dividers-and-couplers/"
+  },
+  {
+    "collection": "services",
+    "slug": "attenuator-design",
+    "legacyPath": "/services/attenuator-design/"
+  },
+  {
+    "collection": "pages",
+    "slug": "terms-conditions",
+    "legacyPath": "/terms-conditions/"
+  },
+  {
+    "collection": "pages",
+    "slug": "services",
+    "legacyPath": "/services/"
+  }
+]

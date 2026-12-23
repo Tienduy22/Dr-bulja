@@ -1,0 +1,310 @@
+---
+import { readPageFields } from "@site/config/page-blocks";
+import {
+	getMenus,
+	getMenuWithCacheHint,
+	getTranslations,
+	getWidgetAreaWithCacheHint,
+} from "emdash";
+import { EmDashBodyEnd, EmDashBodyStart, EmDashHead } from "emdash/ui";
+import { createPublicPageContext } from "emdash/page";
+import ApprovedGlobalFooter from "@site/shell/ApprovedGlobalFooter.astro";
+import ApprovedGlobalHeader from "@site/shell/ApprovedGlobalHeader.astro";
+import { loadPagePresentation } from "@queries/page-presentation";
+import type { NavigationItemData } from "@components/navigation";
+import { loadSiteIdentity } from "@queries/site-identity";
+import {
+	DEFAULT_SITE_LOCALE,
+  localeDirection,
+	resolveSiteLocale,
+	SITE_LOCALES,
+} from "@site/config/locale";
+import {
+	contentTranslationLocaleLinks,
+	structuralLocaleLinks,
+} from "@site/config/locale-navigation";
+import { getSiteMessages } from "@site/config/messages";
+import {
+	homeHref,
+	liveSearchRouteMapFor,
+	localizePublicHref,
+} from "@site/config/url-policy";
+
+import type { LocalizedWidgetData } from "@site/shell/shell-contract";
+
+import ChatWidget from "@site/shell/ChatWidget.astro";
+import "../styles/tokens.css";
+import "../styles/theme.css";
+import "../styles/drb-i18n.css";
+
+interface Props {
+	title: string;
+	pageTitle?: string | null;
+	description?: string | null;
+	image?: string | null;
+	canonical?: string | null;
+	robots?: string | null;
+	type?: "website" | "article";
+	publishedTime?: string | null;
+	modifiedTime?: string | null;
+	author?: string | null;
+	content?: { collection: string; id: string; slug?: string | null; publicRoute?: string };
+	designPage?: "homepage"|"patents"|"products"|"researches"|"services"|"solutions"|"tutorials"|"workshops";
+}
+
+interface MenuItemLike {
+	label: string;
+	url: string;
+	target?: string | null;
+	children?: readonly MenuItemLike[] | null;
+}
+
+const {
+	title,
+	pageTitle,
+	description,
+	image,
+	canonical,
+	robots,
+	type = "website",
+	publishedTime,
+	modifiedTime,
+	author,
+	content,
+	designPage,
+} = Astro.props;
+
+const locale = resolveSiteLocale(Astro.currentLocale);
+const messages = getSiteMessages(locale);
+
+const [
+	identityResult,
+	primaryMenuResult,
+	footerMenuResult,
+	footerContactMenuResult,
+	footerLegalMenuResult,
+	footerWidgetAreaResult,
+	menuSummaries,
+] = await Promise.all([
+	loadSiteIdentity(),
+	getMenuWithCacheHint("primary", { locale }),
+	getMenuWithCacheHint("footer", { locale }),
+	getMenuWithCacheHint("footer_contact", { locale }),
+	getMenuWithCacheHint("footer_legal", { locale }),
+	getWidgetAreaWithCacheHint("footer"),
+	getMenus({ locale }),
+]);
+
+if (Astro.cache?.enabled) {
+	Astro.cache.set(identityResult.cacheHint);
+	Astro.cache.set(primaryMenuResult.cacheHint);
+	Astro.cache.set(footerMenuResult.cacheHint);
+	Astro.cache.set(footerContactMenuResult.cacheHint);
+	Astro.cache.set(footerLegalMenuResult.cacheHint);
+	Astro.cache.set(footerWidgetAreaResult.cacheHint);
+}
+
+const identity = identityResult.identity;
+const { siteTitle } = identity;
+const fullTitle = title.trim() === siteTitle.trim() ? siteTitle : `${title} — ${siteTitle}`;
+
+const pageCtx = createPublicPageContext({
+	Astro,
+	kind: content ? "content" : "custom",
+	pageType: type,
+	title: fullTitle,
+	pageTitle: pageTitle ?? title,
+	description,
+	canonical,
+	image,
+	content: content ? {collection: content.collection,id: content.id,slug: content.slug} : undefined,
+	seo: { ogImage: image, robots },
+	articleMeta: { publishedTime, modifiedTime, author },
+	siteName: siteTitle,
+});
+
+function hasExactMenu(name: string): boolean {
+	return menuSummaries.some(
+		(menu) => menu.name === name && menu.locale === locale,
+	);
+}
+
+function localizeMenuItems(
+	items: readonly MenuItemLike[] | null | undefined,
+): NavigationItemData[] {
+	return (items ?? []).map((item) => ({
+		label: item.label,
+		url: localizePublicHref(item.url, locale),
+		target: item.target,
+		children: item.children?.length
+			? localizeMenuItems(item.children)
+			: undefined,
+	}));
+}
+
+/**
+ * EmDash menu lookup intentionally supports locale fallback. Public IntelCloud
+ * shell navigation is stricter: a locale only renders its own menu row.
+ */
+const primaryMenu = hasExactMenu("primary")
+	? primaryMenuResult.data
+	: null;
+const footerMenu = hasExactMenu("footer")
+	? footerMenuResult.data
+	: null;
+
+const primaryItems = localizeMenuItems(primaryMenu?.items);
+const footerItems = localizeMenuItems(footerMenu?.items);
+const footerContactMenu = hasExactMenu("footer_contact")?footerContactMenuResult.data:null;
+const footerLegalMenu = hasExactMenu("footer_legal")?footerLegalMenuResult.data:null;
+const footerContactItems = localizeMenuItems(footerContactMenu?.items);
+const footerLegalItems = localizeMenuItems(footerLegalMenu?.items);
+const contactPageResult = await loadPagePresentation("contact",locale);
+if (Astro.cache?.enabled) Astro.cache.set(contactPageResult.pageCacheHint);
+const contactCopy = Object.fromEntries(Object.entries(readPageFields(contactPageResult.page?.data)).filter(([k,v]) => k.startsWith("contact_") && typeof v==="string")) as Record<string,string>;
+const contactRecipient = footerContactItems.find(item=>/^mailto:[^\s@]+@[^\s@]+\.[^\s@]+$/i.test(item.url))?.url.slice(7) ?? contactCopy.contact_email ?? null;
+
+/**
+ * Widget areas themselves are site-wide rather than translation groups.
+ * - Content widgets therefore render only in the default locale.
+ * - Menu widgets render only when that menu has an exact-locale translation.
+ * - The direct `footer` menu widget is omitted because SiteFooter already owns
+ *   the footer navigation column.
+ * - Component widgets are not rendered in the strict footer surface until a
+ *   locale-aware Platform renderer exists for that component ID.
+ */
+const footerWidgets: LocalizedWidgetData[] = [];
+
+for (const widget of footerWidgetAreaResult.data?.widgets ?? []) {
+	if (
+		widget.type === "content" &&
+		locale === DEFAULT_SITE_LOCALE &&
+		widget.content
+	) {
+		footerWidgets.push({
+			id: widget.id,
+			type: "content",
+			title: widget.title ?? "",
+			content: widget.content,
+		});
+		continue;
+	}
+
+	if (
+		widget.type !== "menu" ||
+		!widget.menuName ||
+		widget.menuName === "footer"
+	) {
+		continue;
+	}
+
+	const widgetMenuResult = await getMenuWithCacheHint(widget.menuName, { locale });
+	if (Astro.cache?.enabled) Astro.cache.set(widgetMenuResult.cacheHint);
+
+	if (!widgetMenuResult.data || !hasExactMenu(widget.menuName)) {
+		continue;
+	}
+
+	footerWidgets.push({
+		id: widget.id,
+		type: "menu",
+		title:
+			widgetMenuResult.data.label ||
+			widget.title ||
+			widget.menuName,
+		items: localizeMenuItems(widgetMenuResult.data.items),
+	});
+}
+
+let localeLinks = structuralLocaleLinks(
+	Astro.url,
+	locale,
+	messages.shell.localeNames,
+);
+
+if (content && SITE_LOCALES.length > 1) {
+	const translationResult = await getTranslations(content.collection, content.id);
+
+	if (translationResult.error) {
+		console.error(
+			`[translations:${content.collection}:${content.id}] Failed to load translations:`,
+			translationResult.error,
+		);
+		localeLinks = [];
+	} else {
+		localeLinks = contentTranslationLocaleLinks(
+			content.collection,
+			translationResult.translations,
+			locale,
+			messages.shell.localeNames,
+            content.publicRoute,
+		);
+	}
+}
+
+const isLoggedIn = !!Astro.locals.user;
+const currentPath = Astro.url.pathname;
+// Reference art direction is active on every top-level page using a v5 composition.
+// Detail pages keep their existing styling, components and CMS contracts.
+const designPath = currentPath.replace(new RegExp(`^/(?:${SITE_LOCALES.map(code=>code.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")).join("|")})(?=/|$)`), "").replace(/\/$/, "") || "/";
+const useV5Design = !designPage && ["/", "/researches", "/patents", "/products", "/tutorials", "/solutions", "/workshops", "/services", "/about"].includes(designPath);
+const designStyleRevision = "20261117-accent-f8a748-v2";
+---
+
+<!doctype html>
+<html lang={locale} dir={localeDirection(locale)} class="public-site-root">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>{fullTitle}</title>
+		<EmDashHead page={pageCtx} />
+        {localeLinks.map(link => <link rel="alternate" hreflang={link.locale} href={new URL(link.href, Astro.url.origin).toString()} />)}
+        {localeLinks.some(link => link.locale === DEFAULT_SITE_LOCALE) && <link rel="alternate" hreflang="x-default" href={new URL(localeLinks.find(link => link.locale === DEFAULT_SITE_LOCALE)!.href, Astro.url.origin).toString()} />}
+		{useV5Design && <link rel="stylesheet" href="/drbulja-v5.css" />}
+        <link rel="stylesheet" href="/drb-unified-shell.css?v=20261117-about-layout-v2" />
+		{designPage && <>
+		  <link rel="preconnect" href="https://fonts.googleapis.com" />
+		  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
+		  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+		  <link rel="stylesheet" href={`/drb-approved/assets/pages/${designPage}/site.css?v=${designStyleRevision}`}/><link rel="stylesheet" href={`/drb-approved/assets/site.css?v=${designStyleRevision}`}/><link rel="stylesheet" href="/drb-approved/gold-hero.css" />
+		</>}
+	</head>
+	<body class={designPage ? "drb-approved-body" : useV5Design ? "v5-art-direction dr-v5-runtime" : undefined} data-page={designPage}>
+		<a class="skip-link" href="#main">{messages.shell.skip}</a>
+		<EmDashBodyStart page={pageCtx} />
+
+
+		<ApprovedGlobalHeader currentPath={currentPath} {locale} items={primaryItems} {localeLinks} />
+
+		{designPage ? <slot /> : <main id="main"><slot /></main>}
+
+		<ApprovedGlobalFooter {locale} footerItems={footerItems} legalItems={footerLegalItems} contactIntro={contactCopy.contact_intro} />
+
+		<script>
+         const observer = typeof IntersectionObserver !== "undefined" && !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+           ? new IntersectionObserver(entries => { for (const entry of entries) { if (entry.isIntersecting) { entry.target.classList.add("is-visible"); observer?.unobserve(entry.target); } } }, { threshold: .07, rootMargin: "0px 0px -15px 0px" })
+           : null;
+         document.querySelectorAll(".reveal").forEach(el => { if(observer){el.classList.add("is-pending");observer.observe(el)}else el.classList.add("is-visible"); });
+        </script>
+		<ChatWidget />
+		{designPage && <script is:inline src={`/drb-approved/assets/pages/${designPage}/site.js`}></script>}
+		<EmDashBodyEnd page={pageCtx} />
+
+		<!-- Cloudflare Web Analytics -->
+        <script
+          is:inline
+          type="module"
+          src="https://static.cloudflareinsights.com/beacon.min.js"
+          data-cf-beacon='{"token":"178d7ee0df934f8db3a18abff0108d0f"}'
+        ></script>
+        <!-- End Cloudflare Web Analytics -->
+	</body>
+</html>
+
+<style is:global>
+    html.public-site-root { scroll-padding-top: 6rem; }
+    html.public-site-root body { margin: 0; min-height: 100vh; background: var(--color-bg); font-family: var(--font-body); }
+    html.public-site-root body * { box-sizing: border-box; }
+    html.public-site-root main { min-height: 50vh; }
+    html.public-site-root img { max-width: 100%; }
+  </style>

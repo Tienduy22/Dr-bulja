@@ -1,0 +1,67 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import type { TermListItem } from "./term-list";
+
+type TermListVariant = "plain" | "chip";
+
+interface Props extends HTMLAttributes<"ul"> {
+	/** Presentation-ready taxonomy terms selected by the caller. */
+	items: readonly TermListItem[];
+	/** Presentation only; taxonomy semantics remain with the caller. */
+	variant?: TermListVariant;
+}
+
+const {
+	items,
+	variant = "plain",
+	class: className,
+	...rest
+} = Astro.props;
+---
+
+{
+	items.length > 0 && (
+		<ul class:list={["term-list", className]} data-variant={variant} {...rest}>
+			{items.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
+		</ul>
+	)
+}
+
+<style>
+	.term-list {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--term-list-gap, var(--spacing-2));
+		margin: 0;
+		padding: 0;
+		list-style: none;
+		font-size: var(--term-list-font-size, inherit);
+	}
+
+	.term-list a {
+		color: var(--term-list-link-color, var(--color-text-secondary));
+		text-decoration: var(--term-list-link-decoration, none);
+		transition:
+			color var(--transition-fast),
+			background var(--transition-fast);
+	}
+
+	.term-list a:hover {
+		color: var(--term-list-link-hover-color, var(--color-text));
+		text-decoration: var(--term-list-link-hover-decoration, none);
+	}
+
+	.term-list[data-variant="chip"] a {
+		display: inline-block;
+		padding:
+			var(--term-list-chip-padding-y, var(--tag-padding-y, var(--spacing-1)))
+			var(--term-list-chip-padding-x, var(--spacing-2));
+		background: var(--term-list-chip-background, var(--color-surface));
+		border-radius: var(--term-list-chip-radius, var(--radius));
+		font-size: var(--term-list-chip-font-size, var(--font-size-xs));
+	}
+
+	.term-list[data-variant="chip"] a:hover {
+		background: var(--term-list-chip-hover-background, var(--color-border));
+	}
+</style>

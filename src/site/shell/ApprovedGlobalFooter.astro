@@ -1,0 +1,68 @@
+---
+import type { NavigationItemData } from "@components/navigation";
+import type { SiteLocale } from "@site/config/locale";
+import { approvedUi } from "@site/config/approved-ui-copy";
+import { SHELL_COPY } from "@site/config/shell-copy";
+interface Props { locale: SiteLocale; contactIntro?: string | null; footerItems?: NavigationItemData[]; legalItems?: NavigationItemData[] }
+const {locale,contactIntro,footerItems=[],legalItems=[]} = Astro.props;
+const labels = SHELL_COPY[locale];
+const t = (english:string) => approvedUi(locale, english);
+---
+<footer class="drb-global-footer" id="contact" aria-label={labels.contactHeading} data-footer-menu-state={footerItems.length ? "exact" : "missing"}>
+ <div class="drb-global-footer-inner">
+  <div class="drb-global-contact-heading"><span class="drb-global-accent" aria-hidden="true"></span><h2>{labels.contactHeading}</h2>
+   <p>{contactIntro || labels.contactIntro}</p>
+  </div>
+  <form class="drb-global-contact-form" id="contact-form" novalidate
+    data-sending={labels.sending} data-sending-note={labels.sendingNote} data-success={labels.success} data-failure={labels.failure} data-submit={labels.submit}>
+   <div class="drb-global-form-grid">
+    <label><span class="drb-sr-only">{labels.name}</span><input name="name" placeholder={labels.name} autocomplete="name" minlength="2" maxlength="120" required /></label>
+    <label><span class="drb-sr-only">{labels.phone}</span><input name="phone" type="tel" placeholder={labels.phone} autocomplete="tel" maxlength="40" /></label>
+    <label class="drb-global-span"><span class="drb-sr-only">{labels.email}</span><input name="email" type="email" placeholder={labels.email} autocomplete="email" required /></label>
+    <label class="drb-global-span"><span class="drb-sr-only">{labels.message}</span><textarea name="message" placeholder={labels.message} rows="5" minlength="10" maxlength="5000" required></textarea></label>
+   </div>
+   <label class="drb-global-consent"><input type="checkbox" name="emailNotifications" /><span>{labels.consent}</span></label>
+   <input class="drb-global-honeypot" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
+   <button type="submit" class="drb-global-submit">{labels.submit}</button>
+   <p class="drb-global-note" role="status" aria-live="polite"></p>
+  </form>
+  <div class="drb-global-socials" aria-label={labels.social}>
+   <a href="https://www.facebook.com/drbulja" target="_blank" rel="noopener noreferrer" aria-label={t("Dr Bulja on Facebook")}>f</a>
+   <a href="https://x.com/DrBulja" target="_blank" rel="noopener noreferrer" aria-label={t("Dr Bulja on X")}>𝕏</a>
+   <a href="https://www.linkedin.com/company/drbulja" target="_blank" rel="noopener noreferrer" aria-label={t("Dr Bulja on LinkedIn")}>in</a>
+  </div>
+  <form class="drb-global-newsletter" data-note={labels.newsletterNote}><label class="drb-sr-only" for="drb-global-newsletter-email">{labels.newsletter}</label><input id="drb-global-newsletter-email" type="email" placeholder={labels.newsletter} required /><button type="submit">{labels.signUp}</button></form>
+  <p class="drb-global-newsletter-note" aria-live="polite"></p>
+  {(footerItems.length > 0 || legalItems.length > 0) && <div class="drb-global-footer-locale-nav">
+    {footerItems.length > 0 && <nav aria-label={t("Explore")}>
+      {footerItems.map(item => <a href={item.url}>{item.label}</a>)}
+    </nav>}
+    {legalItems.length > 0 && <nav aria-label={labels.contact}>
+      {legalItems.map(item => <a href={item.url}>{item.label}</a>)}
+    </nav>}
+  </div>}
+ </div>
+</footer>
+<script>
+ const form = document.querySelector<HTMLFormElement>(".drb-global-contact-form");
+ form?.addEventListener("submit",async e=>{
+  e.preventDefault(); if(!form.reportValidity())return;
+  const button=form.querySelector<HTMLButtonElement>('button[type="submit"]');
+  const note=form.querySelector<HTMLElement>(".drb-global-note");
+  const data=new FormData(form); const get=(key:string)=>String(data.get(key)||"").trim();
+  if(button){button.disabled=true;button.textContent=form.dataset.sending||"Sending…"} if(note)note.textContent=form.dataset.sendingNote||"";
+  try{
+   const response=await fetch("/api/contact",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name:get("name"),phone:get("phone"),email:get("email"),message:get("message"),subject:"Website contact enquiry",website:get("website"),emailNotifications:data.has("emailNotifications")})});
+   const result=await response.json() as {ok?:boolean;error?:string};
+   if(!response.ok||!result.ok)throw new Error(result.error||form.dataset.failure||"Unable to send message");
+   if(note)note.textContent=form.dataset.success||"";form.reset();
+  }catch(err){if(note)note.textContent=err instanceof Error?err.message:form.dataset.failure||"Unable to send message"}
+  finally{if(button){button.disabled=false;button.textContent=form.dataset.submit||"Submit"}}
+ });
+ document.querySelector<HTMLFormElement>(".drb-global-newsletter")?.addEventListener("submit",e=>{
+  e.preventDefault();const target=e.currentTarget as HTMLFormElement;const field=target.querySelector<HTMLInputElement>("input");
+  if(!field?.reportValidity())return;
+  const note=document.querySelector<HTMLElement>(".drb-global-newsletter-note");
+  if(note)note.textContent=target.dataset.note||"";
+ });
+</script>

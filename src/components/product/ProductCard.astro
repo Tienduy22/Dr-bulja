@@ -1,0 +1,209 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { Image } from "emdash/ui";
+import ProductMeta from "./ProductMeta.astro";
+import type {
+	ProductCardDataProps,
+	ProductCardHeadingLevel,
+} from "./product-card";
+import type { ProductMetaSection } from "./product-meta";
+
+type Props = ProductCardDataProps &
+	Omit<HTMLAttributes<"article">, "title"> & {
+		headingLevel?: ProductCardHeadingLevel;
+		/** Remove decorative image framing on archive card only. */
+		imageFlush?: boolean;
+		/** Empty array disables metadata; order controls ProductMeta output. */
+		metaSections?: readonly ProductMetaSection[];
+		metaShowLabels?: boolean;
+		showExcerpt?: boolean;
+		typesLabel?: string;
+		tagsLabel?: string;
+	};
+
+const {
+	title,
+	href,
+	excerpt,
+	featuredImage,
+	attributes = [],
+	types = [],
+	tags = [],
+	headingLevel = 2,
+	imageFlush = false,
+	metaSections = ["attributes", "types"],
+	metaShowLabels = true,
+	showExcerpt = true,
+	typesLabel = "Type",
+	tagsLabel = "Tags",
+	class: className,
+	...rest
+} = Astro.props;
+
+const Heading = `h${headingLevel}` as "h2" | "h3" | "h4";
+const hasMeta = metaSections.some((section) => {
+	if (section === "attributes") {
+		return attributes.some((attribute) => (attribute.values?.length ?? 0) > 0);
+	}
+	if (section === "types") return types.length > 0;
+	if (section === "tags") return tags.length > 0;
+	return false;
+});
+---
+
+<article class:list={["product-card", imageFlush && "product-card--image-flush", className]} {...rest}>
+	<a href={href} class="product-card__image-link" aria-label={title}>
+		<div class="product-card__image">
+			{
+				featuredImage ? (
+					<Image image={featuredImage} />
+				) : (
+					<div class="product-card__placeholder" aria-hidden="true"></div>
+				)
+			}
+		</div>
+	</a>
+
+	<div class="product-card__body">
+		<Heading class="product-card__title">
+			<a href={href} class="product-card__title-link">{title}</a>
+		</Heading>
+
+		{
+			hasMeta && (
+				<div class="product-card__meta">
+					<ProductMeta
+						sections={metaSections}
+						attributes={attributes}
+						types={types}
+						tags={tags}
+						variant="compact"
+						showLabels={metaShowLabels}
+						typesLabel={typesLabel}
+						tagsLabel={tagsLabel}
+					/>
+				</div>
+			)
+		}
+
+		{showExcerpt && excerpt && <p class="product-card__excerpt">{excerpt}</p>}
+	</div>
+</article>
+
+<style>
+	.product-card {
+		min-width: 0;
+		display: flex;
+		flex-direction: column;
+		height: 100%;
+	}
+
+	.product-card__image-link,
+	.product-card__title-link {
+		color: inherit;
+		text-decoration: none;
+	}
+
+	.product-card__image-link {
+		display: block;
+	}
+
+	.product-card__image {
+		aspect-ratio: 4 / 3;
+		overflow: hidden;
+		background: #ffffff;
+		border-radius: var(--radius-lg);
+	}
+
+	.product-card__image :global(img),
+	.product-card__placeholder {
+		width: 100%;
+		height: 100%;
+	}
+
+	.product-card__image :global(img) {
+		display: block;
+		object-fit: contain;
+		transition: transform var(--transition-fast);
+	}
+
+	.product-card__image-link:hover .product-card__image :global(img) {
+		transform: none;
+	}
+
+	.product-card__placeholder {
+		background: linear-gradient(
+			135deg,
+			 #ffffff,
+			 #ffffff
+		);
+	}
+
+
+	/* Archive-only image mode. Keep intrinsic image ratio; avoid 4:3
+	   letterboxing that exposed beige bands above and below the image. */
+	.product-card--image-flush .product-card__image-link,
+	.product-card--image-flush .product-card__image {
+		background: #ffffff !important;
+		border: 0 !important;
+		border-radius: 0 !important;
+		box-shadow: none !important;
+		padding: 0 !important;
+		margin: 0 !important;
+	}
+	.product-card--image-flush .product-card__image {
+		aspect-ratio: auto !important;
+		height: auto !important;
+		overflow: visible;
+	}
+	.product-card--image-flush .product-card__image :global(img),
+	.product-card--image-flush .product-card__image :global(picture) {
+		display: block;
+		width: 100%;
+		height: auto !important;
+		max-height: none !important;
+		aspect-ratio: auto !important;
+		object-fit: contain;
+		border-radius: 0 !important;
+		background: #ffffff !important;
+		margin: 0 !important;
+		padding: 0 !important;
+	}
+	.product-card--image-flush .product-card__image :global(img) {
+		transform: none !important;
+	}
+
+	.product-card__body {
+		padding-top: var(--spacing-4);
+	}
+
+	.product-card__title {
+		margin: 0;
+		font-size: var(--font-size-xl);
+		font-weight: var(--font-weight-heading);
+		line-height: var(--leading-snug);
+	}
+
+	.product-card__title-link {
+		transition: color var(--transition-fast);
+	}
+
+	.product-card__title-link:hover {
+		color: var(--color-brand);
+	}
+
+	.product-card__meta {
+		margin-top: var(--spacing-3);
+	}
+
+	.product-card__excerpt {
+		margin: var(--spacing-3) 0 0;
+		display: -webkit-box;
+		overflow: hidden;
+		color: var(--color-text-secondary);
+		font-size: var(--font-size-sm);
+		line-height: var(--leading-relaxed);
+		-webkit-box-orient: vertical;
+		-webkit-line-clamp: 3;
+	}
+</style>

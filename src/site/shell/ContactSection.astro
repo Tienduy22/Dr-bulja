@@ -1,0 +1,119 @@
+---
+interface Props { recipientEmail?: string | null; siteTitle: string; siteTagline?: string | null; copy?: Record<string,string> }
+const { recipientEmail, copy={} } = Astro.props;
+const target = recipientEmail && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(recipientEmail) ? recipientEmail : (copy.contact_email || "");
+---
+<section class="contact-section" id="contact-form" aria-labelledby="contact-section-heading" data-contact-section>
+  <div class="contact-inner">
+    <div class="contact-story">
+      <p class="contact-eyebrow"><span class="contact-eyebrow-rule" aria-hidden="true"></span><span>05</span> {copy.contact_kicker}</p>
+      <h2 id="contact-section-heading">{copy.contact_title}<br/><em>{copy.contact_title_accent}</em></h2>
+      <p class="contact-subtitle">{copy.contact_description}</p>
+      <a class="contact-email" href={`mailto:${target}`}>{target} <span aria-hidden="true">↗</span></a>
+      <div class="contact-motif" aria-hidden="true"><span>{copy.contact_motif_label}</span><span>{copy.contact_motif_value}</span></div>
+    </div>
+
+    <form class="contact-card" data-contact-form data-contact-submit-label={copy.contact_submit_label} novalidate data-contact-form-subject={copy.contact_form_subject} data-contact-status-invalid={copy.contact_status_invalid} data-contact-status-sending={copy.contact_status_sending} data-contact-status-success={copy.contact_status_success} data-contact-status-error={copy.contact_status_error} data-contact-status-sending-button={copy.contact_status_sending_button} data-contact-status-fallback={copy.contact_status_fallback}>
+      <div class="contact-fields">
+        <div class="contact-field"><label class="visually-hidden" for="contact-name">{copy.contact_name_label}</label><input id="contact-name" name="name" type="text" autocomplete="name" maxlength="120" required placeholder={copy.contact_name_label} aria-label={copy.contact_name_label}/><small data-field-error="name" aria-live="polite"></small></div>
+        <div class="contact-field"><label class="visually-hidden" for="contact-phone">{copy.contact_phone_label}</label><input id="contact-phone" name="phone" type="tel" autocomplete="tel" maxlength="40" placeholder={copy.contact_phone_label} aria-label={copy.contact_phone_label}/><small data-field-error="phone" aria-live="polite"></small></div>
+        <div class="contact-field full"><label class="visually-hidden" for="contact-email">{copy.contact_email_label}</label><input id="contact-email" name="email" type="email" autocomplete="email" maxlength="160" required placeholder={copy.contact_email_label} aria-label={copy.contact_email_label}/><small data-field-error="email" aria-live="polite"></small></div>
+        <div class="contact-field full"><label class="visually-hidden" for="contact-message">{copy.contact_message_label}</label><textarea id="contact-message" name="message" minlength="8" maxlength="5000" rows="7" required placeholder={copy.contact_message_label} aria-label={copy.contact_message_label}></textarea><small data-field-error="message" aria-live="polite"></small></div>
+      </div>
+      <div class="contact-honeypot" aria-hidden="true"><label for="contact-website">Leave this field empty</label><input id="contact-website" name="website" type="text" tabindex="-1" autocomplete="off" /></div>
+      <label class="contact-consent"><input type="checkbox" name="emailNotifications" value="yes" checked /><span>{copy.contact_consent_label}</span></label>
+      <div class="contact-actions"><button type="submit">{copy.contact_submit_label}</button></div>
+      <p class="contact-status" role="status" aria-live="polite" data-form-status></p>
+    </form>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLElement>("[data-contact-section]").forEach(section => {
+    const form = section.querySelector<HTMLFormElement>("[data-contact-form]");
+    if (!form) return;
+    form.addEventListener("submit", async event => {
+      event.preventDefault();
+      const button = form.querySelector<HTMLButtonElement>('button[type="submit"]');
+      const status = form.querySelector<HTMLElement>("[data-form-status]");
+      const fields = ["name", "email", "message"] as const;
+      let invalid: HTMLInputElement | HTMLTextAreaElement | null = null;
+      for (const key of fields) {
+        const field = form.elements.namedItem(key) as HTMLInputElement | HTMLTextAreaElement | null;
+        const error = form.querySelector<HTMLElement>(`[data-field-error="${key}"]`);
+        const valid = !!field && field.checkValidity();
+        if (error) error.textContent = valid ? "" : field?.validity.valueMissing ? "Required field." : field?.validity.typeMismatch ? "Enter a valid email." : "Please check this value.";
+        field?.setAttribute("aria-invalid", valid ? "false" : "true");
+        if (!valid && !invalid) invalid = field;
+      }
+      if (invalid) {
+        invalid.focus();
+        if (status) status.textContent = form.dataset.contactStatusInvalid || "";
+        return;
+      }
+      const data = new FormData(form);
+      const get = (key: string) => String(data.get(key) || "").trim();
+      const payload = {
+        name: get("name"), phone: get("phone"), email: get("email"),
+        subject: form.dataset.contactFormSubject || "", message: get("message"),
+        website: get("website"), emailNotifications: data.has("emailNotifications"),
+      };
+      if (button) { button.disabled = true; button.textContent = form.dataset.contactStatusSendingButton || ""; }
+      if (status) { status.textContent = form.dataset.contactStatusSending || ""; status.dataset.state = "pending"; }
+      try {
+        const response = await fetch("/api/contact", {
+          method: "POST", headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+        const result = await response.json() as { ok?: boolean; error?: string };
+        if (!response.ok || !result.ok) throw new Error(result.error || form.dataset.contactStatusFallback || "");
+        form.reset();
+        if (status) { status.textContent = form.dataset.contactStatusSuccess || ""; status.dataset.state = "success"; }
+      } catch (error) {
+        if (status) { status.textContent = error instanceof Error ? error.message : form.dataset.contactStatusError || ""; status.dataset.state = "error"; }
+      } finally {
+        if (button) { button.disabled = false; button.textContent = form.dataset.contactSubmitLabel || ""; }
+      }
+    });
+  });
+</script>
+
+<style>
+  .contact-section{scroll-margin-top:82px;background:#141212;color:#fffaf3;padding:clamp(72px,8vw,130px) 28px;font-family:Arial,Helvetica,sans-serif}
+  .contact-inner{width:min(100%,1440px);margin:0 auto;display:grid;grid-template-columns:minmax(0, .94fr) minmax(0, 1.06fr);align-items:start;gap:clamp(36px,6vw,100px)}
+  .contact-story{text-align:left;min-width:0;padding-top:6px}
+  .contact-eyebrow{display:flex;align-items:center;gap:13px;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:11px;font-weight:700;letter-spacing:.14em;color:#ffa849;margin:0 0 30px}
+  .contact-eyebrow-rule{width:36px;height:1px;background:#ffa849;display:inline-block;flex:none}
+  .contact-story h2{font-family:Arial,Helvetica,sans-serif;font-size:clamp(43px,4.5vw,73px);letter-spacing:-.06em;line-height:1.04;font-weight:800;color:#fff7ef;margin:0 0 30px}
+  .contact-story h2 em{font-style:normal;color:#f7a546}
+  .contact-subtitle{color:#d0c3b8;font-size:clamp(16px,1.25vw,19px);line-height:1.85;margin:0 0 26px;max-width:560px}
+  .contact-email{display:inline-block;color:#ffa849;font-size:clamp(19px,1.6vw,25px);font-weight:750;letter-spacing:-.025em;text-decoration:none;border-bottom:1px solid #8c592d;padding-bottom:14px;overflow-wrap:anywhere}
+  .contact-email:hover,.contact-email:focus-visible{color:#ffc487}
+  .contact-motif{display:flex;justify-content:space-between;max-width:315px;margin-top:78px;padding-top:22px;border-top:1px solid #5b3b24;color:#bd8b57;font:11px ui-monospace,SFMono-Regular,Consolas,monospace}
+  .visually-hidden{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;clip-path:inset(50%)}
+  .contact-card{box-sizing:border-box;position:relative;width:100%;padding:clamp(24px,3vw,38px);background:#353535;border-radius:23px;color:#fff}
+  .contact-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 20px}
+  .contact-field{display:flex;flex-direction:column;min-width:0}
+  .contact-field.full{grid-column:1/-1}
+  .contact-field :is(input,textarea){box-sizing:border-box;width:100%;min-height:56px;background:#222224;border:1px solid #39393d;border-radius:13px;color:#fff;font:400 19px Arial,Helvetica,sans-serif;padding:15px 14px;outline:0;box-shadow:none;transition:border-color .2s,box-shadow .2s}
+  .contact-field textarea{height:187px;min-height:187px;resize:vertical;line-height:1.5}
+  .contact-field :is(input,textarea)::placeholder{opacity:1;color:#fff}
+  .contact-field :is(input,textarea):focus-visible{border-color:#ffb460;box-shadow:0 0 0 3px rgba(255,180,96,.22)}
+  .contact-field [aria-invalid="true"]{border-color:#ff8585}
+  .contact-field small{color:#ffb5b5;font-size:12px;line-height:1.2;min-height:0}
+  .contact-field small:empty{display:none}
+  .contact-honeypot{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
+  .contact-consent{display:flex;align-items:center;gap:7px;font-size:clamp(15px,1.2vw,19px);font-weight:400;color:#fff;margin-top:23px;cursor:pointer}
+  .contact-consent input{width:16px;height:16px;margin:0;accent-color:#317fff;flex:none}
+  .contact-actions{display:flex;justify-content:center;margin-top:25px}
+  .contact-actions button{border:0;border-radius:999px;padding:14px 36px;min-width:139px;min-height:55px;background:#ffb460;color:#fff;font:500 19px Arial,Helvetica,sans-serif;cursor:pointer;transition:transform .2s,background-color .2s}
+  .contact-actions button:hover:not(:disabled){background:#ffc582;transform:translateY(-2px)}
+  .contact-actions button:disabled{opacity:.6;cursor:wait}
+  .contact-status{min-height:0;font-size:14px;text-align:center;line-height:1.5;margin:0}
+  .contact-status:not(:empty){margin-top:14px}
+  .contact-status[data-state="success"]{color:#b1f0c4}
+  .contact-status[data-state="error"]{color:#ffc2bd}
+  @media(max-width:980px){.contact-inner{grid-template-columns:1fr;max-width:700px;gap:42px}.contact-motif{margin-top:36px}.contact-story h2{font-size:clamp(42px,7vw,68px)}}
+  @media(max-width:640px){.contact-section{padding:60px 16px}.contact-card{padding:22px 18px;border-radius:19px}.contact-fields{grid-template-columns:1fr;gap:14px}.contact-field.full{grid-column:auto}.contact-field :is(input,textarea){font-size:17px}.contact-consent{font-size:15px;line-height:1.4}.contact-field textarea{min-height:180px}.contact-story h2{font-size:clamp(37px,10vw,52px)}}
+  @media(prefers-reduced-motion:reduce){.contact-actions button,.contact-field :is(input,textarea){transition:none}}
+</style>

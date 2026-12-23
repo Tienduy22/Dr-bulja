@@ -1,0 +1,5 @@
+{
+  "verifier": "architecture",
+  "expectedRule": "ARCH-PUBLIC-003",
+  "strictImports": true
+}

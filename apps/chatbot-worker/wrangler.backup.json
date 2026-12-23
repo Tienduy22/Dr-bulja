@@ -1,0 +1,63 @@
+{
+  "compatibility_date": "2026-02-24",
+  "compatibility_flags": [
+    "nodejs_compat"
+  ],
+  "ai": {
+    "binding": "AI"
+  },
+  "d1_databases": [
+    {
+      "binding": "CHATBOT_DB",
+      "database_name": "drbulja-chatbot-staging",
+      "database_id": "5974eb6d-5c7c-4be5-9b52-95132e5265a7",
+      "migrations_dir": "../../migrations/chatbot-platform"
+    }
+  ],
+  "vectorize": [
+    {
+      "binding": "CHATBOT_VECTORS",
+      "index_name": "drbulja-platform-vectors-staging"
+    }
+  ],
+  "services": [
+    {
+      "binding": "CMS_KNOWLEDGE",
+      "service": "drbulja-v2-staging"
+    }
+  ],
+  "vars": {
+    "WEBSITE_TENANT": "drbulja",
+    "CHATBOT_SPAM_GUARD_ENABLED": "1",
+    "CHATBOT_CMS_ORIGIN": "https://drbulja-v2-staging.tienduy.workers.dev",
+    "CHATBOT_CMS_SYNC": "1",
+    "CHATBOT_SCIENTIFIC_MIRROR": "0",
+    "CHATBOT_ATTACHMENTS_ENABLED": "0",
+    "CHATBOT_ALLOWED_PROVIDERS": "gemini",
+    "CHATBOT_BENCHMARK_ENABLED": "1",
+    "CHATBOT_OPENAI_DAILY_CREDITS": "3000000",
+    "CHATBOT_REQUIRED_PROVIDER": "gemini"
+  },
+  "name": "drbulja-chatbot-platform-staging",
+  "main": "index.ts",
+  "queues": {
+    "producers": [
+      {
+        "binding": "EVENT_QUEUE",
+        "queue": "drbulja-chatbot-events-staging"
+      }
+    ]
+  },
+  "kv_namespaces": [
+    {
+      "binding": "ANSWER_CACHE",
+      "id": "ec119a76846b4e4ca586f395ba40429c"
+    }
+  ],
+  "r2_buckets": [
+    {
+      "binding": "ATTACHMENTS",
+      "bucket_name": "drbulja-chatbot-attachments-staging"
+    }
+  ]
+}

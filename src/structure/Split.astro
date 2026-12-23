@@ -1,0 +1,115 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+type SplitRatio = `${number}:${number}`;
+type LayoutGap = "none" | "sm" | "md" | "lg";
+type SplitAlign = "start" | "center" | "end" | "stretch";
+type SplitCollapse = "stack" | "none";
+
+interface Props extends HTMLAttributes<"div"> {
+  /** Tỷ lệ giữa đúng hai vùng start/end theo dạng x:y. Mặc định: "1:1". */
+  ratio?: SplitRatio;
+  /** Khoảng cách giữa hai vùng. Mặc định: "lg". */
+  gap?: LayoutGap;
+  /** Căn hai vùng theo block axis. Mặc định: "stretch". */
+  align?: SplitAlign;
+  /** <=68.75rem: "stack" chuyển thành một cột; "none" giữ hai cột. */
+  collapse?: SplitCollapse;
+}
+
+const {
+  ratio = "1:1",
+  gap = "lg",
+  align = "stretch",
+  collapse = "stack",
+  class: className,
+  ...rest
+} = Astro.props;
+
+const parseRatio = (value: string): [number, number] => {
+  const parts = value.split(":");
+
+  if (parts.length !== 2) {
+    return [1, 1];
+  }
+
+  const start = Number(parts[0]);
+  const end = Number(parts[1]);
+
+  if (!Number.isFinite(start) || !Number.isFinite(end) || start <= 0 || end <= 0) {
+    return [1, 1];
+  }
+
+  return [start, end];
+};
+
+const [startWeight, endWeight] = parseRatio(ratio);
+const normalizedRatio = `${startWeight}:${endWeight}`;
+const hasStart = Astro.slots.has("start");
+const hasEnd = Astro.slots.has("end");
+---
+
+<div
+  class:list={["split", className]}
+  data-ratio={normalizedRatio}
+  data-gap={gap}
+  data-align={align}
+  data-collapse={collapse}
+  data-start={hasStart ? "true" : "false"}
+  data-end={hasEnd ? "true" : "false"}
+  {...rest}
+>
+  <div
+    class="split__grid"
+    style={`--split-start: ${startWeight}fr; --split-end: ${endWeight}fr;`}
+  >
+    {hasStart && <div class="split__start"><slot name="start" /></div>}
+    {hasEnd && <div class="split__end"><slot name="end" /></div>}
+  </div>
+</div>
+
+<style>
+  @layer components {
+    .split {
+      width: 100%;
+      min-width: 0;
+      container-name: layout-split;
+      container-type: inline-size;
+    }
+
+    .split__grid {
+      width: 100%;
+      min-width: 0;
+      display: grid;
+      grid-template-columns:
+        minmax(0, var(--split-start, 1fr))
+        minmax(0, var(--split-end, 1fr));
+    }
+
+    .split[data-start="false"] .split__grid,
+    .split[data-end="false"] .split__grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .split[data-gap="none"] .split__grid { gap: 0; }
+    .split[data-gap="sm"] .split__grid { gap: var(--layout-gap-sm, var(--spacing-4)); }
+    .split[data-gap="md"] .split__grid { gap: var(--layout-gap-md, var(--spacing-8)); }
+    .split[data-gap="lg"] .split__grid { gap: var(--layout-gap-lg, var(--spacing-12)); }
+
+    .split[data-align="start"] .split__grid { align-items: start; }
+    .split[data-align="center"] .split__grid { align-items: center; }
+    .split[data-align="end"] .split__grid { align-items: end; }
+    .split[data-align="stretch"] .split__grid { align-items: stretch; }
+
+    .split__start,
+    .split__end {
+      min-width: 0;
+    }
+
+    @container layout-split (max-width: 68.75rem) {
+      .split[data-collapse="stack"] .split__grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+  }
+</style>

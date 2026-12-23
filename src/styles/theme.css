@@ -1,0 +1,412 @@
+/*
+ * Default IntelCloud EmDash reference theme.
+ * Platform tokens live in tokens.css; this file owns visual choices shared by
+ * the default site. Geometry stays in structure/ whenever a primitive exists.
+ */
+
+.public-site-root {
+  color-scheme: light;
+  --color-bg: #f6f1ea;
+  --color-bg-subtle: #fffaf3;
+  --color-text: #26221e;
+  --color-text-secondary: #736a60;
+  --color-muted: #736a60;
+  --color-border: #d6cbbe;
+  --color-border-subtle: #e9dfd2;
+  --color-surface: #e9dfd2;
+  --color-brand: #bc6b19;
+  --color-brand-hover: #f7a64a;
+  --color-on-brand: #101011;
+  --color-brand-ring: rgba(247,166,74,.23);
+  --font-body: Arial, Helvetica, sans-serif;
+  --font-heading: Arial, Helvetica, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
+  --font-weight-heading: 800;
+  --font-weight-display: 900;
+  --wide-width: 78.75rem;
+  --content-width: 49rem;
+  --container-gutter: clamp(1.25rem, 5.3vw, 5.375rem);
+  --nav-height: 5rem;
+  --radius: 8px;
+  --radius-lg: 12px;
+  --shadow-sm: none;
+  --shadow-md: none;
+  --shadow-lg: none;
+  --emdash-search-bg: #1a1817;
+  --emdash-search-text: #fffaf3;
+  --emdash-search-muted: #b9aa97;
+  --emdash-search-border: #594c3d;
+  --emdash-search-hover: #252019;
+  --emdash-search-highlight: #f7a64a;
+}
+
+.public-site-root {
+	scroll-behavior: smooth;
+}
+
+html.public-site-root body {
+	-webkit-font-smoothing: antialiased;
+}
+
+.public-site-root a {
+	color: inherit;
+}
+
+.public-site-root button {
+	font: inherit;
+	color: inherit;
+}
+
+.public-site-root :is(h1, h2, h3, h4, h5, h6) {
+	font-family: var(--font-heading);
+	letter-spacing: -0.035em;
+}
+
+html.public-site-root .skip-link {
+	position: fixed;
+	top: -4rem;
+	left: 0.75rem;
+	z-index: 999;
+	padding: 0.75rem 1rem;
+	color: #fff;
+	background: #111;
+	text-decoration: none;
+}
+
+html.public-site-root .skip-link:focus {
+	top: 0.75rem;
+}
+
+html.public-site-root .sr-only {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	padding: 0;
+	margin: -1px;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	white-space: nowrap;
+	border: 0;
+}
+
+.public-site-root .section-label, .public-site-root .eyebrow {
+	margin: 0;
+	color: var(--color-muted);
+	font-size: 0.6875rem;
+	font-weight: 700;
+	line-height: 1.2;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+}
+
+.public-site-root .button {
+	min-height: 3rem;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	padding-inline: 1.25rem;
+	color: #fff;
+	background: #111;
+	border: 1px solid #111;
+	font-size: 0.8125rem;
+	font-weight: 650;
+	text-decoration: none;
+}
+
+.public-site-root .button:hover {
+	color: #111;
+	background: #fff;
+}
+
+.public-site-root .button-outline {
+	color: #111;
+	background: #fff;
+}
+
+.public-site-root .button-outline:hover {
+	color: #fff;
+	background: #111;
+}
+
+.public-site-root .button-invert {
+	color: #111;
+	background: #fff;
+	border-color: #fff;
+}
+
+.public-site-root .button-invert:hover {
+	color: #fff;
+	background: #111;
+}
+
+.public-site-root .text-link {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.5rem;
+	padding-bottom: 0.1875rem;
+	border-bottom: 1px solid currentColor;
+	font-size: 0.8125rem;
+	font-weight: 650;
+	text-decoration: none;
+}
+
+.public-site-root .breadcrumbs {
+	--breadcrumbs-font-size: var(--font-size-xs);
+}
+
+.public-site-root .archive-intro :is(.content-header, .taxonomy-header) {
+	max-width: 74rem;
+}
+
+.public-site-root .archive-intro .content-header {
+	--content-header-title-size: clamp(2.65rem, 5vw, 4.6rem);
+	--content-header-summary-width: 50rem;
+	--content-header-summary-size: var(--font-size-xl);
+}
+
+.public-site-root .archive-filter-bar {
+	border-block: 1px solid var(--color-border);
+}
+
+.public-site-root .archive-filter-scroller {
+	padding-bottom: 0;
+}
+
+.public-site-root .archive-filter-link {
+	padding: 1rem 1.125rem;
+	border-right: 1px solid var(--color-border);
+	font-size: var(--font-size-xs);
+	text-decoration: none;
+	white-space: nowrap;
+}
+
+.public-site-root .archive-filter-link:first-child {
+	border-left: 1px solid var(--color-border);
+}
+
+.public-site-root .archive-filter-link[aria-current="page"] {
+	color: #fff;
+	background: #111;
+}
+
+.public-site-root .archive-grid {
+	gap: clamp(1rem, 2vw, 1.75rem);
+	background: transparent;
+	border: 0;
+}
+
+.public-site-root .archive-grid :is(.post-card, .product-card) {
+	height: 100%;
+	padding: 0;
+	background: var(--color-bg);
+	border: 1px solid var(--color-border-subtle);
+}
+
+.public-site-root .archive-grid :is(.post-card__image, .product-card__image) {
+	margin: 0;
+	border-radius: 0;
+	aspect-ratio: 4 / 3;
+}
+
+.public-site-root .archive-grid :is(.post-card__body, .product-card__body) {
+	min-height: 15rem;
+	display: flex;
+	flex-direction: column;
+	padding: 1.375rem;
+}
+
+.public-site-root .archive-grid :is(.post-card__title, .product-card__title) {
+	font-size: clamp(1.35rem, 2vw, 1.625rem);
+	line-height: 1.1;
+}
+
+.public-site-root .archive-grid :is(.post-card__excerpt, .product-card__excerpt) {
+	margin-top: var(--spacing-3);
+	color: var(--color-muted);
+	font-size: var(--font-size-sm);
+	line-height: 1.65;
+	-webkit-line-clamp: 3;
+}
+
+.public-site-root .archive-empty {
+	margin: 0;
+	color: var(--color-muted);
+}
+
+.public-site-root .taxonomy-archive .taxonomy-header {
+	max-width: 73.75rem;
+	padding-bottom: var(--spacing-8);
+	border-bottom-color: var(--color-border);
+}
+
+.public-site-root .taxonomy-archive .taxonomy-header__title {
+	font-size: clamp(2.4rem, 4.6vw, 4.1rem);
+	line-height: 0.98;
+}
+
+/* Dr Bulja: tag pages only. The shared archive heading rule above was
+   more specific than TaxonomyHeader.astro's compact variant, and headings
+   rendered inside Astro map() did not receive the scoped h2 selector. */
+.public-site-root .taxonomy-archive.taxonomy-archive--tag .taxonomy-header__title {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 400;
+  letter-spacing: normal;
+  line-height: 1.5;
+}
+
+.public-site-root .taxonomy-results--tag .tag-group__title {
+  font-family: var(--font-body);
+  font-size: 1.2rem;
+  font-weight: 400;
+  letter-spacing: normal;
+  line-height: 1.5;
+}
+
+.public-site-root .taxonomy-archive .taxonomy-header__description, .public-site-root .taxonomy-archive .taxonomy-header__count {
+	font-size: var(--font-size-base);
+}
+
+@media (max-width: 45rem) {
+	.public-site-root {
+		--container-gutter: 1.25rem;
+		--section-space-lg: 4rem;
+		--section-space-xl: 5rem;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.public-site-root {
+		scroll-behavior: auto;
+	}
+}
+
+/* DR BULJA: editorial archive palette and restrained motion; no global Admin styles. */
+.public-site-root { --brand-black:#101011; --brand-orange:#f7a64a; --brand-paper:#f6f1ea; }
+.public-site-root :is(a,button,input,textarea,select):focus-visible { outline: 2px solid #f7a64a; outline-offset: 3px; }
+.public-site-root :is(.post-card,.product-card) { background: transparent; border-bottom: 1px solid var(--color-border); transition: transform .35s cubic-bezier(.22,1,.36,1),border-color .25s; }
+.public-site-root :is(.post-card,.product-card):hover { transform:translateY(-4px);border-color:var(--color-brand); }
+.public-site-root :is(.post-card__image,.product-card__image) { background:#ffffff; }
+.public-site-root :is(.post-card__title,.product-card__title) { font-family:Arial,Helvetica,sans-serif;font-weight:800;letter-spacing:-.035em; }
+.public-site-root :is(.post-card__image-link,.product-card__image-link) img { display:block;width:100%;height:100%;object-fit:contain;transform:none; }
+.public-site-root .archive-pagination { display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;border-top:1px solid #d6cbbe;padding-top:1.5rem; }
+.public-site-root .archive-pagination a { display:inline-flex;min-height:46px;align-items:center;padding:.65rem 1.25rem;border:1px solid #d6cbbe;text-decoration:none;font:700 .78rem Arial,Helvetica,sans-serif;transition:background .2s,transform .2s; }
+.public-site-root .archive-pagination a:hover { background:#f7a64a;transform:translateY(-2px); }
+@media (prefers-reduced-motion:reduce) {
+ .public-site-root, .public-site-root :is(*,*::before,*::after) {scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+
+/* Detail pages retain the original brand language without overriding CMS content. */
+.public-site-root :is(.post-detail__head,.page-head,.product-detail__hero) {background:#101011;color:#fffaf3;border-color:#3c3228;}
+.public-site-root :is(.post-detail__head,.page-head,.product-detail__hero) :is(h1,.eyebrow) {color:#fffaf3}
+.public-site-root :is(.post-detail__head,.page-head,.product-detail__hero) .eyebrow {color:#f7a64a}
+.public-site-root :is(.post-detail__head,.page-head,.product-detail__hero) :is(p,small) {color:#d8c8b8}
+.public-site-root :is(.post-detail__head,.page-head,.product-detail__hero) :is(a) {color:#f7a64a}
+.public-site-root :is(.post-detail__head,.page-head,.product-detail__hero) h1 {font-family:Arial,Helvetica,sans-serif;font-weight:900;letter-spacing:-.06em;line-height:1.05}
+.public-site-root :is(.post-detail__head,.page-head) :is(.content-header) {max-width:100%}
+.public-site-root :is(.post-detail,.page-longform,.product-detail) :is(.prose) {overflow-wrap:anywhere;}
+.public-site-root :is(.post-detail,.page-longform,.product-detail) :is(.prose h2) {font-size:1.2em;line-height:1.35;}
+.public-site-root :is(.post-detail,.page-longform,.product-detail) :is(.prose h3) {font-size:1.1em;line-height:1.4;}
+.public-site-root :is(.post-detail,.page-longform,.product-detail) :is(.prose table) {border-collapse:collapse;max-width:100%;}
+.public-site-root :is(.related-posts,.related-products) {background:#fffaf3}
+.public-site-root :is(.related-posts,.related-products) h2 {font-weight:900}
+
+/* Editorial rhythm and image fidelity apply only inside the public website. */
+.public-site-root :is(.post-card__image,.product-card__image) img { object-fit: contain; }
+.public-site-root :is(.post-card__image-link,.product-card__image-link):hover img { transform:none; }
+.public-site-root :is(.related-posts,.related-products) .archive-grid { gap:clamp(1rem,2vw,1.75rem);background:transparent;border:0; }
+.public-site-root :is(.related-posts,.related-products) .archive-grid > * { min-width:0; }
+.public-site-root :is(.related-posts,.related-products) .archive-grid :is(.post-card,.product-card) { border:1px solid var(--color-border);background:#fffaf3; }
+.public-site-root :is(.related-posts,.related-products) .archive-grid :is(.post-card__body,.product-card__body) {padding:1.1rem 1.2rem;min-height:0}
+.public-site-root :is(.post-detail,.product-detail) :is(.rail__grid){gap:clamp(2rem,4vw,3.5rem)}
+.public-site-root :is(.post-detail,.product-detail) .toc{max-width:17rem}
+.public-site-root :is(.post-detail,.product-detail) .toc__list{gap:.65rem}
+@media(max-width:52rem){.public-site-root .archive-grid{grid-template-columns:minmax(0,1fr)}}
+
+/* Dr Bulja: all non-home heroes follow Product archive's original height.
+   Keep the HomePage hero sizing independent. */
+.public-site-root {
+  --drbulja-hero-height: clamp(360px, 36vw, 490px);
+  --drbulja-card-radius: 12px;
+}
+.public-site-root :is(
+  .archive-hero,
+  .product-hero,
+  .services-hero,
+  .service-detail-hero,
+  .page-block--hero
+) {
+  box-sizing: border-box;
+  min-height: var(--drbulja-hero-height);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+/* Keep existing content and imagery in front of the hero backgrounds. */
+.public-site-root :is(.archive-hero,.product-hero,.services-hero) > .container {
+  width: 100%;
+}
+/* Card surfaces, images and outlines share the same restrained rounding. */
+.public-site-root :is(
+  .post-card,.product-card,.services-card,.archive-feature,
+  .feature,.service-card,.related-card
+) {
+  border-radius: var(--drbulja-card-radius);
+  overflow: hidden;
+}
+.public-site-root :is(.post-card__image,.product-card__image,.services-card-visual) {
+  border-radius: var(--drbulja-card-radius);
+  overflow: hidden;
+}
+.public-site-root .archive-grid :is(.post-card__image,.product-card__image) {
+  border-radius: 0;
+}
+.public-site-root .services-card {
+  border: 1px solid var(--color-border);
+  background: var(--color-bg-subtle);
+}
+.public-site-root .services-card-copy { padding-inline: 1.25rem; }
+@media (max-width: 700px) {
+  .public-site-root { --drbulja-hero-height: 330px; }
+  .public-site-root :is(.archive-hero,.product-hero,.services-hero) {
+    padding-block: clamp(3rem,7vw,4rem);
+  }
+}
+
+/* Dr Bulja: remove only the bottom outline of card surfaces.
+   Leave top/left/right borders, radius, padding, and other separators intact. */
+.public-site-root :is(
+  .post-card,
+  .product-card,
+  .services-card,
+  .archive-feature,
+  .feature,
+  .service-card,
+  .related-card
+) {
+  border-bottom-width: 0;
+}
+.public-site-root :is(.archive-grid,.related-posts,.related-products)
+  :is(.post-card,.product-card) {
+  border-bottom-width: 0;
+}
+
+/* DR BULJA — Unified card-media white backgrounds (2026-11-05).
+   Scope only the image area. Keep card body, page background, hero and CMS content unchanged.
+   Covers all archives, taxonomy (tag/category/type), related entries and homepage cards. */
+.public-site-root :is(
+  .post-card__image,
+  .product-card__image,
+  .product-card__placeholder,
+  .services-card-visual,
+  .service-image,
+  .selected-feature-art,
+  .archive-feature-image
+) {
+  background: #fff !important;
+}
+.public-site-root :is(.post-card__image,.product-card__image) :is(img,picture),
+.public-site-root :is(.service-image,.services-card-visual,.selected-feature-art) img {
+  background: #fff !important;
+}
+/* Preserve natural graphic colors and never paint over original embedded artwork. */

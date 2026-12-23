@@ -1,0 +1,452 @@
+{
+  "provenance": "Supplied human_technical_review export at 2026-11-15T10:29:03Z, historical reference only; NOT live test results",
+  "cases": [
+    {
+      "id": 1,
+      "group": "scientific",
+      "question": "How does rapid resistance switching in amorphous titanium and nickel oxides behave at high frequencies?",
+      "status_before": "answered",
+      "expected_url": "/high-frequency-resistive-switching-behavior-of-amorphous-tio2-and-nio-15/",
+      "orphan_before": [],
+      "generic_warning_before": true,
+      "retrieval_pass_before": true
+    },
+    {
+      "id": 2,
+      "group": "scientific",
+      "question": "How can a multilayer microstrip line be used to extract complex dielectric permittivity from thin films?",
+      "status_before": "answered",
+      "expected_url": "/complex-dielectric-permittivity-extraction-based-on-multilayer-thin-film-microstrip-lines-43/",
+      "orphan_before": [
+        "1"
+      ],
+      "generic_warning_before": true,
+      "retrieval_pass_before": true
+    },
+    {
+      "id": 3,
+      "group": "scientific",
+      "question": "How can continuously tunable directional couplers be arranged to steer a microwave beam?",
+      "status_before": "no_match",
+      "expected_url": "/beamforming-network-based-on-novel-continuously-tunable-couplers-65/",
+      "orphan_before": [],
+      "generic_warning_before": false,
+      "retrieval_pass_before": false
+    },
+    {
+      "id": 4,
+      "group": "scientific",
+      "question": "What approaches to distributed RF filtering use multiple printed-circuit-board layers?",
+      "status_before": "answered",
+      "expected_url": "/multi-layered-pcb-distributed-filter-93/",
+      "orphan_before": [
+        "1"
+      ],
+      "generic_warning_before": true,
+      "retrieval_pass_before": true
+    },
+    {
+      "id": 5,
+      "group": "scientific",
+      "question": "How can distributed split resonators help reduce the size and thickness of microwave filters?",
+      "status_before": "answered",
+      "expected_url": "/low-profile-and-low-volume-distributed-split-resonators-and-filters-106/",
+      "orphan_before": [],
+      "generic_warning_before": true,
+      "retrieval_pass_before": true
+    },
+    {
+      "id": 6,
+      "group": "scientific",
+      "question": "What are the tradeoffs between series and parallel reflection architectures for microwave phase shifting?",
+      "status_before": "answered",
+      "expected_url": "/series-vs-parallel-reflection-type-phase-shifters-114/",
+      "orphan_before": [],
+      "generic_warning_before": false,
+      "retrieval_pass_before": true
+    },
+    {
+      "id": 7,
+      "group": "scientific",
+      "question": "How can unwanted passive intermodulation be reduced in microstrip RF circuitry?",
+      "status_before": "answered",
+      "expected_url": "/practical-mitigation-of-passive-intermodulation-in-microstrip-circuits-123/",
+      "orphan_before": [
+        "1"
+      ],
+      "generic_warning_before": false,
+      "retrieval_pass_before": true
+    },
+    {
+      "id": 8,
+      "group": "scientific",
+      "question": "How might an electrochromic structure allow changes to its effective dielectric properties?",
+      "status_before": "answered",
+      "expected_url": "/electro-chromic-structure-with-a-high-degree-of-dielectric-tunability-127/",
+      "orphan_before": [],
+      "generic_warning_before": true,
+      "retrieval_pass_before": true
+    },
+    {
+      "id": 9,
+      "group": "scientific",
+      "question": "How is the microwave response of electrochromic oxide thin films characterized over temperature?",
+      "status_before": "answered",
+      "expected_url": "/variable-temperature-broadband-microwave-and-millimeter-wave-characterization-of-electrochromic-wo3-linbo3-nio-thin-films-134/",
+      "orphan_before": [],
+      "generic_warning_before": false,
+      "retrieval_pass_before": true
+    },
+    {
+      "id": 10,
+      "group": "scientific",
+      "question": "What role does a mixed ceramic and conductor construction play in an RF filter near 3.6 GHz?",
+      "status_before": "answered",
+      "expected_url": "/3-6-ghz-filter-mixed-ceramic-conductor-673/",
+      "orphan_before": [
+        "1"
+      ],
+      "generic_warning_before": true,
+      "retrieval_pass_before": true
+    },
+    {
+      "id": 11,
+      "group": "scientific",
+      "question": "What substrate and resonator configuration is described for the ceramic RF filter centered near 3.6 GHz?",
+      "status_before": "no_match",
+      "expected_url": "/3-6-ghz-ceramic-band-pass-filter-677/",
+      "orphan_before": [],
+      "generic_warning_before": false,
+      "retrieval_pass_before": false
+    },
+    {
+      "id": 12,
+      "group": "scientific",
+      "question": "What is the approach to a surface-mounted substrate-integrated-waveguide filter near 46 GHz?",
+      "status_before": "answered",
+      "expected_url": "/46-ghz-surface-mount-siw-bandpass-filter-688/",
+      "orphan_before": [
+        "1"
+      ],
+      "generic_warning_before": true,
+      "retrieval_pass_before": true
+    },
+    {
+      "id": 13,
+      "group": "scientific",
+      "question": "How is a compact SIW surface-mounted band-pass filter implemented around 49 GHz?",
+      "status_before": "answered",
+      "expected_url": "/49-ghz-surface-mount-siw-bandpass-filter-701/",
+      "orphan_before": [
+        "1"
+      ],
+      "generic_warning_before": true,
+      "retrieval_pass_before": true
+    },
+    {
+      "id": 14,
+      "group": "scientific",
+      "question": "What filter construction is discussed for surface mounting around 52 GHz using SIW?",
+      "status_before": "answered",
+      "expected_url": "/52-ghz-surface-mount-siw-bandpass-filter-713/",
+      "orphan_before": [
+        "1"
+      ],
+      "generic_warning_before": true,
+      "retrieval_pass_before": true
+    },
+    {
+      "id": 15,
+      "group": "scientific",
+      "question": "How is RF power divided in the published variable splitter around 10 GHz?",
+      "status_before": "answered",
+      "expected_url": "/10-ghz-power-divider-727/",
+      "orphan_before": [],
+      "generic_warning_before": true,
+      "retrieval_pass_before": true
+    },
+    {
+      "id": 16,
+      "group": "scientific",
+      "question": "What considerations apply when designing a basic monopole radio antenna?",
+      "status_before": "answered",
+      "expected_url": "/services/monopole-antenna-design/",
+      "orphan_before": [],
+      "generic_warning_before": true,
+      "retrieval_pass_before": true
+    },
+    {
+      "id": 17,
+      "group": "scientific",
+      "question": "What are the key design considerations for a printed microstrip patch antenna?",
+      "status_before": "answered",
+      "expected_url": "/services/microstrip-patch-antenna-design/",
+      "orphan_before": [
+        "2"
+      ],
+      "generic_warning_before": true,
+      "retrieval_pass_before": true
+    },
+    {
+      "id": 18,
+      "group": "scientific",
+      "question": "How is a lens structure used to shape radiation from an antenna?",
+      "status_before": "generation_failed",
+      "expected_url": "/services/lens-antenna-design/",
+      "orphan_before": [],
+      "generic_warning_before": false,
+      "retrieval_pass_before": true
+    },
+    {
+      "id": 19,
+      "group": "scientific",
+      "question": "How does an antenna made from a reflecting array of elements shape its beam?",
+      "status_before": "answered",
+      "expected_url": "/services/reflect-array-antenna-design/",
+      "orphan_before": [
+        "2"
+      ],
+      "generic_warning_before": true,
+      "retrieval_pass_before": true
+    },
+    {
+      "id": 20,
+      "group": "scientific",
+      "question": "What does designing a microwave cavity-based band-pass filter involve?",
+      "status_before": "answered",
+      "expected_url": "/services/cavity-bandpass-filters/",
+      "orphan_before": [],
+      "generic_warning_before": true,
+      "retrieval_pass_before": true
+    },
+    {
+      "id": 21,
+      "group": "website_knowledge",
+      "question": "Who is Dr. Senad Bulja, and what is his professional background?",
+      "status_before": "answered",
+      "expected_url": null,
+      "orphan_before": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "6"
+      ],
+      "generic_warning_before": true,
+      "retrieval_pass_before": false
+    },
+    {
+      "id": 22,
+      "group": "website_knowledge",
+      "question": "What role did Dr. Bulja have at Nokia Bell Laboratories, and what were his main responsibilities there?",
+      "status_before": "answered",
+      "expected_url": null,
+      "orphan_before": [
+        "1",
+        "2",
+        "4",
+        "6"
+      ],
+      "generic_warning_before": true,
+      "retrieval_pass_before": false
+    },
+    {
+      "id": 23,
+      "group": "website_knowledge",
+      "question": "What does Dr. Bulja’s profile say about his work at Tyndall National Institute?",
+      "status_before": "answered",
+      "expected_url": null,
+      "orphan_before": [
+        "1",
+        "2",
+        "3"
+      ],
+      "generic_warning_before": false,
+      "retrieval_pass_before": false
+    },
+    {
+      "id": 24,
+      "group": "website_knowledge",
+      "question": "What did Dr. Bulja study at the University of Essex, and what was the title of his Ph.D. thesis?",
+      "status_before": "answered",
+      "expected_url": null,
+      "orphan_before": [
+        "3"
+      ],
+      "generic_warning_before": false,
+      "retrieval_pass_before": false
+    },
+    {
+      "id": 25,
+      "group": "website_knowledge",
+      "question": "What is ArqKos, and what kind of technology does it focus on?",
+      "status_before": "answered",
+      "expected_url": null,
+      "orphan_before": [
+        "1"
+      ],
+      "generic_warning_before": false,
+      "retrieval_pass_before": false
+    },
+    {
+      "id": 26,
+      "group": "website_knowledge",
+      "question": "Which antenna design services are available on Dr. Bulja’s website?",
+      "status_before": "answered",
+      "expected_url": "/services/",
+      "orphan_before": [],
+      "generic_warning_before": false,
+      "retrieval_pass_before": false
+    },
+    {
+      "id": 27,
+      "group": "website_knowledge",
+      "question": "How does the reflect-array antenna design service use electrochromic material technology?",
+      "status_before": "answered",
+      "expected_url": "/services/reflect-array-antenna-design/",
+      "orphan_before": [],
+      "generic_warning_before": true,
+      "retrieval_pass_before": true
+    },
+    {
+      "id": 28,
+      "group": "website_knowledge",
+      "question": "Up to what frequency does Dr. Bulja offer phase shifter design services?",
+      "status_before": "answered",
+      "expected_url": "/services/phase-shifter-design/",
+      "orphan_before": [],
+      "generic_warning_before": false,
+      "retrieval_pass_before": true
+    },
+    {
+      "id": 29,
+      "group": "website_knowledge",
+      "question": "What types of PCB filters can Dr. Bulja design?",
+      "status_before": "answered",
+      "expected_url": "/services/pcb-filters/",
+      "orphan_before": [],
+      "generic_warning_before": false,
+      "retrieval_pass_before": true
+    },
+    {
+      "id": 30,
+      "group": "website_knowledge",
+      "question": "What capabilities are described for the variable power dividers and couplers service?",
+      "status_before": "answered",
+      "expected_url": "/services/variable-power-dividers-and-couplers/",
+      "orphan_before": [
+        "1"
+      ],
+      "generic_warning_before": true,
+      "retrieval_pass_before": true
+    },
+    {
+      "id": 31,
+      "group": "website_knowledge",
+      "question": "What is special about the 52 GHz surface-mount SIW bandpass filter?",
+      "status_before": "answered",
+      "expected_url": "/52-ghz-surface-mount-siw-bandpass-filter-713/",
+      "orphan_before": [
+        "1"
+      ],
+      "generic_warning_before": true,
+      "retrieval_pass_before": true
+    },
+    {
+      "id": 32,
+      "group": "website_knowledge",
+      "question": "What substrate parameters are specified for the 3.6 GHz ceramic band-pass filter?",
+      "status_before": "answered",
+      "expected_url": "/3-6-ghz-ceramic-band-pass-filter-677/",
+      "orphan_before": [],
+      "generic_warning_before": false,
+      "retrieval_pass_before": true
+    },
+    {
+      "id": 33,
+      "group": "website_knowledge",
+      "question": "How does the 10 GHz 1:16 variable power divider operate, and what was done to evaluate its performance?",
+      "status_before": "no_match",
+      "expected_url": "/10-ghz-116-variable-power-divider-739/",
+      "orphan_before": [],
+      "generic_warning_before": false,
+      "retrieval_pass_before": false
+    },
+    {
+      "id": 34,
+      "group": "website_knowledge",
+      "question": "Why are liquid crystals considered useful for millimeter-wave phase shifters?",
+      "status_before": "answered",
+      "expected_url": "/liquid-crystal-based-phase-shifters-in-60-ghz-band-365/",
+      "orphan_before": [
+        "1"
+      ],
+      "generic_warning_before": false,
+      "retrieval_pass_before": true
+    },
+    {
+      "id": 35,
+      "group": "website_knowledge",
+      "question": "What does Dr. Bulja discuss in the article “6G – how do we get there?”",
+      "status_before": "answered",
+      "expected_url": "/6g-how-do-we-get-there-1392/",
+      "orphan_before": [
+        "1"
+      ],
+      "generic_warning_before": true,
+      "retrieval_pass_before": true
+    },
+    {
+      "id": 36,
+      "group": "website_knowledge",
+      "question": "How are electrochromic materials used in reconfigurable antenna applications?",
+      "status_before": "answered",
+      "expected_url": "/electrochromic-material-for-reconfigurable-antenna-applications-320/",
+      "orphan_before": [],
+      "generic_warning_before": true,
+      "retrieval_pass_before": true
+    },
+    {
+      "id": 37,
+      "group": "website_knowledge",
+      "question": "What is beamforming, and why is it important for modern wireless communication systems?",
+      "status_before": "generation_failed",
+      "expected_url": "/beamforming-1106/",
+      "orphan_before": [],
+      "generic_warning_before": false,
+      "retrieval_pass_before": true
+    },
+    {
+      "id": 38,
+      "group": "website_knowledge",
+      "question": "What role do RF filters and diplexers play in 5G systems from sub-6 GHz to millimeter-wave frequencies?",
+      "status_before": "answered",
+      "expected_url": "/5g-filters-diplexers-from-sub-6-ghz-to-mm-waves-transmit-perspective-1667/",
+      "orphan_before": [],
+      "generic_warning_before": true,
+      "retrieval_pass_before": true
+    },
+    {
+      "id": 39,
+      "group": "website_knowledge",
+      "question": "What problem does impedance matching address in RF and microwave circuits?",
+      "status_before": "answered",
+      "expected_url": "/impedance-matching-and-transitions-1628/",
+      "orphan_before": [
+        "1"
+      ],
+      "generic_warning_before": false,
+      "retrieval_pass_before": true
+    },
+    {
+      "id": 40,
+      "group": "website_knowledge",
+      "question": "How many research posts does Dr. Bulja have on this website?",
+      "status_before": "answered",
+      "expected_url": null,
+      "orphan_before": [],
+      "generic_warning_before": false,
+      "retrieval_pass_before": false
+    }
+  ]
+}

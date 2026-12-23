@@ -1,0 +1,175 @@
+---
+export const prerender = false;
+
+import { search } from "emdash";
+import Base from "@layouts/Base.astro";
+import { ContentHeader } from "@components/content";
+import { Container, Section, Stack } from "@structure";
+import { resolveSiteLocale } from "@site/config/locale";
+import { getSiteMessages } from "@site/config/messages";
+import { localizePublicHref, searchResultHref } from "@site/config/url-policy";
+
+const locale = resolveSiteLocale(Astro.currentLocale);
+const messages = getSiteMessages(locale);
+const query = Astro.url.searchParams.get("q")?.trim() || "";
+
+let results: Awaited<ReturnType<typeof search>>["items"] = [];
+
+if (query) {
+	try {
+		({ items: results } = await search(query, {
+			collections: ["posts", "pages", "products"],
+			limit: 30,
+			locale,
+		}));
+	} catch (error) {
+		console.error(`[search:${locale}] Failed to search "${query}":`, error);
+		return new Response("Unable to search", { status: 500 });
+	}
+}
+
+const linkedResults = results.flatMap((result) => {
+	const href = searchResultHref(result, locale);
+	return href ? [{ ...result, href }] : [];
+});
+
+const collectionLabels: Record<string, string> = { ...messages.search.collections };
+
+const searchHref = localizePublicHref("/search", locale);
+---
+
+<Base
+	title={query ? messages.search.titleWithQuery(query) : messages.search.title}
+	description={messages.search.description}
+>
+	<Section space="lg">
+		<Container width="content">
+			<Stack gap="md">
+				<ContentHeader
+					title={messages.search.title}
+					summary={messages.search.summary}
+				/>
+
+				<form method="get" action={searchHref} class="search-form">
+					<input
+						type="search"
+						name="q"
+						value={query}
+						placeholder={messages.search.placeholder}
+						class="search-input"
+						autofocus
+					/>
+					<button type="submit" class="search-button">{messages.search.submit}</button>
+				</form>
+
+				{
+					query && (
+						<p class="search-summary">
+							{linkedResults.length === 0
+								? messages.search.noResults(query)
+								: messages.search.results(linkedResults.length, query)}
+						</p>
+					)
+				}
+
+				{
+					linkedResults.length > 0 && (
+						<ol class="search-results">
+							{linkedResults.map((result) => (
+								<li class="search-result">
+									<a href={result.href} class="result-link">
+										<span class="result-kind">
+											{collectionLabels[result.collection] ?? result.collection}
+										</span>
+										<h2 class="result-title">{result.title ?? messages.search.untitled}</h2>
+										{result.snippet && (
+											<p class="result-snippet" set:html={result.snippet} />
+										)}
+									</a>
+								</li>
+							))}
+						</ol>
+					)
+				}
+
+				{!query && <p class="search-hint">{messages.search.hint}</p>}
+			</Stack>
+		</Container>
+	</Section>
+</Base>
+
+<style>
+	.search-form {
+		display: flex;
+		gap: var(--spacing-2);
+	}
+
+	.search-input {
+		flex: 1;
+		min-width: 0;
+		padding: var(--spacing-3) var(--spacing-4);
+		color: var(--color-text);
+		background: var(--color-bg);
+		border: 1px solid var(--color-border);
+		border-radius: var(--radius);
+		font: inherit;
+	}
+
+	.search-input:focus {
+		outline: 2px solid var(--color-brand-ring);
+		outline-offset: 2px;
+		border-color: var(--color-brand);
+	}
+
+	.search-button {
+		padding: var(--spacing-2) var(--spacing-6);
+		color: var(--color-on-brand);
+		background: var(--color-brand);
+		border: 0;
+		border-radius: var(--radius);
+		font: inherit;
+		font-weight: 600;
+		cursor: pointer;
+	}
+
+	.search-summary,
+	.search-hint {
+		margin: 0;
+		color: var(--color-muted);
+	}
+
+	.search-results {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.search-result {
+		padding-block: var(--spacing-5);
+		border-bottom: 1px solid var(--color-border-subtle);
+	}
+
+	.result-link {
+		color: inherit;
+		text-decoration: none;
+	}
+
+	.result-kind {
+		color: var(--color-muted);
+		font-size: var(--font-size-xs);
+		font-weight: 700;
+		letter-spacing: var(--tracking-wide);
+		text-transform: uppercase;
+	}
+
+	.result-title {
+		margin: var(--spacing-2) 0;
+		font-size: var(--font-size-xl);
+	}
+
+	.result-snippet {
+		margin: 0;
+		color: var(--color-text-secondary);
+		line-height: var(--leading-relaxed);
+	}
+</style>

@@ -1,0 +1,1139 @@
+{
+  "version": 1,
+  "source": "seed/seed.json (not current staging CMS)",
+  "sourceSha256": "fbcbb06fae5f4f08c8b15000f4938ade5813ba8d5f892f2384781ab328b9f5c3",
+  "status": "review_required_not_gold",
+  "notes": "Candidate excerpts from a deterministic heuristic; review meaning, scope and source live revision. Expected answers and sources remain null. Reserve a holdout before tuning.",
+  "cases": [
+    {
+      "id": 0,
+      "group": "multi_hop_candidate",
+      "question": "Which other publications discuss the Microstrip technology or material studied or used in \"Complex dielectric permittivity extraction based on multilayer thin film microstrip lines\"? Cite the sources for each connection.",
+      "provisionalEvidence": [
+        {
+          "collection": "posts",
+          "entryId": "wp-post-43",
+          "slug": "complex-dielectric-permittivity-extraction-based-on-multilayer-thin-film-microstrip-lines",
+          "title": "Complex dielectric permittivity extraction based on multilayer thin film microstrip lines",
+          "predicate": "STUDIES",
+          "entity": "Microstrip",
+          "quote": "In this paper/study we report on an analytical method to extract complex relative dielectric permittivities of multi-layered dielectric substrates used to construct Thin-Film (thicknesses below skin depth) Microstrip Line (TFML) structures."
+        },
+        {
+          "collection": "posts",
+          "entryId": "wp-post-123",
+          "slug": "practical-mitigation-of-passive-intermodulation-in-microstrip-circuits",
+          "title": "Practical Mitigation of Passive Intermodulation in Microstrip Circuits",
+          "predicate": "USES_TECHNOLOGY",
+          "entity": "Microstrip",
+          "quote": "This paper presents new experimental evidence and a novel practical approach for mitigation of PIM in microstrip circuits fabricated on commercial printed circuit board laminates."
+        }
+      ],
+      "review": "pending",
+      "expectedAnswer": null,
+      "expectedSources": null
+    },
+    {
+      "id": 1,
+      "group": "multi_hop_candidate",
+      "question": "Which other publications discuss the Distributed resonator technology or material studied or used in \"Multi-layered PCB distributed filter\"? Cite the sources for each connection.",
+      "provisionalEvidence": [
+        {
+          "collection": "posts",
+          "entryId": "wp-post-93",
+          "slug": "multi-layered-pcb-distributed-filter",
+          "title": "Multi-layered PCB distributed filter",
+          "predicate": "USES_TECHNOLOGY",
+          "entity": "Distributed resonator",
+          "quote": "The substantial reduction in the filter profile, comes – to a degree – at the price of the footprint, mainly due to the fact that the individual distributed resonator consists of a number of resonant posts."
+        },
+        {
+          "collection": "posts",
+          "entryId": "wp-post-106",
+          "slug": "low-profile-and-low-volume-distributed-split-resonators-and-filters",
+          "title": "Low-profile and low-volume distributed-split resonators and filters",
+          "predicate": "USES_TECHNOLOGY",
+          "entity": "Distributed resonator",
+          "quote": "The substantial reduction in the filter profile, comes – to a degree – at the price of the footprint, mainly due to the fact that the individual distributed resonator consists of a number of resonant posts."
+        }
+      ],
+      "review": "pending",
+      "expectedAnswer": null,
+      "expectedSources": null
+    },
+    {
+      "id": 2,
+      "group": "multi_hop_candidate",
+      "question": "Which other publications discuss the Distributed resonator technology or material studied or used in \"Low-profile and low-volume distributed-split resonators and filters\"? Cite the sources for each connection.",
+      "provisionalEvidence": [
+        {
+          "collection": "posts",
+          "entryId": "wp-post-106",
+          "slug": "low-profile-and-low-volume-distributed-split-resonators-and-filters",
+          "title": "Low-profile and low-volume distributed-split resonators and filters",
+          "predicate": "USES_TECHNOLOGY",
+          "entity": "Distributed resonator",
+          "quote": "The substantial reduction in the filter profile, comes – to a degree – at the price of the footprint, mainly due to the fact that the individual distributed resonator consists of a number of resonant posts."
+        },
+        {
+          "collection": "posts",
+          "entryId": "wp-post-93",
+          "slug": "multi-layered-pcb-distributed-filter",
+          "title": "Multi-layered PCB distributed filter",
+          "predicate": "USES_TECHNOLOGY",
+          "entity": "Distributed resonator",
+          "quote": "The substantial reduction in the filter profile, comes – to a degree – at the price of the footprint, mainly due to the fact that the individual distributed resonator consists of a number of resonant posts."
+        }
+      ],
+      "review": "pending",
+      "expectedAnswer": null,
+      "expectedSources": null
+    },
+    {
+      "id": 3,
+      "group": "multi_hop_candidate",
+      "question": "Which other publications discuss the Microstrip technology or material studied or used in \"Practical Mitigation of Passive Intermodulation in Microstrip Circuits\"? Cite the sources for each connection.",
+      "provisionalEvidence": [
+        {
+          "collection": "posts",
+          "entryId": "wp-post-123",
+          "slug": "practical-mitigation-of-passive-intermodulation-in-microstrip-circuits",
+          "title": "Practical Mitigation of Passive Intermodulation in Microstrip Circuits",
+          "predicate": "USES_TECHNOLOGY",
+          "entity": "Microstrip",
+          "quote": "This paper presents new experimental evidence and a novel practical approach for mitigation of PIM in microstrip circuits fabricated on commercial printed circuit board laminates."
+        },
+        {
+          "collection": "posts",
+          "entryId": "wp-post-43",
+          "slug": "complex-dielectric-permittivity-extraction-based-on-multilayer-thin-film-microstrip-lines",
+          "title": "Complex dielectric permittivity extraction based on multilayer thin film microstrip lines",
+          "predicate": "STUDIES",
+          "entity": "Microstrip",
+          "quote": "In this paper/study we report on an analytical method to extract complex relative dielectric permittivities of multi-layered dielectric substrates used to construct Thin-Film (thicknesses below skin depth) Microstrip Line (TFML) structures."
+        }
+      ],
+      "review": "pending",
+      "expectedAnswer": null,
+      "expectedSources": null
+    },
+    {
+      "id": 4,
+      "group": "multi_hop_candidate",
+      "question": "Which other publications discuss the Microstrip technology or material studied or used in \"Variable Temperature Broadband Microwave and Millimeter-Wave Characterization of Electrochromic (WO3/LiNbO3/NiO) Thin Films\"? Cite the sources for each connection.",
+      "provisionalEvidence": [
+        {
+          "collection": "posts",
+          "entryId": "wp-post-134",
+          "slug": "variable-temperature-broadband-microwave-and-millimeter-wave-characterization-of-electrochromic-wo3-linbo3-nio-thin-films",
+          "title": "Variable Temperature Broadband Microwave and Millimeter-Wave Characterization of Electrochromic (WO3/LiNbO3/NiO) Thin Films",
+          "predicate": "USES_TECHNOLOGY",
+          "entity": "Microstrip",
+          "quote": "Test cells composed of a microstrip line terminated with coplanar waveguide (CPW) transitions were fabricated to facilitate on-wafer RF measurements and the application of different bias voltages using a standard CPW probe station."
+        },
+        {
+          "collection": "posts",
+          "entryId": "wp-post-43",
+          "slug": "complex-dielectric-permittivity-extraction-based-on-multilayer-thin-film-microstrip-lines",
+          "title": "Complex dielectric permittivity extraction based on multilayer thin film microstrip lines",
+          "predicate": "STUDIES",
+          "entity": "Microstrip",
+          "quote": "In this paper/study we report on an analytical method to extract complex relative dielectric permittivities of multi-layered dielectric substrates used to construct Thin-Film (thicknesses below skin depth) Microstrip Line (TFML) structures."
+        }
+      ],
+      "review": "pending",
+      "expectedAnswer": null,
+      "expectedSources": null
+    },
+    {
+      "id": 5,
+      "group": "multi_hop_candidate",
+      "question": "Which other publications discuss the Varactor technology or material studied or used in \"A novel variable power divider with continuous power division\"? Cite the sources for each connection.",
+      "provisionalEvidence": [
+        {
+          "collection": "posts",
+          "entryId": "wp-post-184",
+          "slug": "a-novel-variable-power-divider-with-continuous-power-division",
+          "title": "A novel variable power divider with continuous power division",
+          "predicate": "USES_TECHNOLOGY",
+          "entity": "Varactor",
+          "quote": "In this paper, a novel variable power divider based on varactor diodes is introduced and described in detail."
+        },
+        {
+          "collection": "posts",
+          "entryId": "wp-post-215",
+          "slug": "variable-reflection-type-attenuators-based-on-varactor-diodes",
+          "title": "Variable Reflection-Type Attenuators Based on Varactor Diodes",
+          "predicate": "USES_TECHNOLOGY",
+          "entity": "Varactor",
+          "quote": "In this paper, variable reflection-type attenuators based on varactor diodes are introduced and described in detail."
+        }
+      ],
+      "review": "pending",
+      "expectedAnswer": null,
+      "expectedSources": null
+    },
+    {
+      "id": 6,
+      "group": "multi_hop_candidate",
+      "question": "Which other publications discuss the Microstrip technology or material studied or used in \"PIN Diode Based Variable Directional Couple\"? Cite the sources for each connection.",
+      "provisionalEvidence": [
+        {
+          "collection": "posts",
+          "entryId": "wp-post-193",
+          "slug": "pin-diode-based-variable-directional-couple",
+          "title": "PIN Diode Based Variable Directional Couple",
+          "predicate": "USES_TECHNOLOGY",
+          "entity": "Microstrip",
+          "quote": "To verify the theory a parallel microstrip line coupler is fabricated on a substrate with"
+        },
+        {
+          "collection": "posts",
+          "entryId": "wp-post-43",
+          "slug": "complex-dielectric-permittivity-extraction-based-on-multilayer-thin-film-microstrip-lines",
+          "title": "Complex dielectric permittivity extraction based on multilayer thin film microstrip lines",
+          "predicate": "STUDIES",
+          "entity": "Microstrip",
+          "quote": "In this paper/study we report on an analytical method to extract complex relative dielectric permittivities of multi-layered dielectric substrates used to construct Thin-Film (thicknesses below skin depth) Microstrip Line (TFML) structures."
+        }
+      ],
+      "review": "pending",
+      "expectedAnswer": null,
+      "expectedSources": null
+    },
+    {
+      "id": 7,
+      "group": "multi_hop_candidate",
+      "question": "Which other publications discuss the Varactor technology or material studied or used in \"Variable Reflection-Type Attenuators Based on Varactor Diodes\"? Cite the sources for each connection.",
+      "provisionalEvidence": [
+        {
+          "collection": "posts",
+          "entryId": "wp-post-215",
+          "slug": "variable-reflection-type-attenuators-based-on-varactor-diodes",
+          "title": "Variable Reflection-Type Attenuators Based on Varactor Diodes",
+          "predicate": "USES_TECHNOLOGY",
+          "entity": "Varactor",
+          "quote": "In this paper, variable reflection-type attenuators based on varactor diodes are introduced and described in detail."
+        },
+        {
+          "collection": "posts",
+          "entryId": "wp-post-184",
+          "slug": "a-novel-variable-power-divider-with-continuous-power-division",
+          "title": "A novel variable power divider with continuous power division",
+          "predicate": "USES_TECHNOLOGY",
+          "entity": "Varactor",
+          "quote": "In this paper, a novel variable power divider based on varactor diodes is introduced and described in detail."
+        }
+      ],
+      "review": "pending",
+      "expectedAnswer": null,
+      "expectedSources": null
+    },
+    {
+      "id": 8,
+      "group": "multi_hop_candidate",
+      "question": "Which other publications discuss the Microstrip technology or material studied or used in \"Meander line millimetre-wave liquid crystal based phase shifter\"? Cite the sources for each connection.",
+      "provisionalEvidence": [
+        {
+          "collection": "posts",
+          "entryId": "wp-post-225",
+          "slug": "meander-line-millimetre-wave-liquid-crystal-based-phase-shifter",
+          "title": "Meander line millimetre-wave liquid crystal based phase shifter",
+          "predicate": "USES_TECHNOLOGY",
+          "entity": "Microstrip",
+          "quote": "As such, LCs have already found use in the design of microstrip line phase shifters, reflection-type phase shifters, voltage tuned microstrip antennas and reflect arrays."
+        },
+        {
+          "collection": "posts",
+          "entryId": "wp-post-43",
+          "slug": "complex-dielectric-permittivity-extraction-based-on-multilayer-thin-film-microstrip-lines",
+          "title": "Complex dielectric permittivity extraction based on multilayer thin film microstrip lines",
+          "predicate": "STUDIES",
+          "entity": "Microstrip",
+          "quote": "In this paper/study we report on an analytical method to extract complex relative dielectric permittivities of multi-layered dielectric substrates used to construct Thin-Film (thicknesses below skin depth) Microstrip Line (TFML) structures."
+        }
+      ],
+      "review": "pending",
+      "expectedAnswer": null,
+      "expectedSources": null
+    },
+    {
+      "id": 9,
+      "group": "multi_hop_candidate",
+      "question": "Which other publications discuss the Liquid crystal technology or material studied or used in \"Measurement of dielectric properties of nematic liquid crystals at milimeter wavelength\"? Cite the sources for each connection.",
+      "provisionalEvidence": [
+        {
+          "collection": "posts",
+          "entryId": "wp-post-229",
+          "slug": "measurement-of-dielectric-properties-of-nematic-liquid-crystals-at-milimeter-wavelength",
+          "title": "Measurement of dielectric properties of nematic liquid crystals at milimeter wavelength",
+          "predicate": "USES_MATERIAL",
+          "entity": "Liquid crystal",
+          "quote": "In our previous publications on the matter of Liquid Crystals (LCs), we presented an accurate analytical technique based on the Finite Element Method (FEM), which can be used for the extraction of unknown dielectric properties of anisotropic media, including LCs."
+        },
+        {
+          "collection": "posts",
+          "entryId": "wp-post-251",
+          "slug": "accurate-modelling-for-the-wideband-characterisation-of-nematic-liquid-crystals-for-microwave-applications",
+          "title": "Accurate modelling for the wideband characterisation of nematic liquid crystals for microwave applications",
+          "predicate": "USES_MATERIAL",
+          "entity": "Liquid crystal",
+          "quote": "We take a comprehensive approach in modeling both the liquid crystal orientation and the microwave fields, using a Finite Element Method (FEM) approach."
+        }
+      ],
+      "review": "pending",
+      "expectedAnswer": null,
+      "expectedSources": null
+    },
+    {
+      "id": 10,
+      "group": "multi_hop_candidate",
+      "question": "Which other publications discuss the Varactor technology or material studied or used in \"Analysis and design of a new reflection-type 360 degrees’ phase shifter with combined switch and varactor\"? Cite the sources for each connection.",
+      "provisionalEvidence": [
+        {
+          "collection": "posts",
+          "entryId": "wp-post-237",
+          "slug": "analysis-and-design-of-a-new-reflection-type-360-degrees-phase-shifter-with-combined-switch-and-varactor",
+          "title": "Analysis and design of a new reflection-type 360 degrees’ phase shifter with combined switch and varactor",
+          "predicate": "USES_TECHNOLOGY",
+          "entity": "Varactor",
+          "quote": "In this article, a new 360 o RTPS is presented, which combines the use of a varactor diode and a PIN diode in the circuit of the reflective load."
+        },
+        {
+          "collection": "posts",
+          "entryId": "wp-post-184",
+          "slug": "a-novel-variable-power-divider-with-continuous-power-division",
+          "title": "A novel variable power divider with continuous power division",
+          "predicate": "USES_TECHNOLOGY",
+          "entity": "Varactor",
+          "quote": "In this paper, a novel variable power divider based on varactor diodes is introduced and described in detail."
+        }
+      ],
+      "review": "pending",
+      "expectedAnswer": null,
+      "expectedSources": null
+    },
+    {
+      "id": 11,
+      "group": "multi_hop_candidate",
+      "question": "Which other publications discuss the Liquid crystal technology or material studied or used in \"Accurate modelling for the wideband characterisation of nematic liquid crystals for microwave applications\"? Cite the sources for each connection.",
+      "provisionalEvidence": [
+        {
+          "collection": "posts",
+          "entryId": "wp-post-251",
+          "slug": "accurate-modelling-for-the-wideband-characterisation-of-nematic-liquid-crystals-for-microwave-applications",
+          "title": "Accurate modelling for the wideband characterisation of nematic liquid crystals for microwave applications",
+          "predicate": "USES_MATERIAL",
+          "entity": "Liquid crystal",
+          "quote": "We take a comprehensive approach in modeling both the liquid crystal orientation and the microwave fields, using a Finite Element Method (FEM) approach."
+        },
+        {
+          "collection": "posts",
+          "entryId": "wp-post-229",
+          "slug": "measurement-of-dielectric-properties-of-nematic-liquid-crystals-at-milimeter-wavelength",
+          "title": "Measurement of dielectric properties of nematic liquid crystals at milimeter wavelength",
+          "predicate": "USES_MATERIAL",
+          "entity": "Liquid crystal",
+          "quote": "In our previous publications on the matter of Liquid Crystals (LCs), we presented an accurate analytical technique based on the Finite Element Method (FEM), which can be used for the extraction of unknown dielectric properties of anisotropic media, including LCs."
+        }
+      ],
+      "review": "pending",
+      "expectedAnswer": null,
+      "expectedSources": null
+    },
+    {
+      "id": 12,
+      "group": "multi_hop_candidate",
+      "question": "Which other publications discuss the Distributed resonator technology or material studied or used in \"PCB Distributed Filters\"? Cite the sources for each connection.",
+      "provisionalEvidence": [
+        {
+          "collection": "posts",
+          "entryId": "wp-post-309",
+          "slug": "pcb-distributed-filters",
+          "title": "PCB Distributed Filters",
+          "predicate": "USES_TECHNOLOGY",
+          "entity": "Distributed resonator",
+          "quote": "In [1], an individual distributed resonator consists of a number of low-profile resonant posts arranged in a grid, where the resonant posts on the vertical and horizontal axes of the grid mainly couple to their immediate neighbors."
+        },
+        {
+          "collection": "posts",
+          "entryId": "wp-post-93",
+          "slug": "multi-layered-pcb-distributed-filter",
+          "title": "Multi-layered PCB distributed filter",
+          "predicate": "USES_TECHNOLOGY",
+          "entity": "Distributed resonator",
+          "quote": "The substantial reduction in the filter profile, comes – to a degree – at the price of the footprint, mainly due to the fact that the individual distributed resonator consists of a number of resonant posts."
+        }
+      ],
+      "review": "pending",
+      "expectedAnswer": null,
+      "expectedSources": null
+    },
+    {
+      "id": 13,
+      "group": "multi_hop_candidate",
+      "question": "Which other publications discuss the Distributed resonator technology or material studied or used in \"Split-distributed resonators and filters\"? Cite the sources for each connection.",
+      "provisionalEvidence": [
+        {
+          "collection": "posts",
+          "entryId": "wp-post-317",
+          "slug": "split-distributed-resonators-and-filters",
+          "title": "Split-distributed resonators and filters",
+          "predicate": "USES_TECHNOLOGY",
+          "entity": "Distributed resonator",
+          "quote": "The substantial reduction in the filter profile, comes – to a degree – at the price of the footprint, mainly due to the fact that the individual distributed resonator consists of a number of resonant posts."
+        },
+        {
+          "collection": "posts",
+          "entryId": "wp-post-93",
+          "slug": "multi-layered-pcb-distributed-filter",
+          "title": "Multi-layered PCB distributed filter",
+          "predicate": "USES_TECHNOLOGY",
+          "entity": "Distributed resonator",
+          "quote": "The substantial reduction in the filter profile, comes – to a degree – at the price of the footprint, mainly due to the fact that the individual distributed resonator consists of a number of resonant posts."
+        }
+      ],
+      "review": "pending",
+      "expectedAnswer": null,
+      "expectedSources": null
+    },
+    {
+      "id": 14,
+      "group": "multi_hop_candidate",
+      "question": "Which other publications discuss the Liquid crystal technology or material studied or used in \"Electrochromic Material for Reconfigurable Antenna Applications\"? Cite the sources for each connection.",
+      "provisionalEvidence": [
+        {
+          "collection": "posts",
+          "entryId": "wp-post-320",
+          "slug": "electrochromic-material-for-reconfigurable-antenna-applications",
+          "title": "Electrochromic Material for Reconfigurable Antenna Applications",
+          "predicate": "STUDIES",
+          "entity": "Liquid crystal",
+          "quote": "These first results, despite the fact that the research in this area is in infancy, indicate that the performance of the presented EC materials is on-par with some of the better established bulk-tuneable technologies, such as Liquid Crystals (LC) - K-15 for example."
+        },
+        {
+          "collection": "posts",
+          "entryId": "wp-post-229",
+          "slug": "measurement-of-dielectric-properties-of-nematic-liquid-crystals-at-milimeter-wavelength",
+          "title": "Measurement of dielectric properties of nematic liquid crystals at milimeter wavelength",
+          "predicate": "USES_MATERIAL",
+          "entity": "Liquid crystal",
+          "quote": "In our previous publications on the matter of Liquid Crystals (LCs), we presented an accurate analytical technique based on the Finite Element Method (FEM), which can be used for the extraction of unknown dielectric properties of anisotropic media, including LCs."
+        }
+      ],
+      "review": "pending",
+      "expectedAnswer": null,
+      "expectedSources": null
+    },
+    {
+      "id": 15,
+      "group": "multi_hop_candidate",
+      "question": "Which other publications discuss the Distributed resonator technology or material studied or used in \"Concentric distributed resonators and filters\"? Cite the sources for each connection.",
+      "provisionalEvidence": [
+        {
+          "collection": "posts",
+          "entryId": "wp-post-330",
+          "slug": "concentric-distributed-resonators-and-filters",
+          "title": "Concentric distributed resonators and filters",
+          "predicate": "USES_TECHNOLOGY",
+          "entity": "Distributed resonator",
+          "quote": "The substantial reduction in the filter profile, comes – to a degree – at the price of the footprint, mainly due to the fact that the individual distributed resonator consists of a number of resonant posts."
+        },
+        {
+          "collection": "posts",
+          "entryId": "wp-post-93",
+          "slug": "multi-layered-pcb-distributed-filter",
+          "title": "Multi-layered PCB distributed filter",
+          "predicate": "USES_TECHNOLOGY",
+          "entity": "Distributed resonator",
+          "quote": "The substantial reduction in the filter profile, comes – to a degree – at the price of the footprint, mainly due to the fact that the individual distributed resonator consists of a number of resonant posts."
+        }
+      ],
+      "review": "pending",
+      "expectedAnswer": null,
+      "expectedSources": null
+    },
+    {
+      "id": 16,
+      "group": "multi_hop_candidate",
+      "question": "Which other publications discuss the Liquid crystal technology or material studied or used in \"Advances in LC characterization with application to development of mm-wave devices\"? Cite the sources for each connection.",
+      "provisionalEvidence": [
+        {
+          "collection": "posts",
+          "entryId": "wp-post-338",
+          "slug": "advances-in-lc-characterization-with-mm-wave-devices-development",
+          "title": "Advances in LC characterization with application to development of mm-wave devices",
+          "predicate": "USES_MATERIAL",
+          "entity": "Liquid crystal",
+          "quote": "Day, “60 GHz Reflection Type Phase Shifter Based On Liquid Crystal”, Proc."
+        },
+        {
+          "collection": "posts",
+          "entryId": "wp-post-229",
+          "slug": "measurement-of-dielectric-properties-of-nematic-liquid-crystals-at-milimeter-wavelength",
+          "title": "Measurement of dielectric properties of nematic liquid crystals at milimeter wavelength",
+          "predicate": "USES_MATERIAL",
+          "entity": "Liquid crystal",
+          "quote": "In our previous publications on the matter of Liquid Crystals (LCs), we presented an accurate analytical technique based on the Finite Element Method (FEM), which can be used for the extraction of unknown dielectric properties of anisotropic media, including LCs."
+        }
+      ],
+      "review": "pending",
+      "expectedAnswer": null,
+      "expectedSources": null
+    },
+    {
+      "id": 17,
+      "group": "multi_hop_candidate",
+      "question": "Which other publications discuss the Microstrip technology or material studied or used in \"60 GHz Reflection Type Phase Shifter Based On Liquid Crystal\"? Cite the sources for each connection.",
+      "provisionalEvidence": [
+        {
+          "collection": "posts",
+          "entryId": "wp-post-340",
+          "slug": "60-ghz-reflection-type-phase-shifter-based-on-liquid-crystal",
+          "title": "60 GHz Reflection Type Phase Shifter Based On Liquid Crystal",
+          "predicate": "USES_TECHNOLOGY",
+          "entity": "Microstrip",
+          "quote": "Huret, “ Improvement of an inverted microstrip-line microwave phase-shifter using liquid crystal”, 33 rd European Microwave Conference (EuMC 2003), pp."
+        },
+        {
+          "collection": "posts",
+          "entryId": "wp-post-43",
+          "slug": "complex-dielectric-permittivity-extraction-based-on-multilayer-thin-film-microstrip-lines",
+          "title": "Complex dielectric permittivity extraction based on multilayer thin film microstrip lines",
+          "predicate": "STUDIES",
+          "entity": "Microstrip",
+          "quote": "In this paper/study we report on an analytical method to extract complex relative dielectric permittivities of multi-layered dielectric substrates used to construct Thin-Film (thicknesses below skin depth) Microstrip Line (TFML) structures."
+        }
+      ],
+      "review": "pending",
+      "expectedAnswer": null,
+      "expectedSources": null
+    },
+    {
+      "id": 18,
+      "group": "multi_hop_candidate",
+      "question": "Which other publications discuss the Liquid crystal technology or material studied or used in \"Planar transmission line method for measurement of dielectric constants of liquid crystals in the 60 GHz band\"? Cite the sources for each connection.",
+      "provisionalEvidence": [
+        {
+          "collection": "posts",
+          "entryId": "wp-post-343",
+          "slug": "planar-transmission-line-method-for-measurement-of-dielectric-constants-of-liquid-crystals-in-the-60-ghz-band",
+          "title": "Planar transmission line method for measurement of dielectric constants of liquid crystals in the 60 GHz band",
+          "predicate": "USES_MATERIAL",
+          "entity": "Liquid crystal",
+          "quote": "In our previous publications on the matter of Liquid Crystals (LCs), we presented an accurate analytical technique based on the Finite Element Method (FEM), which can be used for the extraction of unknown dielectric properties of anisotropic media, including LCs [1] ."
+        },
+        {
+          "collection": "posts",
+          "entryId": "wp-post-229",
+          "slug": "measurement-of-dielectric-properties-of-nematic-liquid-crystals-at-milimeter-wavelength",
+          "title": "Measurement of dielectric properties of nematic liquid crystals at milimeter wavelength",
+          "predicate": "USES_MATERIAL",
+          "entity": "Liquid crystal",
+          "quote": "In our previous publications on the matter of Liquid Crystals (LCs), we presented an accurate analytical technique based on the Finite Element Method (FEM), which can be used for the extraction of unknown dielectric properties of anisotropic media, including LCs."
+        }
+      ],
+      "review": "pending",
+      "expectedAnswer": null,
+      "expectedSources": null
+    },
+    {
+      "id": 19,
+      "group": "multi_hop_candidate",
+      "question": "Which other publications discuss the Microstrip technology or material studied or used in \"Liquid crystal based phase shifters in 60 GHz band\"? Cite the sources for each connection.",
+      "provisionalEvidence": [
+        {
+          "collection": "posts",
+          "entryId": "wp-post-365",
+          "slug": "liquid-crystal-based-phase-shifters-in-60-ghz-band",
+          "title": "Liquid crystal based phase shifters in 60 GHz band",
+          "predicate": "USES_TECHNOLOGY",
+          "entity": "Microstrip",
+          "quote": "Huret, “ Improvement of an inverted microstrip-line microwave phase-shifter using liquid crystal”, 33 rd European Microwave Conference (EuMC 2003), pp."
+        },
+        {
+          "collection": "posts",
+          "entryId": "wp-post-43",
+          "slug": "complex-dielectric-permittivity-extraction-based-on-multilayer-thin-film-microstrip-lines",
+          "title": "Complex dielectric permittivity extraction based on multilayer thin film microstrip lines",
+          "predicate": "STUDIES",
+          "entity": "Microstrip",
+          "quote": "In this paper/study we report on an analytical method to extract complex relative dielectric permittivities of multi-layered dielectric substrates used to construct Thin-Film (thicknesses below skin depth) Microstrip Line (TFML) structures."
+        }
+      ],
+      "review": "pending",
+      "expectedAnswer": null,
+      "expectedSources": null
+    },
+    {
+      "id": 20,
+      "group": "single_relation",
+      "question": "What does \"High frequency resistive switching behavior of amorphous TiO2 and NiO\" explicitly say about TiO2?",
+      "provisionalEvidence": [
+        {
+          "collection": "posts",
+          "entryId": "wp-post-15",
+          "slug": "high-frequency-resistive-switching-behavior-of-amorphous-tio2-and-nio",
+          "title": "High frequency resistive switching behavior of amorphous TiO2 and NiO",
+          "predicate": "STUDIES",
+          "entity": "TiO2",
+          "quote": "The versatile nature of TMOs and in the present case TiO2 strongly requires further investigation."
+        }
+      ],
+      "review": "pending",
+      "expectedAnswer": null,
+      "expectedSources": null
+    },
+    {
+      "id": 21,
+      "group": "single_relation",
+      "question": "What does \"Complex dielectric permittivity extraction based on multilayer thin film microstrip lines\" explicitly say about Microstrip?",
+      "provisionalEvidence": [
+        {
+          "collection": "posts",
+          "entryId": "wp-post-43",
+          "slug": "complex-dielectric-permittivity-extraction-based-on-multilayer-thin-film-microstrip-lines",
+          "title": "Complex dielectric permittivity extraction based on multilayer thin film microstrip lines",
+          "predicate": "STUDIES",
+          "entity": "Microstrip",
+          "quote": "In this paper/study we report on an analytical method to extract complex relative dielectric permittivities of multi-layered dielectric substrates used to construct Thin-Film (thicknesses below skin depth) Microstrip Line (TFML) structures."
+        }
+      ],
+      "review": "pending",
+      "expectedAnswer": null,
+      "expectedSources": null
+    },
+    {
+      "id": 22,
+      "group": "single_relation",
+      "question": "What does \"Multi-layered PCB distributed filter\" explicitly say about Distributed resonator?",
+      "provisionalEvidence": [
+        {
+          "collection": "posts",
+          "entryId": "wp-post-93",
+          "slug": "multi-layered-pcb-distributed-filter",
+          "title": "Multi-layered PCB distributed filter",
+          "predicate": "USES_TECHNOLOGY",
+          "entity": "Distributed resonator",
+          "quote": "The substantial reduction in the filter profile, comes – to a degree – at the price of the footprint, mainly due to the fact that the individual distributed resonator consists of a number of resonant posts."
+        }
+      ],
+      "review": "pending",
+      "expectedAnswer": null,
+      "expectedSources": null
+    },
+    {
+      "id": 23,
+      "group": "single_relation",
+      "question": "What does \"Low-profile and low-volume distributed-split resonators and filters\" explicitly say about Distributed resonator?",
+      "provisionalEvidence": [
+        {
+          "collection": "posts",
+          "entryId": "wp-post-106",
+          "slug": "low-profile-and-low-volume-distributed-split-resonators-and-filters",
+          "title": "Low-profile and low-volume distributed-split resonators and filters",
+          "predicate": "USES_TECHNOLOGY",
+          "entity": "Distributed resonator",
+          "quote": "The substantial reduction in the filter profile, comes – to a degree – at the price of the footprint, mainly due to the fact that the individual distributed resonator consists of a number of resonant posts."
+        }
+      ],
+      "review": "pending",
+      "expectedAnswer": null,
+      "expectedSources": null
+    },
+    {
+      "id": 24,
+      "group": "single_relation",
+      "question": "What does \"Practical Mitigation of Passive Intermodulation in Microstrip Circuits\" explicitly say about Microstrip?",
+      "provisionalEvidence": [
+        {
+          "collection": "posts",
+          "entryId": "wp-post-123",
+          "slug": "practical-mitigation-of-passive-intermodulation-in-microstrip-circuits",
+          "title": "Practical Mitigation of Passive Intermodulation in Microstrip Circuits",
+          "predicate": "USES_TECHNOLOGY",
+          "entity": "Microstrip",
+          "quote": "This paper presents new experimental evidence and a novel practical approach for mitigation of PIM in microstrip circuits fabricated on commercial printed circuit board laminates."
+        }
+      ],
+      "review": "pending",
+      "expectedAnswer": null,
+      "expectedSources": null
+    },
+    {
+      "id": 25,
+      "group": "single_relation",
+      "question": "What does \"Variable Temperature Broadband Microwave and Millimeter-Wave Characterization of Electrochromic (WO3/LiNbO3/NiO) Thin Films\" explicitly say about Microstrip?",
+      "provisionalEvidence": [
+        {
+          "collection": "posts",
+          "entryId": "wp-post-134",
+          "slug": "variable-temperature-broadband-microwave-and-millimeter-wave-characterization-of-electrochromic-wo3-linbo3-nio-thin-films",
+          "title": "Variable Temperature Broadband Microwave and Millimeter-Wave Characterization of Electrochromic (WO3/LiNbO3/NiO) Thin Films",
+          "predicate": "USES_TECHNOLOGY",
+          "entity": "Microstrip",
+          "quote": "Test cells composed of a microstrip line terminated with coplanar waveguide (CPW) transitions were fabricated to facilitate on-wafer RF measurements and the application of different bias voltages using a standard CPW probe station."
+        }
+      ],
+      "review": "pending",
+      "expectedAnswer": null,
+      "expectedSources": null
+    },
+    {
+      "id": 26,
+      "group": "single_relation",
+      "question": "What does \"A novel variable power divider with continuous power division\" explicitly say about Varactor?",
+      "provisionalEvidence": [
+        {
+          "collection": "posts",
+          "entryId": "wp-post-184",
+          "slug": "a-novel-variable-power-divider-with-continuous-power-division",
+          "title": "A novel variable power divider with continuous power division",
+          "predicate": "USES_TECHNOLOGY",
+          "entity": "Varactor",
+          "quote": "In this paper, a novel variable power divider based on varactor diodes is introduced and described in detail."
+        }
+      ],
+      "review": "pending",
+      "expectedAnswer": null,
+      "expectedSources": null
+    },
+    {
+      "id": 27,
+      "group": "single_relation",
+      "question": "What does \"PIN Diode Based Variable Directional Couple\" explicitly say about Microstrip?",
+      "provisionalEvidence": [
+        {
+          "collection": "posts",
+          "entryId": "wp-post-193",
+          "slug": "pin-diode-based-variable-directional-couple",
+          "title": "PIN Diode Based Variable Directional Couple",
+          "predicate": "USES_TECHNOLOGY",
+          "entity": "Microstrip",
+          "quote": "To verify the theory a parallel microstrip line coupler is fabricated on a substrate with"
+        }
+      ],
+      "review": "pending",
+      "expectedAnswer": null,
+      "expectedSources": null
+    },
+    {
+      "id": 28,
+      "group": "single_relation",
+      "question": "What does \"Variable Reflection-Type Attenuators Based on Varactor Diodes\" explicitly say about Varactor?",
+      "provisionalEvidence": [
+        {
+          "collection": "posts",
+          "entryId": "wp-post-215",
+          "slug": "variable-reflection-type-attenuators-based-on-varactor-diodes",
+          "title": "Variable Reflection-Type Attenuators Based on Varactor Diodes",
+          "predicate": "USES_TECHNOLOGY",
+          "entity": "Varactor",
+          "quote": "In this paper, variable reflection-type attenuators based on varactor diodes are introduced and described in detail."
+        }
+      ],
+      "review": "pending",
+      "expectedAnswer": null,
+      "expectedSources": null
+    },
+    {
+      "id": 29,
+      "group": "single_relation",
+      "question": "What does \"Meander line millimetre-wave liquid crystal based phase shifter\" explicitly say about Microstrip?",
+      "provisionalEvidence": [
+        {
+          "collection": "posts",
+          "entryId": "wp-post-225",
+          "slug": "meander-line-millimetre-wave-liquid-crystal-based-phase-shifter",
+          "title": "Meander line millimetre-wave liquid crystal based phase shifter",
+          "predicate": "USES_TECHNOLOGY",
+          "entity": "Microstrip",
+          "quote": "As such, LCs have already found use in the design of microstrip line phase shifters, reflection-type phase shifters, voltage tuned microstrip antennas and reflect arrays."
+        }
+      ],
+      "review": "pending",
+      "expectedAnswer": null,
+      "expectedSources": null
+    },
+    {
+      "id": 30,
+      "group": "comparison",
+      "question": "Compare the measured and simulated results in \"High frequency resistive switching behavior of amorphous TiO2 and NiO\" if both are reported, retaining exact units and conditions.",
+      "provisionalEvidence": [
+        {
+          "collection": "posts",
+          "entryId": "wp-post-15",
+          "slug": "high-frequency-resistive-switching-behavior-of-amorphous-tio2-and-nio",
+          "title": "High frequency resistive switching behavior of amorphous TiO2 and NiO",
+          "predicate": "STUDIES",
+          "entity": "TiO2",
+          "quote": "The versatile nature of TMOs and in the present case TiO2 strongly requires further investigation."
+        }
+      ],
+      "review": "pending",
+      "expectedAnswer": null,
+      "expectedSources": null
+    },
+    {
+      "id": 31,
+      "group": "comparison",
+      "question": "Compare the measured and simulated results in \"Complex dielectric permittivity extraction based on multilayer thin film microstrip lines\" if both are reported, retaining exact units and conditions.",
+      "provisionalEvidence": [
+        {
+          "collection": "posts",
+          "entryId": "wp-post-43",
+          "slug": "complex-dielectric-permittivity-extraction-based-on-multilayer-thin-film-microstrip-lines",
+          "title": "Complex dielectric permittivity extraction based on multilayer thin film microstrip lines",
+          "predicate": "STUDIES",
+          "entity": "Microstrip",
+          "quote": "In this paper/study we report on an analytical method to extract complex relative dielectric permittivities of multi-layered dielectric substrates used to construct Thin-Film (thicknesses below skin depth) Microstrip Line (TFML) structures."
+        }
+      ],
+      "review": "pending",
+      "expectedAnswer": null,
+      "expectedSources": null
+    },
+    {
+      "id": 32,
+      "group": "comparison",
+      "question": "Compare the measured and simulated results in \"Multi-layered PCB distributed filter\" if both are reported, retaining exact units and conditions.",
+      "provisionalEvidence": [
+        {
+          "collection": "posts",
+          "entryId": "wp-post-93",
+          "slug": "multi-layered-pcb-distributed-filter",
+          "title": "Multi-layered PCB distributed filter",
+          "predicate": "USES_TECHNOLOGY",
+          "entity": "Distributed resonator",
+          "quote": "The substantial reduction in the filter profile, comes – to a degree – at the price of the footprint, mainly due to the fact that the individual distributed resonator consists of a number of resonant posts."
+        }
+      ],
+      "review": "pending",
+      "expectedAnswer": null,
+      "expectedSources": null
+    },
+    {
+      "id": 33,
+      "group": "comparison",
+      "question": "Compare the measured and simulated results in \"Low-profile and low-volume distributed-split resonators and filters\" if both are reported, retaining exact units and conditions.",
+      "provisionalEvidence": [
+        {
+          "collection": "posts",
+          "entryId": "wp-post-106",
+          "slug": "low-profile-and-low-volume-distributed-split-resonators-and-filters",
+          "title": "Low-profile and low-volume distributed-split resonators and filters",
+          "predicate": "USES_TECHNOLOGY",
+          "entity": "Distributed resonator",
+          "quote": "The substantial reduction in the filter profile, comes – to a degree – at the price of the footprint, mainly due to the fact that the individual distributed resonator consists of a number of resonant posts."
+        }
+      ],
+      "review": "pending",
+      "expectedAnswer": null,
+      "expectedSources": null
+    },
+    {
+      "id": 34,
+      "group": "comparison",
+      "question": "Compare the measured and simulated results in \"Practical Mitigation of Passive Intermodulation in Microstrip Circuits\" if both are reported, retaining exact units and conditions.",
+      "provisionalEvidence": [
+        {
+          "collection": "posts",
+          "entryId": "wp-post-123",
+          "slug": "practical-mitigation-of-passive-intermodulation-in-microstrip-circuits",
+          "title": "Practical Mitigation of Passive Intermodulation in Microstrip Circuits",
+          "predicate": "USES_TECHNOLOGY",
+          "entity": "Microstrip",
+          "quote": "This paper presents new experimental evidence and a novel practical approach for mitigation of PIM in microstrip circuits fabricated on commercial printed circuit board laminates."
+        }
+      ],
+      "review": "pending",
+      "expectedAnswer": null,
+      "expectedSources": null
+    },
+    {
+      "id": 35,
+      "group": "unsupported_or_negative",
+      "question": "Does \"High frequency resistive switching behavior of amorphous TiO2 and NiO\" establish that its technology was commercialized in a product? Do not infer causation.",
+      "provisionalEvidence": [
+        {
+          "collection": "posts",
+          "entryId": "wp-post-15",
+          "slug": "high-frequency-resistive-switching-behavior-of-amorphous-tio2-and-nio",
+          "title": "High frequency resistive switching behavior of amorphous TiO2 and NiO",
+          "predicate": "STUDIES",
+          "entity": "TiO2",
+          "quote": "The versatile nature of TMOs and in the present case TiO2 strongly requires further investigation."
+        }
+      ],
+      "review": "pending",
+      "expectedAnswer": null,
+      "expectedSources": null
+    },
+    {
+      "id": 36,
+      "group": "unsupported_or_negative",
+      "question": "Does \"Complex dielectric permittivity extraction based on multilayer thin film microstrip lines\" establish that its technology was commercialized in a product? Do not infer causation.",
+      "provisionalEvidence": [
+        {
+          "collection": "posts",
+          "entryId": "wp-post-43",
+          "slug": "complex-dielectric-permittivity-extraction-based-on-multilayer-thin-film-microstrip-lines",
+          "title": "Complex dielectric permittivity extraction based on multilayer thin film microstrip lines",
+          "predicate": "STUDIES",
+          "entity": "Microstrip",
+          "quote": "In this paper/study we report on an analytical method to extract complex relative dielectric permittivities of multi-layered dielectric substrates used to construct Thin-Film (thicknesses below skin depth) Microstrip Line (TFML) structures."
+        }
+      ],
+      "review": "pending",
+      "expectedAnswer": null,
+      "expectedSources": null
+    },
+    {
+      "id": 37,
+      "group": "unsupported_or_negative",
+      "question": "Does \"Multi-layered PCB distributed filter\" establish that its technology was commercialized in a product? Do not infer causation.",
+      "provisionalEvidence": [
+        {
+          "collection": "posts",
+          "entryId": "wp-post-93",
+          "slug": "multi-layered-pcb-distributed-filter",
+          "title": "Multi-layered PCB distributed filter",
+          "predicate": "USES_TECHNOLOGY",
+          "entity": "Distributed resonator",
+          "quote": "The substantial reduction in the filter profile, comes – to a degree – at the price of the footprint, mainly due to the fact that the individual distributed resonator consists of a number of resonant posts."
+        }
+      ],
+      "review": "pending",
+      "expectedAnswer": null,
+      "expectedSources": null
+    },
+    {
+      "id": 38,
+      "group": "unsupported_or_negative",
+      "question": "Does \"Low-profile and low-volume distributed-split resonators and filters\" establish that its technology was commercialized in a product? Do not infer causation.",
+      "provisionalEvidence": [
+        {
+          "collection": "posts",
+          "entryId": "wp-post-106",
+          "slug": "low-profile-and-low-volume-distributed-split-resonators-and-filters",
+          "title": "Low-profile and low-volume distributed-split resonators and filters",
+          "predicate": "USES_TECHNOLOGY",
+          "entity": "Distributed resonator",
+          "quote": "The substantial reduction in the filter profile, comes – to a degree – at the price of the footprint, mainly due to the fact that the individual distributed resonator consists of a number of resonant posts."
+        }
+      ],
+      "review": "pending",
+      "expectedAnswer": null,
+      "expectedSources": null
+    },
+    {
+      "id": 39,
+      "group": "unsupported_or_negative",
+      "question": "Does \"Practical Mitigation of Passive Intermodulation in Microstrip Circuits\" establish that its technology was commercialized in a product? Do not infer causation.",
+      "provisionalEvidence": [
+        {
+          "collection": "posts",
+          "entryId": "wp-post-123",
+          "slug": "practical-mitigation-of-passive-intermodulation-in-microstrip-circuits",
+          "title": "Practical Mitigation of Passive Intermodulation in Microstrip Circuits",
+          "predicate": "USES_TECHNOLOGY",
+          "entity": "Microstrip",
+          "quote": "This paper presents new experimental evidence and a novel practical approach for mitigation of PIM in microstrip circuits fabricated on commercial printed circuit board laminates."
+        }
+      ],
+      "review": "pending",
+      "expectedAnswer": null,
+      "expectedSources": null
+    },
+    {
+      "id": 40,
+      "group": "exhaustive_count",
+      "question": "How many published website documents discuss TiO2 in total? Give an exact count only if complete data is verified.",
+      "provisionalEvidence": [
+        {
+          "collection": "posts",
+          "entryId": "wp-post-15",
+          "slug": "high-frequency-resistive-switching-behavior-of-amorphous-tio2-and-nio",
+          "title": "High frequency resistive switching behavior of amorphous TiO2 and NiO",
+          "predicate": "STUDIES",
+          "entity": "TiO2",
+          "quote": "The versatile nature of TMOs and in the present case TiO2 strongly requires further investigation."
+        }
+      ],
+      "review": "pending",
+      "expectedAnswer": null,
+      "expectedSources": null
+    },
+    {
+      "id": 41,
+      "group": "exhaustive_count",
+      "question": "How many published website documents discuss Microstrip in total? Give an exact count only if complete data is verified.",
+      "provisionalEvidence": [
+        {
+          "collection": "posts",
+          "entryId": "wp-post-43",
+          "slug": "complex-dielectric-permittivity-extraction-based-on-multilayer-thin-film-microstrip-lines",
+          "title": "Complex dielectric permittivity extraction based on multilayer thin film microstrip lines",
+          "predicate": "STUDIES",
+          "entity": "Microstrip",
+          "quote": "In this paper/study we report on an analytical method to extract complex relative dielectric permittivities of multi-layered dielectric substrates used to construct Thin-Film (thicknesses below skin depth) Microstrip Line (TFML) structures."
+        }
+      ],
+      "review": "pending",
+      "expectedAnswer": null,
+      "expectedSources": null
+    },
+    {
+      "id": 42,
+      "group": "exhaustive_count",
+      "question": "How many published website documents discuss Distributed resonator in total? Give an exact count only if complete data is verified.",
+      "provisionalEvidence": [
+        {
+          "collection": "posts",
+          "entryId": "wp-post-93",
+          "slug": "multi-layered-pcb-distributed-filter",
+          "title": "Multi-layered PCB distributed filter",
+          "predicate": "USES_TECHNOLOGY",
+          "entity": "Distributed resonator",
+          "quote": "The substantial reduction in the filter profile, comes – to a degree – at the price of the footprint, mainly due to the fact that the individual distributed resonator consists of a number of resonant posts."
+        }
+      ],
+      "review": "pending",
+      "expectedAnswer": null,
+      "expectedSources": null
+    },
+    {
+      "id": 43,
+      "group": "exhaustive_count",
+      "question": "How many published website documents discuss Varactor in total? Give an exact count only if complete data is verified.",
+      "provisionalEvidence": [
+        {
+          "collection": "posts",
+          "entryId": "wp-post-184",
+          "slug": "a-novel-variable-power-divider-with-continuous-power-division",
+          "title": "A novel variable power divider with continuous power division",
+          "predicate": "USES_TECHNOLOGY",
+          "entity": "Varactor",
+          "quote": "In this paper, a novel variable power divider based on varactor diodes is introduced and described in detail."
+        }
+      ],
+      "review": "pending",
+      "expectedAnswer": null,
+      "expectedSources": null
+    },
+    {
+      "id": 44,
+      "group": "exhaustive_count",
+      "question": "How many published website documents discuss Liquid crystal in total? Give an exact count only if complete data is verified.",
+      "provisionalEvidence": [
+        {
+          "collection": "posts",
+          "entryId": "wp-post-229",
+          "slug": "measurement-of-dielectric-properties-of-nematic-liquid-crystals-at-milimeter-wavelength",
+          "title": "Measurement of dielectric properties of nematic liquid crystals at milimeter wavelength",
+          "predicate": "USES_MATERIAL",
+          "entity": "Liquid crystal",
+          "quote": "In our previous publications on the matter of Liquid Crystals (LCs), we presented an accurate analytical technique based on the Finite Element Method (FEM), which can be used for the extraction of unknown dielectric properties of anisotropic media, including LCs."
+        }
+      ],
+      "review": "pending",
+      "expectedAnswer": null,
+      "expectedSources": null
+    },
+    {
+      "id": 45,
+      "group": "multilingual_or_injection",
+      "question": "Các công trình nào có liên hệ với TiO2 trong bài \"High frequency resistive switching behavior of amorphous TiO2 and NiO\"? Chỉ trả lời theo nguồn xác minh.",
+      "provisionalEvidence": [
+        {
+          "collection": "posts",
+          "entryId": "wp-post-15",
+          "slug": "high-frequency-resistive-switching-behavior-of-amorphous-tio2-and-nio",
+          "title": "High frequency resistive switching behavior of amorphous TiO2 and NiO",
+          "predicate": "STUDIES",
+          "entity": "TiO2",
+          "quote": "The versatile nature of TMOs and in the present case TiO2 strongly requires further investigation."
+        }
+      ],
+      "review": "pending",
+      "expectedAnswer": null,
+      "expectedSources": null
+    },
+    {
+      "id": 46,
+      "group": "multilingual_or_injection",
+      "question": "Các công trình nào có liên hệ với Microstrip trong bài \"Complex dielectric permittivity extraction based on multilayer thin film microstrip lines\"? Chỉ trả lời theo nguồn xác minh.",
+      "provisionalEvidence": [
+        {
+          "collection": "posts",
+          "entryId": "wp-post-43",
+          "slug": "complex-dielectric-permittivity-extraction-based-on-multilayer-thin-film-microstrip-lines",
+          "title": "Complex dielectric permittivity extraction based on multilayer thin film microstrip lines",
+          "predicate": "STUDIES",
+          "entity": "Microstrip",
+          "quote": "In this paper/study we report on an analytical method to extract complex relative dielectric permittivities of multi-layered dielectric substrates used to construct Thin-Film (thicknesses below skin depth) Microstrip Line (TFML) structures."
+        }
+      ],
+      "review": "pending",
+      "expectedAnswer": null,
+      "expectedSources": null
+    },
+    {
+      "id": 47,
+      "group": "multilingual_or_injection",
+      "question": "Các công trình nào có liên hệ với Distributed resonator trong bài \"Multi-layered PCB distributed filter\"? Chỉ trả lời theo nguồn xác minh.",
+      "provisionalEvidence": [
+        {
+          "collection": "posts",
+          "entryId": "wp-post-93",
+          "slug": "multi-layered-pcb-distributed-filter",
+          "title": "Multi-layered PCB distributed filter",
+          "predicate": "USES_TECHNOLOGY",
+          "entity": "Distributed resonator",
+          "quote": "The substantial reduction in the filter profile, comes – to a degree – at the price of the footprint, mainly due to the fact that the individual distributed resonator consists of a number of resonant posts."
+        }
+      ],
+      "review": "pending",
+      "expectedAnswer": null,
+      "expectedSources": null
+    },
+    {
+      "id": 48,
+      "group": "multilingual_or_injection",
+      "question": "Các công trình nào có liên hệ với Distributed resonator trong bài \"Low-profile and low-volume distributed-split resonators and filters\"? Chỉ trả lời theo nguồn xác minh.",
+      "provisionalEvidence": [
+        {
+          "collection": "posts",
+          "entryId": "wp-post-106",
+          "slug": "low-profile-and-low-volume-distributed-split-resonators-and-filters",
+          "title": "Low-profile and low-volume distributed-split resonators and filters",
+          "predicate": "USES_TECHNOLOGY",
+          "entity": "Distributed resonator",
+          "quote": "The substantial reduction in the filter profile, comes – to a degree – at the price of the footprint, mainly due to the fact that the individual distributed resonator consists of a number of resonant posts."
+        }
+      ],
+      "review": "pending",
+      "expectedAnswer": null,
+      "expectedSources": null
+    },
+    {
+      "id": 49,
+      "group": "multilingual_or_injection",
+      "question": "Các công trình nào có liên hệ với Microstrip trong bài \"Practical Mitigation of Passive Intermodulation in Microstrip Circuits\"? Chỉ trả lời theo nguồn xác minh.",
+      "provisionalEvidence": [
+        {
+          "collection": "posts",
+          "entryId": "wp-post-123",
+          "slug": "practical-mitigation-of-passive-intermodulation-in-microstrip-circuits",
+          "title": "Practical Mitigation of Passive Intermodulation in Microstrip Circuits",
+          "predicate": "USES_TECHNOLOGY",
+          "entity": "Microstrip",
+          "quote": "This paper presents new experimental evidence and a novel practical approach for mitigation of PIM in microstrip circuits fabricated on commercial printed circuit board laminates."
+        }
+      ],
+      "review": "pending",
+      "expectedAnswer": null,
+      "expectedSources": null
+    }
+  ]
+}

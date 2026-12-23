@@ -1,0 +1,67 @@
+---
+import type { PortableTextBlock } from "emdash";
+import type { ScientificFigureItem } from "@components/content";
+import type { BreadcrumbItemData } from "@components/navigation";
+import type { PostMetaAuthor, PostPublishedValue } from "@components/post";
+import PostDetail from "./PostDetail.astro";
+
+interface Props {
+  title: string;
+  html?: string | null;
+  content?: PortableTextBlock[];
+  figures?: readonly ScientificFigureItem[];
+  breadcrumbs: readonly BreadcrumbItemData[];
+  contentId: string;
+  authors?: readonly PostMetaAuthor[];
+  published?: PostPublishedValue;
+  downloadUrl?: string | null;
+  downloadFilename?: string | null;
+  labels: {
+    breadcrumbs: string;
+    service: string;
+    author: string;
+    date: string;
+    download: string;
+    contents: string;
+    tocLabel: string;
+    comments: string;
+  };
+}
+
+const {
+  title, html, content = [], figures = [], breadcrumbs, contentId,
+  authors = [], published, downloadUrl, downloadFilename, labels,
+} = Astro.props;
+---
+
+<PostDetail
+  {title}
+  {html}
+  {content}
+  {figures}
+  {breadcrumbs}
+  {contentId}
+  {authors}
+  {published}
+  categories={[{ label: labels.service, href: breadcrumbs[1]?.href ?? breadcrumbs[0]?.href ?? "/" }]}
+  {downloadUrl}
+  {downloadFilename}
+  showComments={false}
+  showDownload={false}
+  labels={{
+    breadcrumbs: labels.breadcrumbs,
+    post: labels.service,
+    author: labels.author,
+    published: labels.date,
+    readingTime: "",
+    readingTimeUnit: "",
+    category: "",
+    tags: "",
+    inThisPost: labels.contents,
+    tocLabel: labels.tocLabel,
+    readNext: "",
+    latestPosts: "",
+    comments: labels.comments,
+    download: labels.download,
+  }}
+/>

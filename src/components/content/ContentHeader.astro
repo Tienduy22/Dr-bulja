@@ -1,0 +1,66 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+interface Props extends Omit<HTMLAttributes<"header">, "title"> {
+	title: string;
+	summary?: string | null;
+	titleEdit?: HTMLAttributes<"h1">;
+	summaryEdit?: HTMLAttributes<"p">;
+}
+
+const {
+	title,
+	summary,
+	titleEdit = {},
+	summaryEdit = {},
+	class: className,
+	...rest
+} = Astro.props;
+
+const {
+	class: titleClass,
+	...titleRest
+} = titleEdit;
+
+const {
+	class: summaryClass,
+	...summaryRest
+} = summaryEdit;
+---
+
+<header class:list={["content-header", className]} {...rest}>
+	<h1 class:list={["content-header__title", titleClass]} {...titleRest}>{title}</h1>
+	{
+		summary && (
+			<p class:list={["content-header__summary", summaryClass]} {...summaryRest}>
+				{summary}
+			</p>
+		)
+	}
+</header>
+
+<style>
+	.content-header {
+		min-width: 0;
+	}
+
+	.content-header__title {
+		margin: 0;
+		color: var(--content-header-title-color, inherit);
+		font-size: var(
+			--content-header-title-size,
+			clamp(var(--font-size-3xl), 5vw, var(--font-size-5xl))
+		);
+		font-weight: var(--content-header-title-weight, var(--font-weight-display));
+		line-height: var(--content-header-title-leading, var(--leading-tight));
+		letter-spacing: var(--content-header-title-tracking, var(--tracking-tight));
+	}
+
+	.content-header__summary {
+		max-width: var(--content-header-summary-width, 42rem);
+		margin: var(--content-header-summary-gap, var(--spacing-4)) 0 0;
+		color: var(--content-header-summary-color, var(--color-text-secondary));
+		font-size: var(--content-header-summary-size, var(--font-size-lg));
+		line-height: var(--content-header-summary-leading, var(--leading-relaxed));
+	}
+</style>

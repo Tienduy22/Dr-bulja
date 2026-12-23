@@ -1,0 +1,4 @@
+{
+  "verifier": "architecture",
+  "expectedRule": "ARCH-PUBLIC-001"
+}

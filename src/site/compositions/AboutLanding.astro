@@ -1,0 +1,72 @@
+---
+import { approvedUi } from "@site/config/approved-ui-copy";
+import { DEFAULT_SITE_LOCALE, resolveSiteLocale } from "@site/config/locale";
+import { getSiteMessages } from "@site/config/messages";
+import { Prose } from "@components/content";
+import type { PortableTextBlock } from "emdash";
+import { localizePath } from "@site/config/url-policy";
+
+interface Props {
+  title: string;
+  excerpt?: string | null;
+  html?: string | null;
+  content?: PortableTextBlock[];
+  aboutV5Html?: string | null;
+  portraitUrl?: string | null;
+  figures?: readonly {key: string; image: unknown}[];
+  featuredImage?: unknown;
+  titleEdit?: Record<string, unknown>;
+}
+const { aboutV5Html, portraitUrl, html, excerpt, content = [], figures = [] } = Astro.props;
+const locale = resolveSiteLocale(Astro.currentLocale);
+const messages = getSiteMessages(locale);
+const aboutHref = localizePath('/about/',locale);
+const homeHref = localizePath('/',locale);
+const photoSrc = (portraitUrl || '/dr-bulja-portrait.png').replaceAll('&','&amp;').replaceAll('"','&quot;');
+
+// The recorded approved About layout uses an independently scrolling original
+// professional profile on the left and one full portrait on the right.
+// All biography/career data remains in the CMS. Re-composing it does not modify
+// source HTML or introduce synthetic scientific/biographical details.
+let markup = aboutV5Html?.trim() || '';
+for (const name of ['researches','patents','products','tutorials','services','about','contact','workshops','solutions']) {
+  markup = markup.replaceAll(`href="/${name}/"`, `href="${localizePath(`/${name}/`,locale)}"`);
+}
+if (portraitUrl) markup = markup.replaceAll('src="/dr-bulja-portrait.png"', `src="${photoSrc}"`);
+
+const profileStart = markup.indexOf('<section class="about-full-biography"');
+const careerStart = markup.indexOf('<section class="about-career"');
+const academicStart = markup.indexOf('<section class="about-academic-foundation"');
+const hasApprovedMarkup = profileStart >= 0 && careerStart > profileStart && academicStart > careerStart;
+let approvedProfile = '';
+let afterProfile = '';
+if (hasApprovedMarkup) {
+  // The CMS now owns the approved sequence. The removed 01/03/04/05 sections
+  // must not be required here or resurrected from the legacy content field.
+  approvedProfile = markup.slice(profileStart, careerStart);
+  afterProfile = markup.slice(careerStart);
+}
+// When a staging page hasn't yet received the approved HTML block, the existing
+// editorial content remains available instead of rendering an empty About page.
+const fallbackHtml = html || '';
+const t = (english:string) => approvedUi(resolveSiteLocale(Astro.currentLocale), english);
+---
+<article class:list={["v5-about-page", "drb-about-approved", !hasApprovedMarkup && locale !== DEFAULT_SITE_LOCALE && "drb-about-localized"]}>
+  <section class="drb-about-profile-hero" id="bio-top">
+    <div class="drb-about-container">
+      <nav class="drb-about-breadcrumb" aria-label={messages.pages.breadcrumbs}><a href={homeHref}>{messages.shell.home}</a><span aria-hidden="true">/</span><a href={aboutHref} aria-current="page">{Astro.props.title}</a></nav>
+      <div class="drb-about-two-col">
+        <div class="drb-about-scroll-column" tabindex="0" aria-label={Astro.props.title}>
+          <h1>{hasApprovedMarkup && locale === DEFAULT_SITE_LOCALE ? "Profile & Bio" : Astro.props.title}</h1>
+          {hasApprovedMarkup
+            ? <div class="drb-about-source-profile" set:html={approvedProfile} />
+            : <div class="drb-about-source-fallback"><p>{excerpt}</p>{content.length
+                ? <Prose {content} {figures} scientificLabels={{features:t("Main features"),resources:t("Resources"),resource:t("Resource")}} />
+                : <div set:html={fallbackHtml}/>}</div>}
+        </div>
+        <figure class="drb-about-portrait"><img src={photoSrc} alt={locale === "en" ? "Portrait of Dr. Senad Bulja" : Astro.props.title} width="555" height="684" fetchpriority="high" /></figure>
+      </div>
+    </div>
+  </section>
+  {hasApprovedMarkup && <div class="drb-about-other-sections" set:html={afterProfile} />}
+</article>

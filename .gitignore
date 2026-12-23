@@ -1,0 +1,27 @@
+node_modules
+dist
+.astro
+.emdash/migrations.json
+uploads
+data.db
+.wrangler
+
+# Environment / Wrangler secrets
+.env
+.env.*
+!.env.example
+.dev.vars
+.dev.vars.*
+# One-time scientific media migration output must remain external to source
+*.download
+migration-state.json
+apply-report.json
+verify-report.json
+# One-time orphan-Media import logs/work receipts must remain out of source.
+archive-import-state.json
+archive-import-report.json
+
+# Generated environment-specific chatbot config and secrets
+apps/chatbot-worker/wrangler.json
+apps/jobs-worker/wrangler.json
+apps/*/.dev.vars

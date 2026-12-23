@@ -1,0 +1,5 @@
+{
+ "name":"@drbulja/chatbot","version":"0.1.0","private":true,"type":"module",
+ "exports":{".":"./index.mjs","./plugin":"./plugin.mjs","./admin":"./admin/index.tsx"},
+ "dependencies":{"react":"19.2.4"}
+}

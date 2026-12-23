@@ -1,0 +1,540 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import type { PortableTextBlock } from "emdash";
+import ScientificPortableText from "./ScientificPortableText.astro";
+import { safeScientificHtml, type ScientificFigureItem } from "./scientific-html";
+import { enhanceScientificHtml } from "./scientific-enhancements";
+import { resolveMediaUrl } from "@components/media";
+
+type ProseScale = "base" | "large";
+
+interface Props extends HTMLAttributes<"div"> {
+  /** Portable Text của EmDash. Nếu bỏ trống, component render slot. */
+  content?: PortableTextBlock[];
+  html?: string | null;
+  /** CMS image fields keyed by stable IDs embedded in the scientific HTML. */
+  figures?: readonly ScientificFigureItem[];
+  scientificLabels?: {features:string;resources:string;resource:string};
+  /** Thang typography của rich content. Mặc định: "base". */
+  scale?: ProseScale;
+}
+
+const {
+  content,
+  html,
+  figures = [],
+  scientificLabels,
+  scale = "base",
+  class: className,
+  ...rest
+} = Astro.props;
+
+// The live EmDash body owns mathematical expressions; don't bake equations into UI.
+const hasScientificMath = typeof html === "string" && (
+  /\\\[|\\\(|\\begin\{(?:equation|align|alignat|gather|multline)\*?\}/.test(html)
+  || (html.match(/\$/g)?.length ?? 0) >= 2
+);
+const hasReviewedScientificConversions = typeof html === "string" && /class=(?:"[^"]*\bconverted-science\b[^"]*"|'[^']*\bconverted-science\b[^']*')/i.test(html);
+
+const figureUrls: Record<string,string> = Object.create(null);
+for (const item of figures) {
+  if (!item || typeof item.key !== "string" || !/^figure-[a-f0-9]{20}$/.test(item.key)) continue;
+  let resolved = resolveMediaUrl(item.image);
+  if (resolved?.startsWith("http")) {
+    try {
+      const absolute = new URL(resolved);
+      resolved = absolute.origin === Astro.url.origin ? absolute.pathname : undefined;
+    } catch {
+      resolved = undefined;
+    }
+  }
+  // Public rendering is strictly backed by the active EmDash Media library.
+  if (resolved && /^\/_emdash\/api\/media\/file\/[a-zA-Z0-9_./%-]+$/.test(resolved)) {
+    figureUrls[item.key] = resolved;
+  }
+}
+---
+
+{hasScientificMath && (
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.18.9/dist/katex.min.css" crossorigin="anonymous" />
+)}
+
+<div
+  class:list={["prose", className]}
+  data-scale={scale}
+  {...rest}
+>
+  {hasReviewedScientificConversions && html != null
+    ? <div class="legacy-scientific-body" data-scientific-math={hasScientificMath ? "yes" : undefined} set:html={enhanceScientificHtml(safeScientificHtml(html, figureUrls))} />
+    : content?.length
+      ? <ScientificPortableText value={content} figures={figures} labels={scientificLabels} />
+      : html != null
+        ? <div class="legacy-scientific-body" data-scientific-math={hasScientificMath ? "yes" : undefined} set:html={enhanceScientificHtml(safeScientificHtml(html, figureUrls))} />
+        : <slot />}
+</div>
+
+{hasScientificMath && (
+  <script is:inline type="module">
+    // Keep the renderer separate from the scientific source in live EmDash.
+    const startScientificMath = async () => {
+      try {
+        // No package/lockfile mutation. Pin both browser assets to the same version.
+        const { default: renderMathInElement } = await import("https://cdn.jsdelivr.net/npm/katex@0.18.9/dist/contrib/auto-render.mjs");
+        if (typeof renderMathInElement !== 'function') throw new Error('KaTeX renderer not available');
+        const renderScientificMath = () => {
+          document.querySelectorAll('.legacy-scientific-body[data-scientific-math="yes"]').forEach((element) => {
+            if (element.getAttribute('data-math-rendered') === 'yes') return;
+            element.setAttribute('data-math-rendered', 'yes');
+            try {
+              renderMathInElement(element, {
+                delimiters: [
+                  { left: "\\begin{equation}", right: "\\end{equation}", display: true },
+                  { left: "\\begin{equation*}", right: "\\end{equation*}", display: true },
+                  { left: "\\begin{align}", right: "\\end{align}", display: true },
+                  { left: "\\begin{align*}", right: "\\end{align*}", display: true },
+                  { left: "\\begin{gather}", right: "\\end{gather}", display: true },
+                  { left: "\\begin{gather*}", right: "\\end{gather*}", display: true },
+                  { left: "\\[", right: "\\]", display: true },
+                  { left: "$$", right: "$$", display: true },
+                  { left: "\\(", right: "\\)", display: false },
+                  { left: "$", right: "$", display: false }
+                ],
+                ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code", "option", "details", "summary"],
+                preProcess: (math) => math.replace(/\\label\{[^}]*\}/g, ''),
+                throwOnError: false,
+                trust: false,
+                errorCallback: (message) => console.warn("[DrBulja scientific math]", message)
+              });
+            } catch (error) {
+              element.removeAttribute('data-math-rendered');
+              console.error('[DrBulja scientific math] Could not render formula', error);
+            }
+          });
+        };
+        renderScientificMath();
+        document.addEventListener('astro:page-load', renderScientificMath);
+      } catch (error) {
+        console.error('[DrBulja scientific math] Could not load KaTeX', error);
+      }
+    };
+    startScientificMath();
+  </script>
+)}
+
+
+<!-- Scientific references: one-click navigation without changing the article URL. -->
+<script is:inline>
+  (() => {
+    const FLAG = 'drbuljaCitationNavigationWired';
+    if (document.documentElement.dataset[FLAG] === 'yes') return;
+    document.documentElement.dataset[FLAG] = 'yes';
+
+    let running = null;
+    let selected = null;
+    let restoreScrollMode = null;
+
+    // The global theme sets scroll-behavior: smooth on <html>. Calling scrollTo()
+    // every animation frame without disabling it starts a *new native smooth scroll*
+    // every frame. A long article then stops midway on the first click.
+    const lockNativeScrollAnimation = () => {
+      if (restoreScrollMode) return;
+      const root = document.documentElement;
+      const previous = root.style.getPropertyValue('scroll-behavior');
+      const priority = root.style.getPropertyPriority('scroll-behavior');
+      root.style.setProperty('scroll-behavior', 'auto', 'important');
+      restoreScrollMode = () => {
+        if (previous) root.style.setProperty('scroll-behavior', previous, priority);
+        else root.style.removeProperty('scroll-behavior');
+        restoreScrollMode = null;
+      };
+    };
+
+    const cancel = () => {
+      if (running) {
+        running.cancelled = true;
+        if (running.raf) cancelAnimationFrame(running.raf);
+        running = null;
+      }
+      if (restoreScrollMode) restoreScrollMode();
+    };
+
+    for (const name of ['wheel', 'touchstart', 'pointerdown', 'keydown']) {
+      document.addEventListener(name, (event) => {
+        if (!running) return;
+        if (name === 'keydown' && !['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', ' '].includes(event.key)) return;
+        cancel();
+      }, { capture: true, passive: true });
+    }
+
+    const highlight = (entry) => {
+      if (selected && selected !== entry) {
+        selected.classList.remove('is-citation-highlight');
+        selected.removeAttribute('data-drbulja-reference-selected');
+        for (const prop of ['background-color', 'box-shadow', 'border-radius', 'transition']) {
+          selected.style.removeProperty(prop);
+        }
+      }
+      selected = entry;
+      entry.classList.add('is-citation-highlight');
+      entry.setAttribute('data-drbulja-reference-selected', 'true');
+      // Inline !important beats unlayered theme rules which previously hid the highlight.
+      entry.style.setProperty('background-color', '#fff0a8', 'important');
+      entry.style.setProperty('box-shadow', 'inset 5px 0 0 #c47700, 0 0 0 1px rgba(196,119,0,.2)', 'important');
+      entry.style.setProperty('border-radius', '8px', 'important');
+      entry.style.setProperty('transition', 'background-color 180ms ease, box-shadow 180ms ease', 'important');
+    };
+
+    const headerOffset = () => {
+      const header = document.querySelector('header');
+      const sticky = header && ['fixed','sticky'].includes(getComputedStyle(header).position);
+      return (sticky ? Math.min(header.getBoundingClientRect().height, 150) : 0) + 22;
+    };
+    const targetY = (entry) => Math.max(0, window.scrollY + entry.getBoundingClientRect().top - headerOffset());
+
+    document.addEventListener('click', (event) => {
+      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      const link = event.target instanceof Element ? event.target.closest('a.drbulja-citation[href^="#drbulja-ref-"]') : null;
+      if (!link) return;
+      const id = link.getAttribute('href')?.slice(1);
+      const target = id && document.getElementById(id);
+      if (!target || !target.closest('.legacy-scientific-body')) return;
+
+      event.preventDefault(); // prevent native hash navigation; URL must remain unchanged.
+      cancel();
+      const entry = target.closest('.drbulja-reference-entry') || target;
+      highlight(entry);
+      lockNativeScrollAnimation();
+
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reducedMotion) {
+        window.scrollTo({ top: targetY(entry), behavior: 'instant' });
+        cancel();
+        return;
+      }
+
+      const animation = { cancelled: false, raf: 0 };
+      running = animation;
+      const from = window.scrollY;
+      const distance = Math.abs(targetY(entry) - from);
+      const duration = Math.min(1250, Math.max(550, distance * 0.13));
+      const start = performance.now();
+      const ease = (t) => 1 - Math.pow(1-t, 3);
+      let settleFrames = 0;
+
+      const tick = (now) => {
+        if (animation.cancelled || !entry.isConnected) { cancel(); return; }
+        const t = Math.min(1, (now - start) / duration);
+        // Recompute the target in case KaTeX/images above References change height.
+        const goal = targetY(entry);
+        window.scrollTo({ top: from + (goal-from)*ease(t), behavior: 'instant' });
+        if (t < 1) {
+          animation.raf = requestAnimationFrame(tick);
+          return;
+        }
+        // Make a short bounded correction after the initial animation. This uses
+        // direct scrolling rather than a second native animation (no double click).
+        const delta = entry.getBoundingClientRect().top - headerOffset();
+        if (Math.abs(delta) > 2) window.scrollTo({top: window.scrollY + delta, behavior: 'instant'});
+        if (++settleFrames < 12) animation.raf = requestAnimationFrame(tick);
+        else cancel();
+      };
+      animation.raf = requestAnimationFrame(tick);
+    });
+  })();
+</script>
+
+<style>
+  @layer components {
+    .prose {
+      color: var(--color-text);
+      line-height: var(--leading-relaxed);
+    }
+
+    .prose[data-scale="base"] { font-size: var(--font-size-base); }
+    .prose[data-scale="large"] { font-size: var(--font-size-lg); }
+
+    .prose :global(p) { margin: 0 0 1em; line-height: 1.68; }
+    .prose :global(.legacy-scientific-body) { white-space: normal; overflow-wrap: break-word; line-height: 1.68; }
+    /* Legacy WordPress patent metadata: keep each key/value pair on its own row.
+       Scoped to the generated block; normal article paragraphs are unaffected. */
+    .prose :global(.legacy-scientific-body .drbulja-patent-meta) {
+      display: grid;
+      gap: .35rem;
+      margin: 0 0 1.45rem;
+    }
+    .prose :global(.legacy-scientific-body .drbulja-patent-meta-row) {
+      display: block;
+      line-height: 1.65;
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+    .prose :global(.legacy-scientific-body .drbulja-patent-meta-row strong) {
+      font-weight: 700;
+    }
+    .prose :global(.legacy-scientific-body > p:last-child){margin-bottom:0}
+    .prose :global(.legacy-scientific-body > br + br){display:block;content:"";margin-bottom:.8em}
+    .prose :global(.legacy-scientific-body table) { width:100%;display:table;max-width:100%;table-layout:auto;border-collapse:collapse;white-space:normal;margin:1.15em 0; }
+    .prose :global(.legacy-scientific-body td),.prose :global(.legacy-scientific-body th) { min-width:0;padding:.65rem;border:1px solid #56585a;overflow-wrap:anywhere;vertical-align:middle; }
+    .prose :global(.legacy-scientific-body th) { color:#f8a748;background:#242628;font-weight:700; }
+    .prose :global(.legacy-scientific-body td) { color:#f3f1ee;background:#17181a; }
+    .prose :global(.legacy-scientific-body table caption) { caption-side:top; padding:.4rem 0 .7rem; text-align:left; font-weight:600; color:#d8d5d0; }
+    .prose :global(.legacy-scientific-body figure) { margin:1.2em 0 1.4em; }
+    .prose :global(.legacy-scientific-body .converted-science) { max-width:100%; }
+    .prose :global(.legacy-scientific-body .drbulja-scientific-equation) { margin:.95em 0; max-width:100%; overflow:hidden; font-size:clamp(.72rem,1.35vw,1rem); }
+    .prose :global(.legacy-scientific-body .drbulja-reference-list) { display:grid; gap:.85rem; margin:1.1rem 0 1.5rem; }
+    .prose :global(.legacy-scientific-body .drbulja-reference-list > .drbulja-reference-entry) { margin:0; padding:0 0 .85rem; border-bottom:1px solid var(--color-border); line-height:1.65; overflow-wrap:anywhere; }
+    .prose :global(.legacy-scientific-body .drbulja-reference-list > .drbulja-reference-entry:last-child) { border-bottom:0; padding-bottom:0; }
+    .prose :global(.legacy-scientific-body .drbulja-citation) { color:var(--color-brand); font-weight:650; text-decoration:none; border-bottom:1px solid currentColor; }
+    .prose :global(.legacy-scientific-body .drbulja-citation:hover) { text-decoration:underline; }
+    .prose :global(.legacy-scientific-body .drbulja-citation:focus-visible) { outline:2px solid var(--color-brand); outline-offset:3px; }
+    .prose :global(.legacy-scientific-body .drbulja-reference-target) { scroll-margin-top:110px; border-radius:4px; }
+    /* Highlight the whole reference paragraph after citation navigation. */
+    .prose :global(.legacy-scientific-body .drbulja-reference-entry.is-citation-highlight) {
+      background: #fff1b8;
+      color: #271a06;
+      box-shadow: inset 4px 0 0 #cf8500;
+      border-radius: 8px;
+      padding: 12px 16px !important;
+      transition: background-color .15s ease;
+    }
+    .prose :global(.legacy-scientific-body .drbulja-reference-target.is-citation-highlight) {
+      background: #fff1b8;
+      color: #271a06;
+      border-radius: 4px;
+      padding: 2px 5px;
+    }
+    .prose :global(.legacy-scientific-body .drbulja-reference-entry.is-citation-highlight a) { color: #744000; }
+    @media (prefers-reduced-motion: reduce) {
+      .prose :global(.legacy-scientific-body .drbulja-reference-entry.is-citation-highlight) { transition: none; }
+    }
+    .prose :global(.legacy-scientific-body .katex-display) { max-width:100%; overflow:hidden; white-space:normal; padding:.35em 0; font-size:clamp(.72rem,1.35vw,1rem); }
+    .prose :global(.legacy-scientific-body .katex) { white-space:nowrap; }
+    /* A reviewed conversion replaces its source screenshot in public output. */
+    .prose :global(.legacy-scientific-body .converted-science > figcaption) { display:none; }
+    .prose :global(.legacy-scientific-body .converted-science details.source-image-fallback) { display:none; }
+    .prose :global(.legacy-scientific-body .converted-science details.source-image-fallback[open]) { display:none; }
+    .prose :global(.legacy-scientific-body .source-image-fallback) { margin-top:1rem; font-size:.78em; color:var(--color-text-secondary); }
+    .prose :global(.legacy-scientific-body .source-image-fallback summary) { display:list-item; cursor:pointer; width:fit-content; text-decoration:underline; text-underline-offset:.2em; }
+    .prose :global(.legacy-scientific-body .source-image-fallback:not([open]) img) { display:none; }
+    .prose :global(.legacy-scientific-body .source-image-fallback img) { max-width:100%; height:auto; margin:1rem 0; }
+
+    /* Dr Bulja legacy service content: "Main features" is a structured
+       WordPress block, but inline grid styles are intentionally removed by
+       the sanitizer. Restore the editorial layout without changing CMS data. */
+    .prose :global(.legacy-scientific-body .main-features) {
+      box-sizing: border-box;
+      width: 100%;
+      min-width: 0;
+      margin: 2rem 0;
+      padding: clamp(1.35rem, 3.3vw, 2.6rem);
+      background: #767476;
+      color: #fff;
+      text-align: center;
+    }
+    .prose :global(.legacy-scientific-body .main-features > h2) {
+      margin: 0 0 clamp(1.3rem, 2.6vw, 2.25rem);
+      padding: 0;
+      color: #ffb265;
+      text-align: center;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: clamp(1.6rem, 2.5vw, 2.2rem);
+      font-weight: 800;
+      line-height: 1.25;
+    }
+    /* WordPress stores the features in separate row wrappers. Flatten the
+       wrappers visually so EVERY feature shares one full-width grid. */
+    .prose :global(.legacy-scientific-body .main-features) {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      column-gap: clamp(.8rem, 2vw, 1.7rem);
+      row-gap: clamp(1.5rem, 2.6vw, 2.8rem);
+      align-items: start;
+    }
+    .prose :global(.legacy-scientific-body .main-features > h2) {
+      grid-column: 1 / -1;
+    }
+    .prose :global(.legacy-scientific-body .main-features > div) {
+      display: contents;
+    }
+    .prose :global(.legacy-scientific-body .main-features > div > div) {
+      box-sizing: border-box;
+      grid-column: span 2;
+      min-width: 0;
+      margin: 0;
+      color: #fff;
+      font-size: clamp(.95rem, 1.4vw, 1.15rem);
+      line-height: 1.65;
+      text-align: center;
+      overflow-wrap: break-word;
+    }
+    /* Four cards stored as 2+2 WordPress row wrappers: make a symmetric 2×2 grid. */
+    .prose :global(.legacy-scientific-body .main-features:has(> div:first-of-type > div:nth-child(2):last-child):has(> div:nth-of-type(2):last-child > div:nth-child(2):last-child) > div > div) {
+      grid-column: span 3;
+    }
+    /* For five cards arranged 3+2, center the second row at equal widths. */
+    .prose :global(.legacy-scientific-body .main-features:has(> div:first-of-type > div:nth-child(3)):has(> div:nth-of-type(2):last-child > div:nth-child(2):last-child) > div:last-child > div) {
+      grid-column: span 3;
+    }
+    .prose :global(.legacy-scientific-body .main-features > div > div > img) {
+      display: block;
+      box-sizing: border-box;
+      width: clamp(3.3rem, 6vw, 5rem);
+      height: clamp(3.3rem, 6vw, 5rem);
+      max-width: 100%;
+      margin: 0 auto 1rem;
+      padding: 0;
+      border: 0;
+      border-radius: 0;
+      background: transparent;
+      object-fit: contain;
+      box-shadow: none;
+    }
+
+    /* Resources links are CMS images inside a single .resources wrapper.
+       The original inline WordPress layout is stripped by the sanitizer. */
+    .prose :global(.legacy-scientific-body .resources) {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      width: 100%;
+      max-width: none;
+      align-items: stretch;
+      gap: clamp(.75rem, 1.5vw, 1.25rem);
+      margin: 1.25rem 0 2rem;
+      padding: 0;
+    }
+    .prose :global(.legacy-scientific-body .resources > a) {
+      display: block;
+      box-sizing: border-box;
+      min-width: 0;
+      width: 100%;
+      overflow: hidden;
+      border: 1px solid #d3c3b3;
+      border-radius: 10px;
+      background: #f3ede6;
+      text-decoration: none;
+      transition: transform .2s ease, border-color .2s ease;
+    }
+    .prose :global(.legacy-scientific-body .resources > a:hover) {
+      transform: translateY(-4px);
+      border-color: #d28a44;
+    }
+    .prose :global(.legacy-scientific-body .resources > a:focus-visible) {
+      outline: 3px solid #f4a548;
+      outline-offset: 3px;
+    }
+    .prose :global(.legacy-scientific-body .resources > a > img) {
+      display: block;
+      box-sizing: border-box;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 1 / 1;
+      max-width: none;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      border-radius: 0;
+      object-fit: cover;
+    }
+    @media (max-width: 840px) {
+      .prose :global(.legacy-scientific-body .main-features > div > div) { grid-column: span 3; }
+      .prose :global(.legacy-scientific-body .main-features:has(> div:first-of-type > div:nth-child(3)) > div:last-child > div) { grid-column: span 3; }
+      .prose :global(.legacy-scientific-body .resources) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 540px) {
+      .prose :global(.legacy-scientific-body .main-features) { grid-template-columns: minmax(0, 1fr); }
+      .prose :global(.legacy-scientific-body .main-features > div > div) { grid-column: 1 / -1; }
+      .prose :global(.legacy-scientific-body .main-features:has(> div:first-of-type > div:nth-child(2):last-child):has(> div:nth-of-type(2):last-child > div:nth-child(2):last-child) > div > div),
+      .prose :global(.legacy-scientific-body .main-features:has(> div:first-of-type > div:nth-child(3)):has(> div:nth-of-type(2):last-child > div:nth-child(2):last-child) > div:last-child > div) { grid-column: 1 / -1; }
+      .prose :global(.legacy-scientific-body .resources) { grid-template-columns: minmax(0, 1fr); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .prose :global(.legacy-scientific-body .resources > a) { transition: none; }
+    }
+
+
+    .prose :global(h2) {
+      margin-top: 1.65em;
+      margin-bottom: 0.6em;
+      font-size: 1.2em;
+      line-height: 1.35;
+      scroll-margin-top: var(--prose-heading-offset, var(--spacing-4));
+    }
+
+    .prose :global(h3) {
+      margin-top: 1.45em;
+      margin-bottom: 0.55em;
+      font-size: 1.1em;
+      line-height: 1.4;
+      scroll-margin-top: var(--prose-heading-offset, var(--spacing-4));
+    }
+
+    .prose :global(blockquote) {
+      margin: 1.4em 0;
+      padding: var(--spacing-4) var(--spacing-6);
+      color: var(--color-text-secondary);
+      background: var(--color-bg-subtle);
+      font-family: var(--font-accent, var(--font-body));
+      border-left: 3px solid var(--color-border);
+      border-radius: 0 var(--radius) var(--radius) 0;
+      font-style: normal;
+    }
+
+    .prose :global(pre) {
+      margin: 2em 0;
+      padding: var(--spacing-5);
+      overflow-x: auto;
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      font-family: var(--font-mono);
+      font-size: var(--font-size-sm);
+      line-height: 1.6;
+    }
+
+    .prose :global(code) {
+      padding: 0.2em 0.4em;
+      background: var(--color-surface);
+      border-radius: var(--radius);
+      font-family: var(--font-mono);
+      font-size: 0.9em;
+    }
+
+    .prose :global(pre code) {
+      padding: 0;
+      background: none;
+    }
+
+    .prose :global(ul),
+    .prose :global(ol) {
+      margin: .75em 0 1.1em;
+      padding-left: 1.5em;
+    }
+
+    .prose :global(li) { margin-bottom: 0.35em; }
+
+    .prose :global(img) {
+      display: block;
+      max-width: 100%;
+      height: auto;
+      margin: 1.1em auto 1.25em;
+      border-radius: var(--radius-lg);
+    }
+
+    .prose :global(hr) {
+      margin: 1.8em 0;
+      border: 0;
+      border-top: 1px solid var(--color-border);
+    }
+
+    .prose :global(a) {
+      color: var(--color-brand);
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 3px;
+    }
+
+    .prose :global(a:hover) {
+      text-decoration-thickness: 2px;
+    }
+  }
+</style>

@@ -1,0 +1,54 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+type FlowElement = "div" | "ul" | "ol";
+type LayoutGap = "none" | "sm" | "md" | "lg";
+
+interface Props extends HTMLAttributes<"div"> {
+  /** Phần tử HTML chứa items. Mặc định: "div". */
+  as?: FlowElement;
+  /** Khoảng cách giữa các item. Mặc định: "md". */
+  gap?: LayoutGap;
+}
+
+const {
+  as: Tag = "div",
+  gap = "md",
+  class: className,
+  ...rest
+} = Astro.props;
+---
+
+<div class="mosaic-shell">
+  <Tag
+    class:list={["mosaic", className]}
+    data-gap={gap}
+    {...rest}
+  >
+    <slot />
+  </Tag>
+</div>
+
+<style>
+  @layer components {
+    .mosaic-shell {
+      width: 100%;
+      min-width: 0;
+      container-name: layout-mosaic;
+      container-type: inline-size;
+    }
+
+    .mosaic {
+      width: 100%;
+      min-width: 0;
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      align-items: stretch;
+    }
+
+    .mosaic[data-gap="none"] { gap: 0; }
+    .mosaic[data-gap="sm"] { gap: var(--layout-gap-sm, var(--spacing-4)); }
+    .mosaic[data-gap="md"] { gap: var(--layout-gap-md, var(--spacing-8)); }
+    .mosaic[data-gap="lg"] { gap: var(--layout-gap-lg, var(--spacing-12)); }
+  }
+</style>

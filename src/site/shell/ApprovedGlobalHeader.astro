@@ -1,0 +1,56 @@
+---
+import type { LocaleLinkData, NavigationItemData } from "@components/navigation";
+import { SITE_LOCALES, localeDisplayName, type SiteLocale } from "@site/config/locale";
+import { SHELL_COPY } from "@site/config/shell-copy";
+import { homeHref, localizePath } from "@site/config/url-policy";
+import { languageChoiceHref } from "@site/config/geo-language-policy";
+interface Props {
+ currentPath?: string;
+ locale: SiteLocale;
+ items?: NavigationItemData[];
+ localeLinks?: readonly LocaleLinkData[];
+}
+const { currentPath = "/", locale, items = [], localeLinks = [] } = Astro.props;
+const labels = SHELL_COPY[locale];
+const active = (href: string) => (currentPath.replace(/\/$/, "") || "/") === (href.replace(/\/$/, "") || "/");
+const availableLinks = new Map(localeLinks.map((link) => [link.locale, link]));
+---
+<header class="drb-global-header" id="top" data-unified-header data-primary-menu-state={items.length ? "exact" : "missing"}>
+ <div class="drb-global-header-inner">
+  <a href={homeHref(locale)} class="drb-global-brand" aria-label={`Dr Bulja — ${localeDisplayName(locale)}`}>DR<span>BULJA</span><b>.</b></a>
+  <nav class="drb-global-nav" id="drb-global-nav" aria-label={labels.openMenu}>
+   {items.map(item => <a href={item.url} class={active(item.url) ? "is-current" : ""} aria-current={active(item.url) ? "page" : undefined} target={item.target || undefined}>{item.label}</a>)}
+  </nav>
+  <div class="drb-global-actions">
+   <a class="drb-global-search" href={localizePath("/search",locale)} aria-label={labels.search}><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.7"/><path d="m15.6 15.6 5 5"/></svg></a>
+   <details class="drb-global-language" data-language-switch>
+    <summary aria-label={labels.language}>{localeDisplayName(locale)} <span aria-hidden="true">⌄</span></summary>
+    <div class="drb-global-language-menu" role="group" aria-label={labels.language}>
+     {SITE_LOCALES.map(target => {
+       const linked = availableLinks.get(target);
+       return linked
+        ? <a href={languageChoiceHref(linked.href, target)} lang={target} hreflang={target} aria-current={linked.current ? "page" : undefined}>{localeDisplayName(target)}</a>
+        : <span lang={target} aria-disabled="true" title={labels.missingTranslation}>{localeDisplayName(target)}</span>;
+     })}
+    </div>
+   </details>
+   <a class="drb-global-contact" href="#contact-form">{labels.contact.toLocaleUpperCase(locale)} <span aria-hidden="true">↗</span></a>
+   <button class="drb-global-toggle" type="button" aria-label={labels.openMenu} aria-controls="drb-global-nav" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+ </div>
+</header>
+<script>
+ const shellHeader = document.querySelector<HTMLElement>("[data-unified-header]");
+ const shellToggle = shellHeader?.querySelector<HTMLButtonElement>(".drb-global-toggle");
+ shellToggle?.addEventListener("click", () => {
+   const open = shellHeader?.classList.toggle("is-menu-open") ?? false;
+   shellToggle.setAttribute("aria-expanded", String(open));
+ });
+ shellHeader?.querySelectorAll(".drb-global-nav a").forEach(a=>a.addEventListener("click",()=>{
+   shellHeader.classList.remove("is-menu-open");shellToggle?.setAttribute("aria-expanded","false");
+ }));
+ document.addEventListener("click",event=>{
+   const languageMenu=shellHeader?.querySelector<HTMLDetailsElement>("[data-language-switch]");
+   if(languageMenu && event.target instanceof Node && !languageMenu.contains(event.target)) languageMenu.open=false;
+ });
+</script>

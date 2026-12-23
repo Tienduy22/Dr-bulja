@@ -1,0 +1,125 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+type RailSide = "start" | "end";
+type RailWidth = "sm" | "md" | "lg";
+type LayoutGap = "none" | "sm" | "md" | "lg";
+type RailAlign = "start" | "center" | "end" | "stretch";
+type RailCollapse = "stack" | "none";
+
+interface Props extends HTMLAttributes<"div"> {
+  /** Vị trí của rail so với vùng chính. Mặc định: "end". */
+  side?: RailSide;
+  /** Chiều rộng semantic của rail. Mặc định: "md". */
+  width?: RailWidth;
+  /** Khoảng cách giữa main và rail. Mặc định: "lg". */
+  gap?: LayoutGap;
+  /** Căn rail và main theo block axis. Mặc định: "stretch". */
+  align?: RailAlign;
+  /** <=68.75rem: "stack" đưa rail xuống sau main; "none" giữ topology. */
+  collapse?: RailCollapse;
+}
+
+const {
+  side = "end",
+  width = "md",
+  gap = "lg",
+  align = "stretch",
+  collapse = "stack",
+  class: className,
+  ...rest
+} = Astro.props;
+
+const hasRail = Astro.slots.has("rail");
+---
+
+<div
+  class:list={["rail", className]}
+  data-side={side}
+  data-width={width}
+  data-gap={gap}
+  data-align={align}
+  data-collapse={collapse}
+  data-rail={hasRail ? "true" : "false"}
+  {...rest}
+>
+  <div class="rail__grid">
+    <div class="rail__main">
+      <slot />
+    </div>
+
+    {hasRail && <div class="rail__side"><slot name="rail" /></div>}
+  </div>
+</div>
+
+<style>
+  @layer components {
+    .rail {
+      --_rail-width: var(--rail-width-md, 16rem);
+
+      width: 100%;
+      min-width: 0;
+      container-name: layout-rail;
+      container-type: inline-size;
+    }
+
+    .rail[data-width="sm"] {
+      --_rail-width: var(--rail-width-sm, 12rem);
+    }
+
+    .rail[data-width="lg"] {
+      --_rail-width: var(--rail-width-lg, 20rem);
+    }
+
+    .rail__grid {
+      width: 100%;
+      min-width: 0;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-areas: "main";
+    }
+
+    .rail[data-rail="true"][data-side="start"] .rail__grid {
+      grid-template-columns:
+        minmax(0, var(--_rail-width))
+        minmax(0, 1fr);
+      grid-template-areas: "rail main";
+    }
+
+    .rail[data-rail="true"][data-side="end"] .rail__grid {
+      grid-template-columns:
+        minmax(0, 1fr)
+        minmax(0, var(--_rail-width));
+      grid-template-areas: "main rail";
+    }
+
+    .rail[data-gap="none"] .rail__grid { gap: 0; }
+    .rail[data-gap="sm"] .rail__grid { gap: var(--layout-gap-sm, var(--spacing-4)); }
+    .rail[data-gap="md"] .rail__grid { gap: var(--layout-gap-md, var(--spacing-8)); }
+    .rail[data-gap="lg"] .rail__grid { gap: var(--layout-gap-lg, var(--spacing-12)); }
+
+    .rail[data-align="start"] .rail__grid { align-items: start; }
+    .rail[data-align="center"] .rail__grid { align-items: center; }
+    .rail[data-align="end"] .rail__grid { align-items: end; }
+    .rail[data-align="stretch"] .rail__grid { align-items: stretch; }
+
+    .rail__main {
+      grid-area: main;
+      min-width: 0;
+    }
+
+    .rail__side {
+      grid-area: rail;
+      min-width: 0;
+    }
+
+    @container layout-rail (max-width: 68.75rem) {
+      .rail[data-collapse="stack"][data-rail="true"] .rail__grid {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas:
+          "main"
+          "rail";
+      }
+    }
+  }
+</style>

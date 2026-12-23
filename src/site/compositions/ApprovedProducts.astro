@@ -1,0 +1,86 @@
+---
+import { approvedUi, approvedUiScriptDictionary } from "@site/config/approved-ui-copy";
+import { resolveSiteLocale } from "@site/config/locale";
+import { localizePath } from "@site/config/url-policy";
+const locale = resolveSiteLocale(Astro.currentLocale);
+import { resolveMediaUrl } from "@components/media";
+import ArchiveHero from "../../components/page/ArchiveHero.astro";
+import type {PostCardDataProps} from "@components/post";
+import type {ProductCardDataProps} from "@components/product";
+interface ServiceItem {title:string;excerpt?:string|null;image?:unknown;href:string;lines?:readonly {label:string;slug:string}[]}
+interface Props { posts?:readonly PostCardDataProps[]; products?:readonly ProductCardDataProps[]; items?:readonly ServiceItem[]; selectedWorks?:readonly {title:string;href:string;image?:unknown;section?:string;year?:string}[]; services?:readonly ServiceItem[]; editorial?:Record<string,any>; archiveCopy?:Record<string,string>; totalCount?:number; pageSize?:number; labels?:Record<string,string>; allHref?:string; title?:string; summary?:string|null; heroImage?:unknown; editorialHtml?:string|null; editorialFigures?:readonly {key:string;image:unknown}[]; [key:string]:any}
+const {posts=[],products=[],items=[],services=[],selectedWorks=[],editorial={},archiveCopy={},labels={},allHref="/",title="",summary="",totalCount,editorialHtml,heroImage}=Astro.props;
+const cmsHeroUrl = resolveMediaUrl(heroImage);
+// Pass the exact media URL from EmDash to the approved hero CSS.
+const cmsHeroStyle = cmsHeroUrl ? `--drb-hero-image:url(${JSON.stringify(cmsHeroUrl)});` : undefined;
+const count = totalCount ?? posts.length;
+const img = (media:unknown) => typeof media === "string" ? media : resolveMediaUrl(media);
+const short = (t:string|undefined|null,n=145)=>t?.slice(0,n) || "";
+const groups = [...new Set(products.flatMap(p=>p.types?.map(x=>x.label)??[]))];
+const serviceGroups = [...new Set(items.flatMap(p=>p.lines?.map(x=>x.label)??[]))];
+const yearOf=(p:PostCardDataProps)=>p.published?.datetime?.slice(0,4)||"Undated";
+const patentYears=[...new Set(posts.map(yearOf))];
+const cleanTag=(s:string)=>s.toLowerCase().replace(/[^\p{L}\p{N}]+/gu,"-").replace(/(^-|-$)/g,"");
+const productFacts=(product:ProductCardDataProps)=>{
+  const owned=(product.attributes??[]).flatMap(attribute=>(attribute.values??[]).map(value=>({value,label:attribute.label})));
+  if(owned.length) return owned.slice(0,3);
+  const source=`${product.title} ${product.excerpt??""}`;
+  const frequency=source.match(/\b\d+(?:\.\d+)?\s*(?:GHz|MHz)\b/i)?.[0];
+  const ratio=source.match(/\b1\s*(?::|to)\s*\d+\b/i)?.[0].replace(/\s*to\s*/i,":").replace(/\s/g,"");
+  const stages=source.match(/\b(?:\w+-|\d+\s*)stage(?:s)?\b/i)?.[0];
+  return [
+    frequency&&{value:frequency,label:t("Centre frequency")},
+    ratio&&{value:ratio,label:t("Power splitting")},
+    stages&&{value:stages.replace(/-/g," "),label:t("Attenuation architecture")},
+  ].filter(Boolean) as {value:string;label:string}[];
+};
+const t = (english:string) => approvedUi(locale, english);
+---
+
+<div class="drb-approved drb-approved-products" data-approved-page="products" style={cmsHeroStyle} data-ui-copy={JSON.stringify(approvedUiScriptDictionary(locale))}>
+<a class="skip-link" href="#products">{t("Skip to products")}</a>
+
+<main id="main">
+<ArchiveHero id="products-title" kicker={t("RF / MICROWAVE ENGINEERING")} title={locale === "en" ? t("Products") : (title && title !== "Products" ? title : t("Products"))} description={t("RF and microwave solutions, prototypes and technology developments.")} ctaLabel={t("View products")} ctaHref="#products" imageUrl={cmsHeroUrl} />
+<section aria-labelledby="catalogue-title" class="catalogue shell" id="products">
+<div class="catalogue-intro"><div><p class="eyebrow">{t("DR BULJA / PRODUCT PORTFOLIO")}</p><h2 id="catalogue-title">{t("The product range")}<span>.</span></h2></div>
+<p>{t("Original RF component designs and documented prototypes, presented with their source figures and technical records.")}</p>
+</div>
+<div class="catalogue-controls">
+<div class="filter-tabs" role="group" aria-label={t("Filter products")}><button class="filter-tab selected" type="button" data-filter="all" aria-pressed="true">{t("All")} <span>{products.length}</span></button>{groups.map(group=><button class="filter-tab" type="button" data-filter={cleanTag(group)} aria-pressed="false">{group} <span>{products.filter(p=>p.types?.some(t=>t.label===group)).length}</span></button>)}</div>
+<label class="search-field"><svg aria-hidden="true" fill="none" height="17" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24" width="17"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16.1 16.1 4.5 4.5"></path></svg><input aria-label={t("Search product records")} autocomplete="off" id="product-search" placeholder={t("Search frequency or device")} type="search"/></label>
+</div>
+<div class="catalogue-status"><span aria-live="polite" id="result-count">{t("Showing")} {products.length} {t("Products")}</span><span class="status-note">{t("FILTER BY DEVICE OR FREQUENCY")}</span></div>
+{products[0] && <article class="feature product-entry" data-kind={cleanTag(products[0].types?.[0]?.label||'product')} data-search={`${products[0].title} ${products[0].excerpt||""}`.toLowerCase()}>
+  <div class="feature-content">
+    <p class="eyebrow">{t("PRODUCT SPOTLIGHT")} <span class="muted-divider">/</span> 01</p>
+    <h3><a href={products[0].href}>{products[0].title}</a></h3>
+    <p class="feature-desc">{short(products[0].excerpt,430)}</p>
+    {productFacts(products[0]).length>0&&<div class="feature-specs">{productFacts(products[0]).map(fact=><div><strong>{fact.value}</strong><span>{fact.label}</span></div>)}</div>}
+    <a class="feature-action" href={products[0].href}><span>{t("Explore technical record")}</span><span aria-hidden="true">↗</span></a>
+  </div>
+  <div class="feature-visual">
+    <div class="figure-box figure-large">{img(products[0].featuredImage)&&<button type="button" class="figure-open" aria-label={`${t("Enlarge original figure:")} ${products[0].title}`} data-figure-src={img(products[0].featuredImage)} data-figure-caption={products[0].title} data-figure-source={products[0].href}><img src={img(products[0].featuredImage)} alt={products[0].title} loading="lazy"/><span class="figure-expand" aria-hidden="true">↗</span></button>}</div>
+    <p class="media-note">{t("ORIGINAL FIGURE")} <span>·</span> {products[0].title}</p>
+  </div>
+</article>}
+{(groups.length?groups:[t("Products")]).map(group=><section class="catalogue-group" data-group={cleanTag(group)}><h3 class="sr-only">{group}</h3>{products.filter(p=>(!groups.length||p.types?.some(t=>t.label===group)) && p.href!==products[0]?.href).map(product=>{
+  const facts=productFacts(product);
+  return <article class="product-row product-entry" data-kind={cleanTag(group)} data-search={`${product.title} ${product.excerpt||''}`.toLowerCase()}>
+    <div class="row-media"><div class="figure-box">{img(product.featuredImage)&&<button type="button" class="figure-open" aria-label={`${t("Enlarge original figure:")} ${product.title}`} data-figure-src={img(product.featuredImage)} data-figure-caption={product.title} data-figure-source={product.href}><img src={img(product.featuredImage)} alt={product.title} loading="lazy"/><span class="figure-expand" aria-hidden="true">↗</span></button>}</div></div>
+    <div class="row-body"><span class="row-type">{group}{facts[1]&&<> <span class="row-dot">·</span> {facts[1].value}</>}</span><h3><a href={product.href}>{product.title}</a></h3><p class="row-description">{short(product.excerpt,300)}</p></div>
+    <div class="row-facts">{facts[0]&&<><strong>{facts[0].value}</strong><span>{facts[1]?.value ? `${facts[1].value.replace(':', ` ${t("input")} · `)} ${t("outputs")}` : facts[0].label}</span></>}</div>
+    <a class="row-action" href={product.href}><span>{t("View record")}</span><span aria-hidden="true">↗</span></a>
+  </article>;
+})}</section>)}
+<div class="empty-state" hidden="" id="empty-state"><p>{t("No matching products.")}</p><button id="clear-filters" type="button">{t("Clear filters ↗")}</button></div>
+</section>
+</main>
+
+<dialog aria-labelledby="figure-caption" class="figure-dialog" id="figure-dialog">
+<div class="dialog-header"><p id="figure-caption">{t("Original technical figure")}</p><button aria-label={t("Close enlarged figure")} class="dialog-close" type="button">×</button></div>
+<div class="dialog-image-wrap"><img alt="" id="dialog-image"/></div>
+<div class="dialog-footer"><span>{t("Original Dr Bulja figure · displayed without scientific alteration")}</span><a href={localizePath("/products/", locale)} id="dialog-source" rel="noopener noreferrer" target="_blank">{t("Read source article ↗")}</a></div>
+</dialog>
+</div>
+

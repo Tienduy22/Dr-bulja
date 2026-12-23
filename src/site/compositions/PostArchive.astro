@@ -1,0 +1,73 @@
+---
+import { localizePath } from "@site/config/url-policy";
+import { resolveSiteLocale } from "@site/config/locale";
+import { Image } from "emdash/ui";
+import { Prose } from "@components/content";
+import type { PostCardDataProps } from "@components/post";
+interface Labels { eyebrow:string; title:string; summary:string; empty:string; pagination:string; [key:string]:string }
+interface Props { posts?:readonly PostCardDataProps[]; totalCount?:number; pageSize?:number; labels:Labels; variant?:string; heroImage?:unknown; editorialHtml?:string|null; editorialFigures?:readonly {key:string;image:unknown}[]; titleEdit?:Record<string,unknown>; archiveCopy?:Record<string,string>; [key:string]:unknown }
+const {posts=[],totalCount,labels,variant="researches",heroImage,editorialHtml,editorialFigures=[],titleEdit={},archiveCopy={}}=Astro.props;
+const locale=resolveSiteLocale(Astro.currentLocale);
+const section=variant;
+const templateSection=["tutorials","solutions","workshops"].includes(section)?"tutorials":section;
+const count=totalCount??posts.length;
+const numberOffset=0;
+const notice=section==="patents";
+---
+<div class="v5-archive-page" data-kind={templateSection} data-section={section}>
+ <section class={`archive-hero archive-hero-${templateSection} dr-full-bleed-hero ${heroImage ? "dr-has-hero-image" : ""}`}>
+  {heroImage && <div class="dr-hero-background" aria-hidden="true"><Image image={heroImage as any} /></div>}
+  <div class="shell archive-hero-inner">
+   <div><div class="eyebrow"><span>ARCHIVE</span> {section.toUpperCase()}</div>
+    <h1 {...titleEdit}>{labels.title}<span class="title-dot">.</span></h1>
+    {labels.summary && <p>{labels.summary}</p>}
+    <div class="archive-meta"><span>{String(count).padStart(3,"0")} ORIGINAL TITLES</span><span>{archiveCopy.archive_domain_label}</span></div>
+   </div>
+   {!heroImage && <div class="patent-seal" aria-hidden="true"><span>{section==="patents"?"IP":"RF"}</span><small>ORIGINAL SCIENTIFIC ARCHIVE</small></div>}
+  </div>
+ </section>
+ {section==="researches" && <div class="shell research-intro"><div class="research-vertical-note">{archiveCopy.archive_intro_eyebrow}</div><div><span>{archiveCopy.archive_intro_label}</span><h2>{archiveCopy.archive_intro_title}</h2><p>{archiveCopy.archive_intro_description}</p></div><div class="research-mark">{archiveCopy.archive_intro_counter_prefix} {count}</div></div>}
+ {editorialHtml?.trim() && <div class="shell v5-cms-editorial"><Prose html={editorialHtml} figures={editorialFigures}/></div>}
+ <section class={`archive-body archive-body-${templateSection}`} id="archive-index"><div class="shell">
+  <div class="archive-toolbar"><div class="archive-counter"><strong>{count}</strong><span>{archiveCopy.archive_count_label}</span></div><label class="archive-search-wrap"><span>{archiveCopy.archive_filter_label}</span><input type="search" autocomplete="off" placeholder={archiveCopy.archive_filter_placeholder} data-v5-filter /></label></div>
+  {notice && <div class="patent-notice"><span>{archiveCopy.archive_notice_label}</span><p>{archiveCopy.archive_notice_text}</p></div>}
+  <div class={notice ? "patent-list archive-list" : templateSection==="tutorials"?"tutorial-reading-list archive-list":"archive-list"} data-v5-list>
+   {posts.map((post,i)=><a class="archive-row reveal is-visible" href={post.href} data-v5-title={post.title.toLocaleLowerCase()}><span class="item-index">{String(numberOffset+i+1).padStart(2,"0")}</span><span class="archive-entry"><strong>{post.title}</strong><small>{section} {post.published && <><span class="dotsep">·</span>{post.published.datetime.slice(0,10)}</>}</small></span><span class="item-arrow" aria-hidden="true">↗</span></a>)}
+  </div>
+  {posts.length===0 && <p class="empty-state">{labels.empty}</p>}
+  <p data-v5-empty hidden class="empty-state">{archiveCopy.archive_no_matches}</p>
+
+ </div></section>
+ <section class="archive-end"><div class="shell"><h2>{archiveCopy.archive_cta_title}</h2><a class="button orange" href={localizePath("/contact",locale)}>{archiveCopy.archive_cta_label} ↗</a></div></section>
+</div>
+<script>
+ document.querySelectorAll<HTMLElement>(".v5-archive-page").forEach(root=>{const input=root.querySelector<HTMLInputElement>("[data-v5-filter]");const rows=[...root.querySelectorAll<HTMLElement>("[data-v5-title]")];const empty=root.querySelector<HTMLElement>("[data-v5-empty]");input?.addEventListener("input",()=>{let visible=0;for(const row of rows){const match=(row.dataset.v5Title||"").includes(input.value.trim().toLocaleLowerCase());row.hidden=!match;if(match)visible++;}if(empty)empty.hidden=visible!==0;});});
+</script>
+<style>
+/* Image supplied by EmDash becomes the full-bleed archive hero background. */
+.v5-archive-page .dr-full-bleed-hero{position:relative;isolation:isolate;overflow:hidden}
+.v5-archive-page .dr-hero-background{position:absolute;inset:0;z-index:0;pointer-events:none}
+.v5-archive-page .dr-hero-background :global(picture){display:block;width:100%;height:100%}
+.v5-archive-page .dr-hero-background :global(img){display:block;width:100%;height:100%;object-fit:cover;object-position:75% center}
+.v5-archive-page .dr-has-hero-image::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,#0e0b0af7 0%,#150e0be8 30%,#170f0b8c 50%,#120d0a14 72%,transparent 100%)}
+.v5-archive-page .dr-has-hero-image .archive-hero-inner{display:flex;align-items:center;justify-content:flex-start;position:relative;z-index:2}
+.v5-archive-page .dr-has-hero-image .archive-hero-inner>div:first-child{width:min(100%,520px);min-width:0}
+.v5-archive-page .dr-has-hero-image .archive-meta{flex-wrap:wrap}
+.v5-archive-page .dr-has-hero-image p{color:#eee0d2;text-shadow:0 1px 2px #0009}
+.v5-archive-page .dr-has-hero-image h1{text-shadow:0 2px 14px #0006}
+@media(min-width:951px){.v5-archive-page .archive-hero-patents.dr-has-hero-image{min-height:clamp(540px,39.97vw,793px)}}
+@media(max-width:700px){.v5-archive-page .dr-has-hero-image .archive-hero-inner>div:first-child{width:100%}.v5-archive-page .dr-hero-background :global(picture){display:block;width:100%;height:100%}
+.v5-archive-page .dr-hero-background :global(img){object-position:70% center}.v5-archive-page .dr-has-hero-image::after{background:linear-gradient(90deg,#120e0dec 0%,#120e0dd9 58%,#120e0d88 100%)}}
+
+.v5-archive-page .v5-feature-image{min-width:0;margin:0;align-self:center;background:#18130e;border:1px solid #6b4528;padding:12px;max-height:300px;overflow:hidden}
+.v5-feature-image :global(img){display:block;width:100%;max-height:245px;object-fit:contain}
+.v5-feature-image figcaption{font:10px ui-monospace,monospace;letter-spacing:.09em;color:#dda86c;margin-top:8px}
+.v5-cms-editorial{padding:35px 0}.v5-cms-editorial :global(.prose){max-width:100%}
+.v5-page-nav{padding:28px 0}.v5-archive-page .archive-row[hidden]{display:none!important}
+.v5-archive-page .research-intro{padding-block:70px;display:grid;grid-template-columns:.5fr 1.6fr .4fr;gap:38px;align-items:center}
+.v5-archive-page .research-intro h2{font-size:clamp(34px,4vw,60px);letter-spacing:-.06em;margin:12px 0}
+.v5-archive-page .research-intro p{line-height:1.7;color:#736a60}
+.v5-archive-page .research-vertical-note,.v5-archive-page .research-intro>div>span{font:10px ui-monospace,monospace;letter-spacing:.08em;color:#9c6b39}
+.v5-archive-page .research-mark{font:900 clamp(28px,4vw,60px) Arial;letter-spacing:-.06em;color:#a3774c}
+@media(max-width:700px){.v5-archive-page .research-intro{grid-template-columns:1fr;gap:14px}.v5-archive-page .research-mark{display:none}}
+</style>

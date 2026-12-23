@@ -1,0 +1,24 @@
+import {hash,type Db} from '../shared.ts';
+import type {ServiceEnv} from './v2-service.ts';
+import {rolePermits,type Role} from './v3-rbac.ts';
+const decode=(s:string)=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/').padEnd(Math.ceil(s.length/4)*4,'=')),c=>c.charCodeAt(0));
+const read=(s:string)=>JSON.parse(new TextDecoder().decode(decode(s)));
+export function accessIssuer(env:ServiceEnv){if(typeof env.CF_ACCESS_ISSUER!=='string')return null;const u=new URL(env.CF_ACCESS_ISSUER);if(u.protocol!=='https:'||!/^[-a-z0-9]+\.cloudflareaccess\.com$/.test(u.hostname)||u.username||u.password||u.port||u.pathname!=='/'||u.search||u.hash)throw Error('Invalid Access issuer');return u.origin;}
+/** Verify Cloudflare Access JWT at origin, never trust email headers or unsigned identity. */
+export async function verifyAccess(env:ServiceEnv,token:string,fetcher=fetch){
+ try{const issuer=accessIssuer(env),aud=env.CF_ACCESS_AUD;if(!issuer||typeof aud!=='string'||!aud||token.length>12000)return null;const parts=token.split('.');if(parts.length!==3||parts.some(x=>!/^[\w-]+$/.test(x)))return null;const h=read(parts[0]),p=read(parts[1]),now=Math.floor(Date.now()/1000);
+ if(h.alg!=='RS256'||typeof h.kid!=='string'||h.kid.length>200||p.iss!==issuer||!(Array.isArray(p.aud)?p.aud.includes(aud):p.aud===aud)||typeof p.sub!=='string'||!p.sub||p.sub.length>200||!Number.isFinite(p.exp)||p.exp<=now||!Number.isFinite(p.iat)||p.iat>now+30||(p.nbf!==undefined&&(!Number.isFinite(p.nbf)||p.nbf>now+30)))return null;
+ const r=await fetcher(`${issuer}/cdn-cgi/access/certs`,{redirect:'error',signal:AbortSignal.timeout(5000)});if(!r.ok)return null;const jwks:any=await r.json();const k=Array.isArray(jwks.keys)?jwks.keys.find((k:any)=>k.kid===h.kid&&k.kty==='RSA'&&(!k.alg||k.alg==='RS256')&&(!k.use||k.use==='sig')):null;if(!k)return null;
+ const publicKey=await crypto.subtle.importKey('jwk',k,{name:'RSASSA-PKCS1-v1_5',hash:'SHA-256'},false,['verify']);if(!await crypto.subtle.verify('RSASSA-PKCS1-v1_5',publicKey,decode(parts[2]),new TextEncoder().encode(`${parts[0]}.${parts[1]}`)))return null;
+ return {issuer,subject:p.sub as string};}catch{return null;}
+}
+export type Actor={id:string;role:Role|'root'};
+export async function adminActor(env:ServiceEnv,request:Request,tenant:string,root:boolean):Promise<Actor|null>{
+ const jwt=request.headers.get('cf-access-jwt-assertion');if(jwt){if(request.headers.get("origin")&&request.headers.get("origin")!==new URL(request.url).origin)return null;const identity=await verifyAccess(env,jwt);if(!identity)return null;if(root&&env.PLATFORM_BREAK_GLASS==='1')return {id:`sso:${await hash(JSON.stringify([identity.issuer,identity.subject]))}`,role:'root'};const row=await env.CHATBOT_DB.prepare('SELECT role FROM platform_admin_members WHERE tenant_id=? AND issuer=? AND subject=? AND revoked_at IS NULL').bind(tenant,identity.issuer,identity.subject).first();return row?{id:`sso:${await hash(JSON.stringify([identity.issuer,identity.subject]))}`,role:row.role as Role}:null;}
+ // For installations requiring SSO, disable legacy browser keys, except explicit break-glass root.
+ if(root)return env.CF_ACCESS_REQUIRED==='1'&&env.PLATFORM_BREAK_GLASS!=='1'?null:{id:'root:break-glass',role:'root'};
+ if(env.CF_ACCESS_REQUIRED==='1')return null;const token=request.headers.get('authorization')?.match(/^Bearer ([a-f0-9]{64})$/)?.[1];if(!token)return null;const row=await env.CHATBOT_DB.prepare('SELECT id,role FROM platform_admin_keys WHERE tenant_id=? AND token_hash=? AND revoked_at IS NULL').bind(tenant,await hash(token)).first();return row?{id:`key:${row.id}`,role:row.role as Role}:null;
+}
+export function actorPermits(actor:Actor,op:string){return actor.role==='root'||rolePermits(actor.role,op);}
+export async function auditAdmin(db:Db,tenant:string,actor:string,operation:string,outcome:string){await db.prepare('INSERT INTO platform_admin_audit(id,tenant_id,actor,operation,outcome) VALUES(?,?,?,?,?)').bind(crypto.randomUUID(),tenant,actor,/^[A-Za-z0-9_]{1,60}$/.test(operation)?operation:'unknown',outcome).run();}
+export async function member(env:ServiceEnv,tenant:string,d:any){const issuer=accessIssuer(env);if(!issuer||typeof d.subject!=='string'||!d.subject||d.subject.length>200)throw Error('Invalid SSO subject');if(d.op==='revokeMember'){await env.CHATBOT_DB.prepare('UPDATE platform_admin_members SET revoked_at=CURRENT_TIMESTAMP WHERE tenant_id=? AND issuer=? AND subject=?').bind(tenant,issuer,d.subject).run();}else{if(!['tenant_admin','agent','analyst'].includes(d.role))throw Error('Invalid SSO role');await env.CHATBOT_DB.prepare('INSERT INTO platform_admin_members(tenant_id,issuer,subject,role) VALUES(?,?,?,?) ON CONFLICT(tenant_id,issuer,subject) DO UPDATE SET role=excluded.role,revoked_at=NULL').bind(tenant,issuer,d.subject,d.role).run();}return {ok:true};}

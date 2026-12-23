@@ -1,0 +1,348 @@
+---
+import { resolveSiteLocale } from "@site/config/locale";
+import { approvedUi } from "@site/config/approved-ui-copy";
+import type { HTMLAttributes } from "astro/types";
+import type { ScientificFigureItem } from "@components/content";
+import type { MediaValue, PortableTextBlock } from "emdash";
+import {
+	ContentGallery,
+	ContentHeader,
+	ReadingFrame,
+	type ContentGalleryItem,
+	type TermListItem,
+} from "@components/content";
+import { Breadcrumbs, type BreadcrumbItemData } from "@components/navigation";
+import {
+	ProductCard,
+	type ProductCardDataProps,
+} from "@components/product";
+import {
+	Container,
+	Grid,
+	Section,
+	Stack,
+} from "@structure";
+
+interface Labels {
+	breadcrumbs: string;
+	product: string;
+	type: string;
+	tags: string;
+	viewDetails: string;
+	imageViewer: string;
+	openLargeImage: (title: string) => string;
+	lightboxClose: string;
+	lightboxPrevious: string;
+	lightboxNext: string;
+	inThisProduct: string;
+	tocLabel: string;
+	viewAll: string;
+	galleryTitle: string;
+	discoverMore: string;
+	relatedProducts: string;
+	download: string;
+	author: string;
+	date: string;
+}
+
+interface Props {
+	title: string;
+	excerpt?: string | null;
+	titleEdit?: HTMLAttributes<"h1">;
+	summaryEdit?: HTMLAttributes<"p">;
+	featuredImage?: MediaValue | string | null;
+	featuredImageEdit?: HTMLAttributes<"div">;
+	featuredImageUrl?: string | null;
+	description?: PortableTextBlock[];
+	html?: string | null;
+	figures?: readonly ScientificFigureItem[];
+	descriptionEdit?: HTMLAttributes<"div">;
+	galleryItems?: readonly ContentGalleryItem[];
+	galleryEdit?: HTMLAttributes<"div">;
+	breadcrumbs?: readonly BreadcrumbItemData[];
+	types?: readonly TermListItem[];
+	tags?: readonly TermListItem[];
+	productsIndexHref: string;
+	relatedProducts?: readonly ProductCardDataProps[];
+	labels: Labels;
+	downloadUrl?: string | null;
+	downloadFilename?: string | null;
+	authorName?: string | null;
+	publishedLabel?: string | null;
+}
+
+const {
+	title,
+	titleEdit = {},
+	summaryEdit = {},
+	description = [],
+	html,
+	figures = [],
+	descriptionEdit = {},
+	galleryItems = [],
+	galleryEdit = {},
+	breadcrumbs = [],
+	productsIndexHref,
+	relatedProducts = [],
+	labels,
+	downloadUrl,
+	downloadFilename,
+	authorName,
+	publishedLabel,
+} = Astro.props;
+
+const hasDescription = Boolean(html?.trim()) || (description?.length ?? 0) > 0;
+const t = (english:string) => approvedUi(resolveSiteLocale(Astro.currentLocale), english);
+---
+
+<article class="product-detail">
+	<Section space="md" class="product-detail__banner">
+		<Container width="wide">
+			<p class="product-detail__section-title">{labels.product}</p>
+			<Breadcrumbs label={labels.breadcrumbs} items={breadcrumbs} />
+		</Container>
+	</Section>
+
+	<Section space="md" class="product-detail__hero">
+		<Container width="wide">
+				<Stack gap="md" align="start">
+					<ContentHeader
+						{title}
+						{titleEdit}
+						{summaryEdit}
+					/>
+
+					<div class="detail-meta-row">
+						<div class="detail-byline">
+							{authorName && <p><span>{labels.author}:</span> <strong>{authorName}</strong></p>}
+							{publishedLabel && <p><span>{labels.date}:</span> <strong>{publishedLabel}</strong></p>}
+						</div>
+						{downloadUrl ? (
+							<a class="detail-download" href={downloadUrl} download={downloadFilename || true}>
+								<svg class="detail-download__icon" aria-hidden="true" viewBox="0 0 28 28" width="28" height="28"><path style="fill:none;stroke:currentColor;stroke-width:2" d="M14 2v15M8.5 12l5.5 5.5 5.5-5.5M3 18v7h22v-7" /></svg><span>{labels.download}</span>
+							</a>
+						) : (
+							<button class="detail-download detail-download--disabled" type="button" disabled aria-disabled="true">
+								<svg class="detail-download__icon" aria-hidden="true" viewBox="0 0 28 28" width="28" height="28"><path style="fill:none;stroke:currentColor;stroke-width:2" d="M14 2v15M8.5 12l5.5 5.5 5.5-5.5M3 18v7h22v-7" /></svg><span>{labels.download}</span>
+							</button>
+						)}
+					</div>
+				</Stack>
+		</Container>
+	</Section>
+
+	{
+		hasDescription && (
+			<Section space="lg" id="product-content" class="product-detail__reading">
+				<Container width="wide">
+					<ReadingFrame
+          scientificLabels={{features:t("Main features"),resources:t("Resources"),resource:t("Resource")}}
+						id="product-description"
+						html={html}
+						content={description}
+						figures={figures}
+						contentEdit={descriptionEdit}
+						tocTitle={labels.inThisProduct}
+						tocLabel={labels.tocLabel}
+						backHref={productsIndexHref}
+						backLabel={labels.viewAll}
+						fullWidth
+					/>
+				</Container>
+			</Section>
+		)
+	}
+
+	{
+		galleryItems.length > 0 && (
+			<Section space="lg" class="product-detail__gallery">
+				<Container width="wide">
+					<div {...galleryEdit}>
+						<ContentGallery
+							items={[...galleryItems]}
+							layout="masonry"
+							columns={3}
+							gap="sm"
+							title={labels.galleryTitle}
+						/>
+					</div>
+				</Container>
+			</Section>
+		)
+	}
+</article>
+
+{
+	relatedProducts.length > 0 && (
+		<Section space="lg" class="related-products">
+			<Container width="wide">
+				<Stack gap="md">
+					<header class="related-heading">
+						<p class="eyebrow">{labels.discoverMore}</p>
+						<h2>{labels.relatedProducts}</h2>
+					</header>
+
+					<Grid columns={3} gap="md" class="archive-grid">
+						{relatedProducts.map((relatedProduct) => (
+							<ProductCard
+								{...relatedProduct}
+								headingLevel={3}
+								metaSections={["types"]}
+								metaShowLabels={false}
+								typesLabel={labels.type}
+								tagsLabel={labels.tags}
+							/>
+						))}
+					</Grid>
+				</Stack>
+			</Container>
+		</Section>
+	)
+}
+
+<style>
+	.product-detail {
+		background: #111113;
+		color: #f3f1ee;
+		border-bottom: 1px solid var(--color-border);
+	}
+
+	.product-detail__hero {
+		min-height: 0;
+		padding-block: 20px;
+		background: #111113;
+		border-bottom: 1px solid #292b2e;
+	}
+	.product-detail__banner {
+		position: relative;
+		overflow: hidden;
+		min-height: clamp(14rem, 19vw, 16.5rem);
+		display: flex;
+		align-items: center;
+		background-color: #1d1f21;
+		background-image:
+			radial-gradient(circle at 70% 48%, transparent 0 5px, #3b3d3f 6px 7px, transparent 8px),
+			linear-gradient(60deg, transparent 49.5%, rgba(95,98,101,.32) 50%, transparent 50.5%),
+			linear-gradient(-60deg, transparent 49.5%, rgba(95,98,101,.24) 50%, transparent 50.5%);
+		background-size: 100% 100%, 19rem 15rem, 19rem 15rem;
+		background-position: center, right -2rem top -2rem, right 8rem top 1rem;
+		border-top: 1px solid #333538;
+		border-bottom: 1px solid #292b2e;
+	}
+	.product-detail__section-title {
+		margin: 0 0 clamp(1.2rem, 2vw, 1.8rem);
+		color: #f8a748;
+		font-size: clamp(3rem, 5.2vw, 4.6rem);
+		line-height: 1;
+		letter-spacing: -.035em;
+	}
+	.product-detail__banner :global(.breadcrumbs) {
+		--breadcrumbs-font-size: clamp(.95rem, 1.15vw, 1.1rem);
+		--breadcrumbs-color: #fff;
+		--breadcrumbs-current-color: #f8a748;
+		--breadcrumbs-separator-color: #b8b9bb;
+	}
+	.product-detail__banner :global(.breadcrumbs__item:not(:first-child)::before) { content: "○→"; }
+
+	.product-detail__hero :global(.content-header) {
+		--content-header-title-size: clamp(2.1rem, 3.55vw, 3.85rem);
+		--content-header-summary-size: var(--font-size-lg);
+	}
+	.product-detail__hero :global(.content-header__title) { color: #fff; }
+	.product-detail__hero :global(.content-header__summary) { color: #d8d5d0; }
+	.product-detail__hero :global(.product-meta) { color: #8e8b90; }
+	.product-detail__hero :global(.product-meta a),
+	.product-detail__hero :global(.term-list a) { color: #f8a748; }
+
+	.product-detail__media {
+		width: 100%;
+		max-width: 33rem;
+		aspect-ratio: 4 / 3;
+		overflow: hidden;
+		background: #fff;
+		display: grid;
+		place-items: center;
+	}
+
+	.product-detail__media :global(.lightbox),
+	.product-detail__media-link,
+	.product-detail__media-placeholder {
+		width: 100%;
+		height: 100%;
+	}
+
+	.product-detail__media-link {display: block}
+
+	.product-detail__media :global(img) {
+		display: block;
+		width: 100%;
+		height: 100%;
+		max-height: 25rem;
+		object-fit: contain;
+		background: #fff;
+	}
+
+	.product-detail__media-placeholder {
+		background: linear-gradient(
+			135deg,
+			var(--color-surface),
+			var(--color-bg-subtle)
+		);
+	}
+
+	.product-detail__reading { padding-top: clamp(.75rem, 1.5vw, 1.5rem); background: #111113; }
+
+	.detail-meta-row { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 2rem; }
+	.detail-byline { display: flex; flex-wrap: wrap; gap: clamp(2.5rem, 7vw, 5rem); font-size: clamp(1rem, 1.2vw, 1.125rem); }
+	.detail-byline p { margin: 0; color: #8e9198; }
+	.detail-byline strong { color: #f8a748; font-weight: 400; }
+	.detail-download {
+		display: inline-flex;
+		min-height: 2.75rem;
+		align-items: center;
+		justify-content: center;
+		gap: .65rem;
+		padding: .7rem 1rem;
+		border: 0;
+		background: transparent;
+		color: #e85e5b;
+		font: inherit;
+		font-weight: 700;
+		text-decoration: none;
+		white-space: nowrap;
+		flex: 0 0 auto;
+		min-width: max-content;
+		cursor: pointer;
+	}
+	.detail-download:hover { background: rgba(232,94,91,.1); color: #ff7773; }
+	.detail-download:focus-visible { outline: 3px solid #e85e5b; outline-offset: 3px; }
+	.detail-download--disabled { opacity: 1; cursor: default; }
+	.detail-download--disabled:hover { background: transparent; color: #e85e5b; }
+	.detail-download__icon { display: block; width: 1.75rem; height: 1.75rem; flex: 0 0 1.75rem; overflow: visible; }
+	@media (max-width: 680px) {
+		.detail-meta-row { align-items: flex-start; flex-direction: column; gap: 1.1rem; }
+		.detail-byline { gap: 1rem 2rem; }
+	}
+
+	.product-detail__gallery {
+		background: var(--color-bg-subtle);
+		border-top: 1px solid var(--color-border);
+	}
+
+	.product-detail__gallery :global(.content-gallery__title) {
+		font-size: clamp(1.9rem, 2.8vw, 2.7rem);
+	}
+
+	.product-detail__gallery :global(.content-gallery__item) {
+		border-radius: 0;
+	}
+
+	.related-heading h2 {
+		margin: var(--spacing-2) 0 0;
+		font-size: clamp(1.9rem, 2.8vw, 2.7rem);
+	}
+	@media(max-width:900px){
+		.product-detail__hero :global(.split__grid){grid-template-columns:minmax(0,1fr)}
+		.product-detail__media{max-width:100%;aspect-ratio:4/3}
+	}
+</style>

@@ -1,0 +1,170 @@
+---
+import { legacyHref } from "@site/config/legacy-permalinks";
+import { decodeSlug, getEmDashEntry, getSeoMeta } from "emdash";
+import Base from "@layouts/Base.astro";
+import { resolveMediaUrl } from "@components/media";
+import { toProductCardProps } from "@components/product";
+import { loadListing } from "@queries/listing";
+import { loadSiteIdentity } from "@queries/site-identity";
+import ProductDetail from "@site/compositions/ProductDetail.astro";
+import { resolveSiteLocale, DEFAULT_SITE_LOCALE } from "@site/config/locale";
+import { getSiteMessages } from "@site/config/messages";
+import {
+	collectionIndexHref,
+	entryHref,
+	homeHref,
+	toTermLinks,
+} from "@site/config/url-policy";
+
+const locale = resolveSiteLocale(Astro.currentLocale);
+const messages = getSiteMessages(locale);
+const slug = decodeSlug(Astro.params.slug);
+
+if (!slug) return new Response(null, { status: 404 });
+
+const {
+	entry: product,
+	error: productError,
+	cacheHint,
+	fallbackLocale,
+} = await getEmDashEntry("products", slug, { locale });
+
+if (productError) {
+	console.error(`[product:${locale}:${slug}] Failed to load product:`, productError);
+	return new Response("Unable to load product", { status: 500 });
+}
+
+if (!product || fallbackLocale) return new Response(null, { status: 404 });
+if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
+
+const identityResult = await loadSiteIdentity();
+if (Astro.cache?.enabled) Astro.cache.set(identityResult.cacheHint);
+const { siteTitle } = identityResult.identity;
+
+const featuredImageUrl = resolveMediaUrl(
+	product.data.featured_image,
+	Astro.url.origin,
+);
+const downloadFile = (product.data as unknown as { download_file?: unknown }).download_file;
+const downloadUrl = resolveMediaUrl(downloadFile);
+const downloadFilename =
+	downloadFile && typeof downloadFile === "object" &&
+	typeof (downloadFile as { filename?: unknown }).filename === "string"
+		? (downloadFile as { filename: string }).filename
+		: undefined;
+const originalAuthor = (product.data as unknown as { author_original?: unknown }).author_original;
+const authorName = originalAuthor === "admin"
+	? "Dr. Senad Bulja"
+	: typeof originalAuthor === "string" ? originalAuthor : "Dr. Senad Bulja";
+const publishedLabel = product.data.publishedAt
+	? new Intl.DateTimeFormat("en-GB", { day: "2-digit", month: "2-digit", year: "numeric" }).format(product.data.publishedAt)
+	: undefined;
+
+const seo = getSeoMeta(product, {
+	siteTitle,
+	 siteUrl: (locale === DEFAULT_SITE_LOCALE ? legacyHref("products", slug) : undefined) ? "https://drbulja.com" : Astro.url.origin,
+	path: ((locale === DEFAULT_SITE_LOCALE ? legacyHref("products", slug) : undefined) ?? Astro.url.pathname).replace(/\/$/, ""),
+	defaultOgImage: featuredImageUrl,
+});
+
+const typeLinks = toTermLinks("type", product.data.terms?.type ?? [], locale);
+const tagLinks = toTermLinks("tag", product.data.terms?.tag ?? [], locale);
+const productHref = entryHref("products", product, locale);
+const productsIndexHref = collectionIndexHref("products", locale);
+// The supplied Product model has no gallery or description fields.
+const relatedListing = await loadListing("products", {
+	locale,
+	orderBy: { created_at: "asc" },
+	limit: 4,
+	includeTerms: ["type", "tag"],
+});
+
+if (relatedListing.error) {
+	console.error(
+		`[product:${locale}:${slug}] Failed to load related products:`,
+		relatedListing.error,
+	);
+} else if (Astro.cache?.enabled) {
+	Astro.cache.set(relatedListing.cacheHint);
+}
+
+const relatedProducts = relatedListing.error
+	? []
+	: relatedListing.entries
+			.filter((candidate) => candidate.id !== product.id)
+			.slice(0, 3)
+			.map((relatedProduct) =>
+				toProductCardProps(relatedProduct, {
+					href: entryHref("products", relatedProduct, locale),
+					types: toTermLinks(
+						"type",
+						relatedListing.getTerms("type", relatedProduct.data.id),
+						locale,
+					),
+					tags: toTermLinks(
+						"tag",
+						relatedListing.getTerms("tag", relatedProduct.data.id),
+						locale,
+					),
+				}),
+			);
+
+const breadcrumbs = [
+	{ label: messages.shell.home, href: homeHref(locale) },
+	{ label: messages.products.title, href: productsIndexHref },
+	{ label: product.data.title, href: productHref },
+];
+---
+
+<Base
+	title={seo.title}
+	pageTitle={seo.ogTitle}
+	description={seo.description}
+	image={seo.ogImage}
+	canonical={seo.canonical}
+	robots={seo.robots}
+	content={{ collection: "products", id: product.data.id, slug: product.id }}
+>
+	<ProductDetail
+		title={product.data.title}
+		excerpt={product.data.excerpt}
+		titleEdit={product.edit.title}
+		summaryEdit={product.edit.excerpt}
+		featuredImage={product.data.featured_image}
+		featuredImageEdit={product.edit.featured_image}
+		{featuredImageUrl}
+		description={(product.data as unknown as {content?:import("emdash").PortableTextBlock[]}).content ?? []}
+		html={locale === DEFAULT_SITE_LOCALE ? (product.data as unknown as {content_html?:string}).content_html : undefined}
+		figures={(product.data as unknown as {scientific_figures?: {key:string;image:unknown}[]}).scientific_figures ?? []}
+		{downloadUrl}
+		{downloadFilename}
+		{authorName}
+		{publishedLabel}
+		{breadcrumbs}
+		types={typeLinks}
+		tags={tagLinks}
+		{productsIndexHref}
+		{relatedProducts}
+		labels={{
+			breadcrumbs: messages.products.breadcrumbs,
+			product: messages.products.title,
+			type: messages.products.type,
+			tags: messages.products.tags,
+			viewDetails: messages.products.viewDetails,
+			imageViewer: messages.products.imageViewer,
+			openLargeImage: messages.products.openLargeImage,
+			lightboxClose: messages.products.lightboxClose,
+			lightboxPrevious: messages.products.lightboxPrevious,
+			lightboxNext: messages.products.lightboxNext,
+			inThisProduct: messages.products.inThisProduct,
+			tocLabel: messages.products.tocLabel,
+			viewAll: messages.products.viewAll,
+			galleryTitle: messages.products.galleryTitle,
+			discoverMore: messages.products.discoverMore,
+			relatedProducts: messages.products.relatedProducts,
+			download: messages.products.download,
+			author: messages.posts.author,
+			date: messages.posts.published,
+		}}
+	/>
+</Base>

@@ -1,0 +1,240 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { TermList, type TermListItem } from "@components/content";
+import { Avatar } from "@components/media";
+import type {
+	PostMetaAuthor,
+	PostMetaField,
+	PostMetaVariant,
+	PostPublishedValue,
+} from "./post-meta";
+
+interface Props extends HTMLAttributes<"dl"> {
+	/** Ordered subset of Post metadata to render. Placement remains caller-owned. */
+	fields?: readonly PostMetaField[];
+	authors?: readonly PostMetaAuthor[];
+	published?: PostPublishedValue;
+	readingTime?: number;
+	categories?: readonly TermListItem[];
+	tags?: readonly TermListItem[];
+	variant?: PostMetaVariant;
+	/** Keeps <dt> semantics while allowing compact visual presentation. */
+	showLabels?: boolean;
+	termVariant?: "plain" | "chip";
+	authorLabel?: string;
+	publishedLabel?: string;
+	readingTimeLabel?: string;
+	readingTimeUnit?: string;
+	categoryLabel?: string;
+	tagsLabel?: string;
+}
+
+const {
+	fields = ["authors", "published", "readingTime", "categories", "tags"],
+	authors = [],
+	published,
+	readingTime,
+	categories = [],
+	tags = [],
+	variant = "default",
+	showLabels = true,
+	termVariant = "plain",
+	authorLabel = authors.length === 1 ? "Author" : "Authors",
+	publishedLabel = "Published",
+	readingTimeLabel = "Reading time",
+	readingTimeUnit = "min",
+	categoryLabel = "Category",
+	tagsLabel = "Tags",
+	class: className,
+	...rest
+} = Astro.props;
+
+const orderedFields = [...new Set(fields)];
+const hasVisibleFields = orderedFields.some((field) => {
+	if (field === "authors") return authors.length > 0;
+	if (field === "published") return Boolean(published);
+	if (field === "readingTime") return readingTime !== undefined;
+	if (field === "categories") return categories.length > 0;
+	if (field === "tags") return tags.length > 0;
+	return false;
+});
+---
+
+{
+	hasVisibleFields && (
+		<dl
+			class:list={["post-meta", className]}
+			data-variant={variant}
+			data-show-labels={showLabels ? "true" : "false"}
+			{...rest}
+		>
+			{orderedFields.map((field) => {
+				if (field === "authors" && authors.length > 0) {
+					return (
+						<div class="post-meta__item" data-field="authors">
+							<dt>{authorLabel}</dt>
+							<dd class="post-meta__bylines">
+								{authors.map((author) => (
+									<span class="post-meta__byline">
+										{author.avatarMediaId && (
+											<Avatar
+												mediaId={author.avatarMediaId}
+												alt=""
+												class="post-meta__avatar"
+											/>
+										)}
+										<span>
+											{author.displayName}
+											{author.roleLabel && <small>{author.roleLabel}</small>}
+										</span>
+									</span>
+								))}
+							</dd>
+						</div>
+					);
+				}
+
+				if (field === "published" && published) {
+					return (
+						<div class="post-meta__item" data-field="published">
+							<dt>{publishedLabel}</dt>
+							<dd><time datetime={published.datetime}>{published.label}</time></dd>
+						</div>
+					);
+				}
+
+				if (field === "readingTime" && readingTime !== undefined) {
+					return (
+						<div class="post-meta__item" data-field="reading-time">
+							<dt>{readingTimeLabel}</dt>
+							<dd>{readingTime} {readingTimeUnit}</dd>
+						</div>
+					);
+				}
+
+				if (field === "categories" && categories.length > 0) {
+					return (
+						<div class="post-meta__item" data-field="categories">
+							<dt>{categoryLabel}</dt>
+							<dd><TermList items={categories} variant={termVariant} /></dd>
+						</div>
+					);
+				}
+
+				if (field === "tags" && tags.length > 0) {
+					return (
+						<div class="post-meta__item" data-field="tags">
+							<dt>{tagsLabel}</dt>
+							<dd><TermList items={tags} variant={termVariant} /></dd>
+						</div>
+					);
+				}
+
+				return null;
+			})}
+		</dl>
+	)
+}
+
+<style>
+	.post-meta {
+		margin: 0;
+		color: var(--color-text-secondary);
+		font-size: var(--font-size-sm);
+	}
+
+	.post-meta__item + .post-meta__item {
+		margin-top: var(--spacing-4);
+	}
+
+	.post-meta dt {
+		margin-bottom: var(--spacing-2);
+		color: var(--color-muted);
+		font-size: var(--font-size-xs);
+		font-weight: 500;
+		letter-spacing: var(--tracking-wide);
+		text-transform: uppercase;
+	}
+
+	.post-meta dd {
+		margin: 0;
+	}
+
+	.post-meta__bylines {
+		display: flex;
+		flex-direction: column;
+		gap: var(--spacing-2);
+	}
+
+	.post-meta__byline {
+		display: flex;
+		align-items: center;
+		gap: var(--spacing-2);
+	}
+
+	.post-meta__byline small {
+		display: block;
+		color: var(--color-muted);
+	}
+
+	.post-meta__avatar {
+		width: var(--avatar-size-sm);
+		height: var(--avatar-size-sm);
+		border-radius: 50%;
+		object-fit: cover;
+	}
+
+	.post-meta[data-variant="compact"] {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: var(--spacing-2) var(--spacing-3);
+	}
+
+	.post-meta[data-variant="compact"] .post-meta__item {
+		display: inline-flex;
+		align-items: center;
+		gap: var(--spacing-1);
+		min-width: 0;
+	}
+
+	.post-meta[data-variant="compact"] .post-meta__item + .post-meta__item {
+		margin-top: 0;
+	}
+
+	.post-meta[data-variant="compact"] dt {
+		margin: 0;
+	}
+
+	.post-meta[data-variant="compact"] .post-meta__bylines {
+		flex-flow: row wrap;
+		align-items: center;
+		gap: var(--spacing-1) var(--spacing-2);
+	}
+
+	.post-meta[data-variant="compact"] .post-meta__byline {
+		gap: var(--spacing-1);
+	}
+
+	.post-meta[data-variant="compact"] .post-meta__byline small {
+		display: inline;
+		margin-inline-start: var(--spacing-1);
+	}
+
+	.post-meta[data-variant="compact"] .post-meta__avatar {
+		width: var(--avatar-size-xs);
+		height: var(--avatar-size-xs);
+	}
+
+	.post-meta[data-show-labels="false"] dt {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		padding: 0;
+		margin: -1px;
+		overflow: hidden;
+		clip: rect(0, 0, 0, 0);
+		white-space: nowrap;
+		border: 0;
+	}
+</style>

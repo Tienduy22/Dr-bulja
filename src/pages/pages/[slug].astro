@@ -1,0 +1,83 @@
+---
+import { legacyHref } from "@site/config/legacy-permalinks";
+import { decodeSlug, getEmDashEntry, getSeoMeta } from "emdash";
+import Base from "@layouts/Base.astro";
+import { resolveMediaUrl } from "@components/media";
+import { loadSiteIdentity } from "@queries/site-identity";
+import PageDetail from "@site/compositions/PageDetail.astro";
+import { resolveSiteLocale, DEFAULT_SITE_LOCALE } from "@site/config/locale";
+import { getSiteMessages } from "@site/config/messages";
+import { entryHref, homeHref, localizePath } from "@site/config/url-policy";
+
+const locale = resolveSiteLocale(Astro.currentLocale);
+const messages = getSiteMessages(locale);
+const slug = decodeSlug(Astro.params.slug);
+
+if (!slug) return new Response(null, { status: 404 });
+if (["home","about","contact","researches","patents","products","workshops","tutorials","solutions","services"].includes(slug)) {
+  const target = slug === "home" ? "/" : `/${slug}/`;
+  return Astro.redirect(localizePath(target, locale), 308);
+}
+
+const {
+	entry: page,
+	error: pageError,
+	cacheHint,
+	fallbackLocale,
+} = await getEmDashEntry("pages", slug, { locale });
+
+if (pageError) {
+	console.error(`[page:${locale}:${slug}] Failed to load page:`, pageError);
+	return new Response("Unable to load page", { status: 500 });
+}
+
+if (!page || fallbackLocale) return new Response(null, { status: 404 });
+if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
+
+const identityResult = await loadSiteIdentity();
+if (Astro.cache?.enabled) Astro.cache.set(identityResult.cacheHint);
+const { siteTitle } = identityResult.identity;
+
+const featuredImageUrl = resolveMediaUrl(
+	page.data.featured_image,
+	Astro.url.origin,
+);
+
+const seo = getSeoMeta(page, {
+	siteTitle,
+	 siteUrl: (locale === DEFAULT_SITE_LOCALE ? legacyHref("pages", slug) : undefined) ? "https://drbulja.com" : Astro.url.origin,
+	path: ((locale === DEFAULT_SITE_LOCALE ? legacyHref("pages", slug) : undefined) ?? Astro.url.pathname).replace(/\/$/, ""),
+	defaultOgImage: featuredImageUrl,
+});
+
+const pageHref = entryHref("pages", page, locale);
+const breadcrumbs = [
+	{ label: messages.shell.home, href: homeHref(locale) },
+	{ label: page.data.title, href: pageHref },
+];
+// The supplied Page model has content_html and no template/layout/block fields.
+---
+
+<Base
+	title={seo.title}
+	pageTitle={seo.ogTitle}
+	description={seo.description}
+	image={seo.ogImage}
+	canonical={seo.canonical}
+	robots={seo.robots}
+	content={{ collection: "pages", id: page.data.id, slug: page.id }}
+>
+	<PageDetail
+		title={page.data.title}
+		excerpt={page.data.excerpt}
+		titleEdit={page.edit.title}
+		summaryEdit={page.edit.excerpt}
+		featuredImage={page.data.featured_image}
+		featuredImageEdit={page.edit.featured_image}
+		content={(page.data as unknown as {content?:import("emdash").PortableTextBlock[]}).content ?? []}
+		html={locale === DEFAULT_SITE_LOCALE ? (page.data as unknown as {content_html?:string}).content_html : undefined}
+		figures={(page.data as unknown as {scientific_figures?: {key:string;image:unknown}[]}).scientific_figures ?? []}
+		{breadcrumbs}
+		labels={messages.pages}
+	/>
+</Base>

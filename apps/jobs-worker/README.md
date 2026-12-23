@@ -1,0 +1,1 @@
+Queue consumer and scheduled worker; processes consented inbound events, indexes local knowledge, delivers text replies, dispatches CRM events and expires stored data. Generate configuration from root script. Ambiguous provider delivery is marked uncertain, not retried automatically.

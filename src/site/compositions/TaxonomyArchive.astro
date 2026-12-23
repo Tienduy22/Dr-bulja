@@ -1,0 +1,277 @@
+---
+import {
+	PostCard,
+	type PostCardDataProps,
+	type PostMetaField,
+} from "@components/post";
+import { ProductCard, type ProductCardDataProps } from "@components/product";
+import { TaxonomyHeader } from "@components/taxonomy";
+import { Container, Grid, Scroller, Section, Stack } from "@structure";
+
+type TaxonomyKind = "category" | "tag" | "type";
+
+interface NavigationLink {
+	label: string;
+	href: string;
+	current?: boolean;
+}
+
+interface TaxonomyNavigation {
+	ariaLabel: string;
+	allHref: string;
+	allLabel?: string;
+	links: readonly NavigationLink[];
+}
+
+interface PostSection {
+	kind: "posts";
+	items: readonly PostCardDataProps[];
+}
+
+interface ProductSection {
+	kind: "products";
+	items: readonly ProductCardDataProps[];
+}
+
+type TaxonomySection = PostSection | ProductSection;
+
+interface TaxonomyHeaderLabels {
+	kind: string;
+	itemSingular: string;
+	itemPlural: string;
+}
+
+interface Labels {
+	all: string;
+	posts: string;
+	products: string;
+	firstPage: string;
+	nextPage: string;
+	category: TaxonomyHeaderLabels;
+	tag: TaxonomyHeaderLabels;
+	type: TaxonomyHeaderLabels;
+}
+
+interface PostLabels {
+	author: string;
+	published: string;
+	readingTime: string;
+	readingTimeUnit: string;
+	category: string;
+	tags: string;
+}
+
+interface ProductLabels {
+	type: string;
+	tags: string;
+}
+
+interface Props {
+	taxonomy: TaxonomyKind;
+	label: string;
+	sections?: readonly TaxonomySection[];
+	navigation?: TaxonomyNavigation;
+	emptyMessage: string;
+	labels: Labels;
+	postLabels: PostLabels;
+	productLabels: ProductLabels;
+}
+
+const {
+	taxonomy,
+	label,
+	sections = [],
+	navigation,
+	emptyMessage,
+	labels,
+	postLabels,
+	productLabels,
+} = Astro.props;
+
+const visibleSections = sections.filter(section => section.items.length > 0);
+const itemCount = visibleSections.reduce((total, section) => total + section.items.length, 0);
+
+const header = labels[taxonomy];
+const showSectionTitles = taxonomy === "tag";
+const postMetaFields: readonly PostMetaField[] =
+	taxonomy === "category"
+		? ["published", "readingTime", "tags"]
+		: ["published", "readingTime", "categories"];
+---
+
+<Section space="md" class:list={["taxonomy-archive", { "taxonomy-archive--tag": taxonomy === "tag" }]}>
+	<Container width="wide">
+		<TaxonomyHeader
+			kind={header.kind}
+			{label}
+			compact={taxonomy === "tag"}
+			count={itemCount}
+			itemLabelSingular={header.itemSingular}
+			itemLabelPlural={header.itemPlural}
+		/>
+	</Container>
+</Section>
+
+{
+	navigation && (
+		<nav class="archive-filter-bar" aria-label={navigation.ariaLabel}>
+			<Container width="wide">
+				<Scroller gap="none" class="archive-filter-scroller">
+					<a class="archive-filter-link" href={navigation.allHref}>
+						{navigation.allLabel ?? labels.all}
+					</a>
+					{navigation.links.map((link) => (
+						<a
+							class="archive-filter-link"
+							href={link.href}
+							aria-current={link.current ? "page" : undefined}
+						>
+							{link.label}
+						</a>
+					))}
+				</Scroller>
+			</Container>
+		</nav>
+	)
+}
+
+<Section space="lg" class:list={["taxonomy-results", { "taxonomy-results--tag": taxonomy === "tag" }]}>
+	<Container width="wide">
+		{
+			visibleSections.length === 0 ? (
+				<p class="archive-empty">{emptyMessage}</p>
+			) : (
+				<Stack gap="lg">
+					{visibleSections.map((section) => (
+						<div class:list={["taxonomy-group", { "tag-group": showSectionTitles }]}>
+							<Stack gap={showSectionTitles ? "md" : "none"}>
+								{showSectionTitles && (
+									<h2 class="tag-group__title">
+										{section.kind === "posts" ? labels.posts : labels.products}
+									</h2>
+								)}
+
+								{section.kind === "posts" ? (
+									taxonomy === "tag" ? (
+										<nav aria-label={labels.posts} class="tag-posts-navigation">
+											<ul class="tag-posts-list">
+												{section.items.map((post) => (
+													<li class="tag-posts-item">
+														<a href={post.href} class="tag-posts-link">
+															<span class="tag-posts-title">{post.title}</span>
+															<span class="tag-posts-arrow" aria-hidden="true">↗</span>
+														</a>
+													</li>
+												))}
+											</ul>
+										</nav>
+									) : (
+									<Grid columns={3} gap="none" class="archive-grid">
+										{section.items.map((post) => (
+											<PostCard
+												{...post}
+												headingLevel={showSectionTitles ? 3 : 2}
+												metaFields={postMetaFields}
+												metaShowLabels={false}
+												authorLabel={postLabels.author}
+												publishedLabel={postLabels.published}
+												readingTimeLabel={postLabels.readingTime}
+												readingTimeSuffix={postLabels.readingTimeUnit}
+												categoryLabel={postLabels.category}
+												tagsLabel={postLabels.tags}
+											/>
+										))}
+									</Grid>
+									)
+								) : (
+									<Grid columns={3} gap="none" class="archive-grid">
+										{section.items.map((product) => (
+											<ProductCard
+												{...product}
+												headingLevel={showSectionTitles ? 3 : 2}
+												metaSections={["types"]}
+												metaShowLabels={false}
+												typesLabel={productLabels.type}
+												tagsLabel={productLabels.tags}
+											/>
+										))}
+									</Grid>
+								)}
+							</Stack>
+						</div>
+					))}
+				</Stack>
+			)
+		}
+	</Container>
+</Section>
+
+<style>
+	.tag-group__title {
+		margin: 0;
+		font-size: calc(var(--font-size-base) * 1.2);
+		font-weight: 400;
+		line-height: 1.5;
+		letter-spacing: normal;
+	}
+
+	.tag-group + .tag-group {
+		padding-top: var(--spacing-8);
+		border-top: 1px solid var(--color-border);
+	}
+
+	.archive-pagination {
+		display: flex;
+		justify-content: space-between;
+		gap: var(--spacing-4);
+		padding-top: var(--spacing-6);
+		border-top: 1px solid var(--color-border);
+	}
+
+	.archive-pagination a {
+		color: var(--color-text);
+		font-weight: 600;
+		text-decoration: none;
+	}
+
+	.archive-pagination a:hover {
+		color: var(--color-brand);
+	}
+</style>
+
+<style>
+  /* Text-only post rows on tag pages; other taxonomy sections remain cards. */
+  :global(.tag-posts-navigation) { width: 100%; }
+  :global(.tag-posts-list) { list-style: none; margin: 0; padding: 0; }
+  :global(.tag-posts-item) {
+    margin: 0;
+    padding: 0;
+    border-bottom: 1px solid #e6d9cc;
+  }
+  :global(.tag-posts-link) {
+    display: flex;
+    align-items: baseline;
+    justify-content: flex-start;
+    gap: .4rem;
+    width: 100%;
+    min-height: 3.45rem;
+    padding: 1rem 0;
+    color: #171412;
+    font-size: clamp(1rem, 1.2vw, 1.125rem);
+    line-height: 1.45;
+    font-weight: 400;
+    text-decoration: none;
+    transition: color 180ms ease, padding-left 180ms ease;
+  }
+  :global(.tag-posts-title) { min-width: 0; overflow-wrap: anywhere; }
+  :global(.tag-posts-arrow) { flex: none; font-size: .85em; line-height: 1; }
+  :global(.tag-posts-link:hover),
+  :global(.tag-posts-link:focus-visible) {
+    color: #c47700;
+    padding-left: .35rem;
+  }
+  :global(.tag-posts-link:focus-visible) { outline: 2px solid #c47700; outline-offset: 3px; }
+  @media (prefers-reduced-motion: reduce) {
+    :global(.tag-posts-link) { transition: none; }
+  }
+</style>

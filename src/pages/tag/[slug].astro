@@ -1,0 +1,115 @@
+---
+import { decodeSlug } from "emdash";
+import Base from "@layouts/Base.astro";
+import { toPostCardProps } from "@components/post";
+import { toProductCardProps } from "@components/product";
+import { loadCompleteListing } from "@queries/listing";
+import { loadTerm } from "@queries/term";
+import TaxonomyArchive from "@site/compositions/TaxonomyArchive.astro";
+import { createDateFormatter, resolveSiteLocale } from "@site/config/locale";
+import { getSiteMessages } from "@site/config/messages";
+import { entryHref, toTermLinks } from "@site/config/url-policy";
+
+const locale = resolveSiteLocale(Astro.currentLocale);
+const messages = getSiteMessages(locale);
+const formatDate = createDateFormatter(locale);
+const slug = decodeSlug(Astro.params.slug);
+
+if (!slug) return new Response(null, { status: 404 });
+
+const {
+	term,
+	error: termError,
+	cacheHint: termCacheHint,
+} = await loadTerm("tag", slug, { locale });
+
+if (termError) {
+	console.error(`[tag:${locale}:${slug}] Failed to load term:`, termError);
+	return new Response("Unable to load tag", { status: 500 });
+}
+
+if (!term) return new Response(null, { status: 404 });
+
+const [postListing, productListing] = await Promise.all([
+	loadCompleteListing("posts", {
+		locale,
+		where: { tag: term.slug },
+		orderBy: { published_at: "desc" },
+		includeTerms: ["category", "tag"],
+	}),
+	loadCompleteListing("products", {
+		locale,
+		where: { tag: term.slug },
+		orderBy: { created_at: "asc" },
+		includeTerms: ["type", "tag"],
+	}),
+]);
+
+if (postListing.error || productListing.error) {
+	console.error(`[tag:${locale}:${term.slug}] Failed to load tagged content:`, {
+		posts: postListing.error,
+		products: productListing.error,
+	});
+	return new Response("Unable to load tagged content", { status: 500 });
+}
+
+if (Astro.cache?.enabled) {
+	Astro.cache.set(termCacheHint);
+	Astro.cache.set(postListing.cacheHint);
+	Astro.cache.set(productListing.cacheHint);
+}
+
+const postCards = postListing.entries.map((post) =>
+	toPostCardProps(post, {
+		href: entryHref("posts", post, locale),
+		categories: toTermLinks(
+			"category",
+			postListing.getTerms("category", post.data.id),
+			locale,
+		),
+		tags: toTermLinks(
+			"tag",
+			postListing.getTerms("tag", post.data.id),
+			locale,
+		),
+		formatDate,
+	}),
+);
+
+const productCards = productListing.entries.map((product) =>
+	toProductCardProps(product, {
+		href: entryHref("products", product, locale),
+		types: toTermLinks(
+			"type",
+			productListing.getTerms("type", product.data.id),
+			locale,
+		),
+		tags: toTermLinks(
+			"tag",
+			productListing.getTerms("tag", product.data.id),
+			locale,
+		),
+	}),
+);
+
+const sections = [
+ { kind: "posts" as const, items: postCards },
+ { kind: "products" as const, items: productCards },
+];
+
+---
+
+<Base
+	title={messages.taxonomy.tag.title(term.label)}
+	description={messages.taxonomy.tag.description(term.label)}
+>
+	<TaxonomyArchive
+		taxonomy="tag"
+		label={term.label}
+		{sections}
+		emptyMessage={messages.taxonomy.tag.empty}
+		labels={messages.taxonomy}
+		postLabels={messages.posts}
+		productLabels={messages.products}
+	/>
+</Base>

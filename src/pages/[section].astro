@@ -1,0 +1,102 @@
+---
+import { decodeSlug, getTaxonomyTermsWithCacheHint } from "emdash";
+import { loadPagePresentation } from "@queries/page-presentation";
+import { readPageFields } from "@site/config/page-blocks";
+import { resolveMediaUrl, selectSquareEntryImage } from "@components/media";
+import PageDetail from "@site/compositions/PageDetail.astro";
+import AboutLanding from "@site/compositions/AboutLanding.astro";
+import Base from "@layouts/Base.astro";
+import { toPostCardProps } from "@components/post";
+import { parsePatentSource, createPatentRegistry } from "@site/config/patent-registry";
+import { loadCompleteListing } from "@queries/listing";
+import { loadTerm } from "@queries/term";
+import ApprovedResearches from "@site/compositions/ApprovedResearches.astro";
+import ApprovedPatents from "@site/compositions/ApprovedPatents.astro";
+import ApprovedWorkshops from "@site/compositions/ApprovedWorkshops.astro";
+import ApprovedTutorials from "@site/compositions/ApprovedTutorials.astro";
+import ApprovedSolutions from "@site/compositions/ApprovedSolutions.astro";
+import ApprovedServices from "@site/compositions/ApprovedServices.astro";
+import { createDateFormatter,resolveSiteLocale,DEFAULT_SITE_LOCALE } from "@site/config/locale";
+import { getSiteMessages } from "@site/config/messages";
+import { entryHref, termHref, toTermLinks } from "@site/config/url-policy";
+const section=decodeSlug(Astro.params.section);
+const locale=resolveSiteLocale(Astro.currentLocale);
+const messages=getSiteMessages(locale);
+const archiveSlug = section && ["researches","patents","workshops","tutorials","solutions"].includes(section) ? section : null;
+const isServices=section==="services";
+const isStandalone=section==="about"||section==="contact";
+if(!archiveSlug&&!isServices&&!isStandalone)return new Response(null,{status:404});
+const presentation=await loadPagePresentation(section!,locale);
+if(presentation.pageError)return new Response("Unable to load Page",{status:500});
+if(!presentation.page)return new Response(null,{status:404});
+if(Astro.cache?.enabled){Astro.cache.set(presentation.pageCacheHint);}
+const editorial=presentation.page;
+const pageFields=readPageFields(editorial.data);
+const pageData=pageFields as unknown as {title:string;excerpt?:string;content_html?:string;scientific_figures?:{key:string;image:unknown}[];about_v5_html?:string};
+const formatDate=createDateFormatter(locale);
+let props: Record<string,any>|null=null;
+let serviceData:Record<string,any>|null=null;
+if(archiveSlug){
+ const [termResult,categoryResult]=await Promise.all([
+   loadTerm("category",archiveSlug,{locale}),
+   getTaxonomyTermsWithCacheHint("category",{includeCounts:false,locale}),
+ ]);
+ if(termResult.error)return new Response("Unable to load category",{status:500});
+ if(!termResult.term)return new Response(null,{status:404});
+ const term=termResult.term;
+ const listing=await loadCompleteListing("posts",{locale,where:{category:term.slug},orderBy:{published_at:"desc"},includeTerms:["category","tag"]});
+ if(listing.error){console.error("[section] Failed to load post listing",listing.error);return new Response("Unable to load publications",{status:500});}
+ if(Astro.cache?.enabled){Astro.cache.set(listing.cacheHint);Astro.cache.set(termResult.cacheHint);Astro.cache.set(categoryResult.cacheHint)}
+ const posts=listing.entries.map(post=>toPostCardProps(post,{
+  href:entryHref("posts",post,locale),formatDate,
+  categories:toTermLinks("category",listing.getTerms("category",post.data.id),locale),
+  tags:toTermLinks("tag",listing.getTerms("tag",post.data.id),locale),
+ }));
+ const patentRecords = archiveSlug === "patents" ? createPatentRegistry(listing.entries.map((entry, index) => ({
+  ...posts[index],
+  ...parsePatentSource(String(entry.data.title ?? ""), String(entry.data.content_html ?? "")),
+ }))) : undefined;
+ const base=Astro.url.pathname;
+ props={title:pageData.title,summary:pageData.excerpt??"",totalCount:patentRecords?.length ?? listing.entries.length,posts,patentRecords,variant:archiveSlug,allHref:base,heroImage:presentation.heroImage,editorialHtml:pageData.content_html,editorialFigures:pageData.scientific_figures??[],titleEdit:editorial.edit.title,archiveCopy:Object.fromEntries(Object.entries(pageFields).filter(([k,v])=>k.startsWith("archive_") && typeof v==="string")),categories:categoryResult.data.map(c=>({label:c.label,href:termHref("category",c,locale)})),labels:{...messages.posts,eyebrow:term.label,title:pageData.title,summary:pageData.excerpt??""}};
+ }else if(isServices){
+ const line=Astro.url.searchParams.get("line")||undefined;
+ const lineResult=await getTaxonomyTermsWithCacheHint("line",{includeCounts:false,locale});
+ if(line&&!lineResult.data.some(term=>term.slug===line))return new Response(null,{status:404});
+ const listing=await loadCompleteListing("services" as any,{
+  locale,orderBy:{created_at:"asc"},includeTerms:["line"],...(line?{where:{line}}:{})
+ });
+ if(listing.error){console.error("[services] Failed to load all services",listing.error);return new Response("Unable to load services",{status:500});}
+ if(Astro.cache?.enabled){Astro.cache.set(listing.cacheHint);Astro.cache.set(lineResult.cacheHint)}
+ serviceData={archiveCopy:Object.fromEntries(Object.entries(pageFields).filter(([k,v])=>k.startsWith("archive_") && typeof v==="string")),title:pageData.title,summary:pageData.excerpt,heroImage:presentation.heroImage,editorialHtml:pageData.content_html,editorialFigures:pageData.scientific_figures??[],titleEdit:editorial.edit.title,items:listing.entries.map(entry=>({title:entry.data.title,excerpt:entry.data.excerpt,image:selectSquareEntryImage(entry.data),href:entryHref("services",entry,locale),lines:listing.getTerms("line",entry.data.id).map(term=>({label:term.label,slug:term.slug}))})),
+ lines:lineResult.data.map(term=>({label:term.label,href:`${Astro.url.pathname}?line=${encodeURIComponent(term.slug)}`,current:term.slug===line})),
+ allHref:Astro.url.pathname,selectedLine:line};
+}
+// Keep JSX outside nested ternaries: Astro 7's template parser can reject
+// TypeScript assertions in a JSX spread inside an embedded expression.
+const archiveProps: any = props ?? {};
+const servicesProps: any = serviceData ?? {};
+---
+<Base title={pageData.title} designPage={archiveSlug||isServices?section as "researches"|"patents"|"workshops"|"tutorials"|"solutions"|"services":undefined} description={pageData.excerpt} content={{collection:"pages",id:editorial.data.id,slug:editorial.id,publicRoute:`/${section}`}}>
+ {section === "about" && <AboutLanding title={pageData.title} excerpt={pageData.excerpt} content={(editorial.data as unknown as {content?:import("emdash").PortableTextBlock[]}).content ?? []} html={locale === DEFAULT_SITE_LOCALE ? pageData.content_html : undefined} aboutV5Html={pageData.about_v5_html} portraitUrl={resolveMediaUrl(editorial.data.featured_image, Astro.url.origin)} figures={pageData.scientific_figures??[]} featuredImage={editorial.data.featured_image} titleEdit={editorial.edit.title} />}
+ {section === "contact" && (
+  <PageDetail
+   title={pageData.title}
+   excerpt={pageData.excerpt}
+   content={(editorial.data as unknown as {content?:import("emdash").PortableTextBlock[]}).content ?? []}
+   html={locale === DEFAULT_SITE_LOCALE ? pageData.content_html : undefined}
+   figures={pageData.scientific_figures ?? []}
+   featuredImage={editorial.data.featured_image}
+   featuredImageEdit={editorial.edit.featured_image}
+   titleEdit={editorial.edit.title}
+   summaryEdit={editorial.edit.excerpt}
+   variant="standalone"
+   labels={messages.pages}
+  />
+ )}
+ {archiveSlug==="researches" && <ApprovedResearches {...archiveProps} />}
+ {archiveSlug==="patents" && <ApprovedPatents {...archiveProps} />}
+ {archiveSlug==="workshops" && <ApprovedWorkshops {...archiveProps} />}
+ {archiveSlug==="tutorials" && <ApprovedTutorials {...archiveProps} />}
+ {archiveSlug==="solutions" && <ApprovedSolutions {...archiveProps} />}
+ {isServices && serviceData && <ApprovedServices {...servicesProps} />}
+</Base>

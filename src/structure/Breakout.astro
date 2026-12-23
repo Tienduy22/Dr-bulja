@@ -1,0 +1,55 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+type BreakoutWidth = "wide" | "full";
+
+interface Props extends HTMLAttributes<"div"> {
+  /** Mức chiều rộng child được phép mở tới. Mặc định: "wide". */
+  width?: BreakoutWidth;
+}
+
+const {
+  width = "wide",
+  class: className,
+  ...rest
+} = Astro.props;
+---
+
+<div
+  class:list={["breakout", className]}
+  data-width={width}
+  {...rest}
+>
+  <slot />
+</div>
+
+<style>
+  @layer components {
+    .breakout {
+      --_breakout-gutter: var(
+        --container-gutter,
+        clamp(var(--spacing-4), 2.5vw, var(--spacing-6))
+      );
+      --_breakout-available: var(
+        --breakout-full-width,
+        calc(100vw - (var(--_breakout-gutter) * 2))
+      );
+      --_breakout-size: max(
+        100%,
+        min(
+          var(--breakout-wide-width, var(--wide-width)),
+          var(--_breakout-available)
+        )
+      );
+
+      width: var(--_breakout-size);
+      min-width: 0;
+      max-width: none;
+      margin-inline: calc((100% - var(--_breakout-size)) / 2);
+    }
+
+    .breakout[data-width="full"] {
+      --_breakout-size: max(100%, var(--_breakout-available));
+    }
+  }
+</style>

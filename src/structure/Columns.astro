@@ -1,0 +1,84 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+type FlowElement = "div" | "ul" | "ol";
+type ColumnCount = 1 | 2 | 3 | 4;
+type LayoutGap = "none" | "sm" | "md" | "lg";
+
+interface Props extends HTMLAttributes<"div"> {
+  /** Phần tử HTML gốc. Mặc định: "div". */
+  as?: FlowElement;
+  /** Số cột mục tiêu ở vùng rộng. Mặc định: 2. */
+  columns?: ColumnCount;
+  /** Khoảng cách giữa các cột. Mặc định: "md". */
+  gap?: LayoutGap;
+}
+
+const {
+  as: Tag = "div",
+  columns = 2,
+  gap = "md",
+  class: className,
+  ...rest
+} = Astro.props;
+---
+
+<div class="columns-shell">
+  <Tag
+    class:list={["columns", className]}
+    data-columns={columns}
+    data-gap={gap}
+    {...rest}
+  >
+    <slot />
+  </Tag>
+</div>
+
+<style>
+  @layer components {
+    .columns-shell {
+      width: 100%;
+      min-width: 0;
+      container-name: layout-columns;
+      container-type: inline-size;
+    }
+
+    .columns {
+      width: 100%;
+      min-width: 0;
+      column-count: var(--_columns-count);
+      column-gap: var(--_columns-gap);
+    }
+
+    .columns[data-columns="1"] { --_columns-count: 1; }
+    .columns[data-columns="2"] { --_columns-count: 2; }
+    .columns[data-columns="3"] { --_columns-count: 3; }
+    .columns[data-columns="4"] { --_columns-count: 4; }
+
+    .columns[data-gap="none"] { --_columns-gap: 0; }
+    .columns[data-gap="sm"] { --_columns-gap: var(--layout-gap-sm, var(--spacing-4)); }
+    .columns[data-gap="md"] { --_columns-gap: var(--layout-gap-md, var(--spacing-8)); }
+    .columns[data-gap="lg"] { --_columns-gap: var(--layout-gap-lg, var(--spacing-12)); }
+
+    @container layout-columns (max-width: 68rem) {
+      .columns[data-columns="4"] {
+        --_columns-count: 3;
+      }
+    }
+
+    @container layout-columns (max-width: 54rem) {
+      .columns[data-columns="3"],
+      .columns[data-columns="4"] {
+        --_columns-count: 2;
+      }
+    }
+
+    @container layout-columns (max-width: 36rem) {
+      .columns[data-columns="2"],
+      .columns[data-columns="3"],
+      .columns[data-columns="4"] {
+        --_columns-count: 1;
+      }
+    }
+  }
+</style>

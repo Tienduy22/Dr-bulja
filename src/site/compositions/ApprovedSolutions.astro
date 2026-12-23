@@ -1,0 +1,42 @@
+---
+import { approvedUi, approvedUiScriptDictionary } from "@site/config/approved-ui-copy";
+import { resolveSiteLocale } from "@site/config/locale";
+const locale = resolveSiteLocale(Astro.currentLocale);
+import { resolveMediaUrl } from "@components/media";
+import ArchiveHero from "../../components/page/ArchiveHero.astro";
+import type {PostCardDataProps} from "@components/post";
+import type {ProductCardDataProps} from "@components/product";
+interface ServiceItem {title:string;excerpt?:string|null;image?:unknown;href:string;lines?:readonly {label:string;slug:string}[]}
+interface Props { posts?:readonly PostCardDataProps[]; products?:readonly ProductCardDataProps[]; items?:readonly ServiceItem[]; selectedWorks?:readonly {title:string;href:string;image?:unknown;section?:string;year?:string}[]; services?:readonly ServiceItem[]; editorial?:Record<string,any>; archiveCopy?:Record<string,string>; totalCount?:number; pageSize?:number; labels?:Record<string,string>; allHref?:string; title?:string; summary?:string|null; heroImage?:unknown; editorialHtml?:string|null; editorialFigures?:readonly {key:string;image:unknown}[]; [key:string]:any}
+const {posts=[],products=[],items=[],services=[],selectedWorks=[],editorial={},archiveCopy={},labels={},allHref="/",title="",summary="",totalCount,editorialHtml,heroImage}=Astro.props;
+const cmsHeroUrl = resolveMediaUrl(heroImage);
+// Pass the exact media URL from EmDash to the approved hero CSS.
+const cmsHeroStyle = cmsHeroUrl ? `--drb-hero-image:url(${JSON.stringify(cmsHeroUrl)});` : undefined;
+const count = totalCount ?? posts.length;
+const img = (media:unknown) => typeof media === "string" ? media : resolveMediaUrl(media);
+const short = (t:string|undefined|null,n=145)=>t?.slice(0,n) || "";
+const groups = [...new Set(products.flatMap(p=>p.types?.map(x=>x.label)??[]))];
+const serviceGroups = [...new Set(items.flatMap(p=>p.lines?.map(x=>x.label)??[]))];
+const yearOf=(p:PostCardDataProps)=>p.published?.datetime?.slice(0,4)||"Undated";
+const patentYears=[...new Set(posts.map(yearOf))];
+const cleanTag=(s:string)=>s.toLowerCase().replace(/[^\p{L}\p{N}]+/gu,"-").replace(/(^-|-$)/g,"");
+const t = (english:string) => approvedUi(locale, english);
+---
+
+<div class="drb-approved drb-approved-solutions" data-approved-page="solutions" style={cmsHeroStyle} data-ui-copy={JSON.stringify(approvedUiScriptDictionary(locale))}>
+<a class="skip-link" href="#solutions">{t("Skip to solutions")}</a>
+
+<main id="main">
+<ArchiveHero id="hero-title" kicker={t("APPLIED ENGINEERING")} title={locale === "en" ? t("Solutions") : (title && title !== "Solutions" ? title : t("Solutions"))} description={t("Applied RF and microwave solutions that translate research concepts into practical engineering outcomes.")} ctaLabel={t("Explore solutions")} ctaHref="#solutions" imageUrl={cmsHeroUrl} />
+<section aria-labelledby="archive-title" class="archive shell" id="solutions">
+<div class="archive-intro">
+<p class="section-eyebrow"><span aria-hidden="true" class="eyebrow-stroke"></span> {t("Applied engineering")}</p>
+<h2 id="archive-title">{t("Three engineering perspectives")}</h2>
+<p>{t("Selected RF and microwave solutions that bridge research innovation and practical engineering.")}</p>
+</div>
+ <div class="archive-rows">{posts.map((post,i)=><article class="solution-row" aria-labelledby={`solution-${i}`}><span class="entry-number" aria-hidden="true">{String(i+1).padStart(2,"0")}</span><div class="entry-copy"><h3 id={`solution-${i}`}><a href={post.href}>{post.title}</a></h3><p>{short(post.excerpt,350)}</p><a class="entry-link" href={post.href}>{t("Explore solution")} <span aria-hidden="true">↗</span></a></div><div class="entry-figure">{img(post.featuredImage)&&<img data-source-image="true" src={img(post.featuredImage)} alt={post.title} loading="lazy"/>}</div></article>)}</div>
+</section>
+</main>
+
+</div>
+

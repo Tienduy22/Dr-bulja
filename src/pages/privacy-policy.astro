@@ -1,0 +1,66 @@
+---
+import Base from "@layouts/Base.astro";
+
+// Contact address matches the current Meta App contact field; confirm ownership before production.
+const contactEmail = "thietthuybinh1@thaithuy.edu.vn";
+const updated = "12 November 2026";
+---
+
+<Base
+  title="Privacy Policy — Dr Bulja"
+  description="Privacy information for Dr Bulja website integrations, including Facebook publishing and the AI chatbot."
+  canonical="https://drbulja-v2.tienduy.workers.dev/privacy-policy"
+>
+  <main class="policy-page">
+    <article class="policy-content">
+      <a class="back" href="/">← Home</a>
+      <p class="eyebrow">Legal · Facebook publishing integration</p>
+      <h1>Privacy Policy</h1>
+      <p class="updated">Last updated: {updated}</p>
+      <p>This policy describes the Facebook Page publishing integration identified in Meta as <strong>“Dịch vụ Web App tích hợp AI”</strong> (the “App”). The App is used to prepare, review and publish website content to an authorized Facebook Page. This notice covers the Facebook publishing integration and the optional website AI chatbot; it does not describe every website service.</p>
+
+      <h2>Information the integration processes</h2>
+      <ul>
+        <li>Facebook Page identifiers, Page access tokens and publishing permissions provided through Meta's authorization process.</li>
+        <li>Content selected for publication, including text, linked website articles and featured images.</li>
+        <li>Operational publishing records such as draft approvals, publication status, Facebook post/photo IDs, timestamps and API errors.</li>
+      </ul>
+      <p>The App is designed for publishing to a Page managed by an authorized administrator. It is not designed to collect Facebook visitors' passwords or sell personal information.</p>
+
+      <h2>Why and how information is used</h2>
+      <p>Information is used to authenticate permitted publishing requests, present drafts for review, publish approved content through the Meta Graph API, diagnose failures and prevent accidental duplicate posts. The integration uses Cloudflare-hosted application infrastructure and database storage for its operational records. Data shared with Meta during publishing is subject to Meta's applicable policies.</p>
+
+      <h2>Who may access information</h2>
+      <p>Authorized application administrators and infrastructure service providers involved in operating the integration may process the information needed for these purposes. The App does not intentionally share Page access tokens publicly or embed them in published website pages.</p>
+
+      <h2>Retention and security</h2>
+      <p>Operational records are retained as needed to operate, troubleshoot and audit publishing and to meet applicable obligations. Access tokens and credentials are restricted to authorized server-side configuration. Requests to access or delete eligible records are reviewed as described in the <a href="/data-deletion">Data Deletion Instructions</a>.</p>
+
+      <h2>Your choices</h2>
+      <p>An authorized administrator may revoke the App's Facebook permissions through Meta's settings. Revocation stops future authorized API actions but does not necessarily remove content already published on Facebook. Requests concerning data held by this integration can be sent to the contact below.</p>
+
+      <h2>Website AI chatbot (pending owner review)</h2>
+      <p>If the website AI chatbot is enabled, visitors may submit questions about the publicly published Dr Bulja content. Questions are processed through Cloudflare Workers AI and semantic retrieval services to generate grounded answers with source links. The chatbot does not require visitors to register an account.</p>
+      <p>For abuse prevention and troubleshooting, the service may retain question text, response status, similarity diagnostics and source links in Cloudflare D1 for up to 30 days. Rate limits use a daily-rotating pseudonymous identifier derived from request network information; the chatbot does not intentionally store raw IP addresses in its chat logs. The current chat history is held in the visitor's browser session storage and can be cleared by selecting New chat.</p>
+      <p>The chatbot's responses may contain errors. Avoid entering passwords, personal identifiers, or confidential information in the chat box. The chatbot will remain disabled until testing and this notice have been approved by the website operator.</p>
+
+      <h2>Contact</h2>
+      <p>For questions about this Facebook publishing integration or its data handling, email <a href={`mailto:${contactEmail}`}>{contactEmail}</a>.</p>
+      <p>This notice may be updated when the integration or its data practices change.</p>
+    </article>
+  </main>
+</Base>
+
+<style>
+  .policy-page{background:var(--color-bg,#f6f1ea);color:var(--color-text,#26221e);padding:clamp(3rem,7vw,6rem) 1.25rem;min-height:65vh}
+  .policy-content{width:min(100%,52rem);margin:0 auto}
+  .back{display:inline-block;margin-bottom:2rem;color:var(--color-brand,#bc6b19);font-weight:700}
+  .eyebrow{text-transform:uppercase;letter-spacing:.15em;font-weight:700;font-size:.72rem;color:var(--color-muted,#736a60)}
+  h1{font-size:clamp(2.3rem,5vw,3.7rem);line-height:1.08;margin:.6rem 0 1rem}
+  h2{font-size:1.35rem;margin:2.1rem 0 .7rem;line-height:1.3}
+  p,li{font-size:1rem;line-height:1.85}
+  ul{padding-left:1.5rem}
+  li+li{margin-top:.45rem}
+  .updated{font-size:.9rem;color:var(--color-muted,#736a60)}
+  a{text-underline-offset:3px;overflow-wrap:anywhere}
+</style>

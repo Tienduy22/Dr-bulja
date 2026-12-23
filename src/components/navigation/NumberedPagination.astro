@@ -1,0 +1,42 @@
+---
+import type { NumberedPage } from "@queries/numbered-pagination";
+interface Props { pages: readonly NumberedPage[]; label?: string }
+const { pages, label = "Pagination" } = Astro.props;
+const current = pages.find(page => page.current)?.number ?? 1;
+const last = pages.length;
+const visible = new Set([1, 2, last, current - 1, current, current + 1]);
+
+if (current >= last - 2) { visible.add(last - 2); visible.add(last - 1); }
+const shown = pages.filter(page => visible.has(page.number));
+const tokens: ({ kind: "page"; page: NumberedPage } | { kind: "ellipsis"; key: number })[] = [];
+let previous = 0;
+for (const page of shown) {
+  if (page.number - previous > 1) {
+    if (page.number - previous === 2) {
+      const missing = pages[previous];
+      if (missing) tokens.push({ kind: "page", page: missing });
+    } else tokens.push({ kind: "ellipsis", key: page.number });
+  }
+  tokens.push({ kind: "page", page });
+  previous = page.number;
+}
+---
+{last > 1 && (
+  <nav class="numbered-pagination" aria-label={label}>
+    {tokens.map(token => token.kind === "page" ? (
+      <a href={token.page.href} class:list={["numbered-pagination__page", { "is-current": token.page.current }]} aria-current={token.page.current ? "page" : undefined} aria-label={`Page ${token.page.number} of ${last}`}>
+        {token.page.number}
+      </a>
+    ) : (
+      <span class="numbered-pagination__dots" aria-hidden="true">…</span>
+    ))}
+  </nav>
+)}
+<style>
+  .numbered-pagination{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:.5rem;margin-top:2rem;padding-top:1.5rem;border-top:1px solid #d6cbbe}
+  .numbered-pagination__page{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:.5rem .85rem;border:1px solid #d6cbbe;border-radius:7px;background:#fffaf3;color:#26221e;font:800 .875rem Arial,Helvetica,sans-serif;text-decoration:none;transition:background .2s,color .2s}
+  .numbered-pagination__page:hover{background:#f7a64a;border-color:#f7a64a}
+  .numbered-pagination__page.is-current{background:#101011;color:#fff;border-color:#101011;pointer-events:none}
+  .numbered-pagination__page:focus-visible{outline:2px solid #bc6b19;outline-offset:2px}
+  .numbered-pagination__dots{display:inline-flex;min-width:30px;min-height:44px;align-items:center;justify-content:center;font-weight:800;color:#736a60}
+</style>

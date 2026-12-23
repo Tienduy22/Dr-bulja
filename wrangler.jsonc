@@ -1,0 +1,202 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "drbulja-v2",
+	"main": "./src/worker.ts",
+	"compatibility_date": "2026-02-24",
+	"compatibility_flags": [
+		"nodejs_compat"
+	],
+	// PRODUCTION
+	"ai": {
+		"binding": "AI"
+	},
+	"ratelimits": [
+		{
+			"name": "CHATBOT_EDGE_RATE",
+			"namespace_id": "41021",
+			"simple": {
+				"limit": 12,
+				"period": 60
+			}
+		}
+	],
+	"vectorize": [
+		{
+			"binding": "CHATBOT_VECTORS",
+			"index_name": "drbulja-chatbot"
+		}
+	],
+	"d1_databases": [
+		{
+			"binding": "DB",
+			"database_name": "drbulja-v2-db",
+			"database_id": "fcefaa0a-6c0d-45a8-bd01-a11e6bb4d0e0",
+			"remote": true,
+			"migrations_dir": "../../../../../migrations"
+		}
+	],
+	"r2_buckets": [
+		{
+			"binding": "MEDIA",
+			"bucket_name": "drbulja-v2-media",
+			"remote": true
+		}
+	],
+	"worker_loaders": [
+		{
+			"binding": "LOADER"
+		}
+	],
+	"triggers": {
+		"crons": [
+			"*/5 * * * *"
+		]
+	},
+	"vars": {
+		"EMDASH_SITE_URL": "https://drbulja-v2.tienduy.workers.dev",
+		"EMDASH_MIGRATIONS_MODE": "check",
+		"GEO_PUBLISHED_HOME_LOCALES": "en",
+		"CHATBOT_RAG_ARCHITECTURE": "structured_vector_v2",
+		"CHATBOT_PLATFORM_ENABLED": "0",
+		"CHATBOT_PLATFORM_REMOTE": "0",
+		"CHATBOT_PLATFORM_HYBRID": "0",
+		"CHATBOT_GRAPH_MODE": "off",
+		"CHATBOT_GRAPH_INDEX_ENABLED": "0",
+		"CHATBOT_GRAPH_BM25_RERANK": "0",
+		"CHATBOT_GRAPH_CANARY_PERCENT": "0",
+		"CHATBOT_GRAPH_APPROVED": "0",
+		"CHATBOT_SPAM_GUARD_ENABLED": "1",
+		"TURNSTILE_ENABLED": "0",
+		"TURNSTILE_SITE_KEY": "",
+		"CHATBOT_PUBLIC_CONCURRENCY": "4",
+		"CHATBOT_PUBLIC_PER_IP_CONCURRENCY": "1",
+		"CHATBOT_PUBLIC_DAILY_CREDITS": "300",
+		"CHATBOT_ADMIN_DAILY_CREDITS": "60",
+		"CHATBOT_OPENAI_DAILY_CREDITS": "30000000",
+		"CHATBOT_BENCHMARK_MODEL_DAILY_CREDITS": "80",
+		"CHATBOT_BENCHMARK_DAILY_RUNS": "5",
+		"CHATBOT_BENCHMARK_COOLDOWN_MINUTES": "60",
+		"CONTACT_FROM_EMAIL": "tienduy10a2@gmail.com",
+		"CF_ACCOUNT_ID": "6b6a5f46629a953d75233050f3f1c17f",
+		"CF_WEB_ANALYTICS_SITE_TAG": "25a4d73bb5d04d43bde522508fce1f34",
+		"CF_ANALYTICS_HOST": "drbulja-v2.tienduy.workers.dev"
+	},
+	// STAGING
+	"env": {
+		"staging": {
+			"name": "drbulja-v2-staging",
+			"kv_namespaces": [
+				{
+					"binding": "SESSION",
+					"id": "c422635b45ff4071bb953c86e3f6aaa8"
+				}
+			],
+			"ratelimits": [
+				{
+					"name": "CHATBOT_EDGE_RATE",
+					"namespace_id": "41022",
+					"simple": {
+						"limit": 12,
+						"period": 60
+					}
+				}
+			],
+			"ai": {
+				"binding": "AI"
+			},
+			"queues": {
+				"producers": [
+					{
+						"binding": "EVENT_QUEUE",
+						"queue": "drbulja-chatbot-events-staging"
+					}
+				]
+			},
+			"services": [
+				{
+					"binding": "CHATBOT_PLATFORM",
+					"service": "drbulja-chatbot-platform-staging"
+				},
+				{
+					"binding": "GEMINI_GATEWAY",
+					"service": "drbulja-gemini-gateway-staging"
+				}
+			],
+			"vectorize": [
+				{
+					"binding": "CHATBOT_VECTORS",
+					"index_name": "drbulja-chatbot-staging"
+				}
+			],
+			"d1_databases": [
+				{
+					"binding": "CHATBOT_DB",
+					"database_name": "drbulja-chatbot-staging",
+					"database_id": "5974eb6d-5c7c-4be5-9b52-95132e5265a7",
+					"migrations_dir": "migrations/chatbot-platform"
+				},
+				{
+					"binding": "DB",
+					"database_name": "drbulja-v2-staging",
+					"database_id": "4d9e2129-8a46-4645-9063-8ad2c51ca2bc",
+					"remote": true,
+				}
+			],
+			"r2_buckets": [
+				{
+					"binding": "MEDIA",
+					"bucket_name": "drbulja-v2-media-staging",
+					"remote": true
+				}
+			],
+			"worker_loaders": [
+				{
+					"binding": "LOADER"
+				}
+			],
+			"triggers": {
+				"crons": [
+					"*/5 * * * *"
+				]
+			},
+			"vars": {
+				"EMDASH_SITE_URL": "https://drbulja-v2-staging.tienduy.workers.dev",
+				"EMDASH_MIGRATIONS_MODE": "auto",
+				"GEO_PUBLISHED_HOME_LOCALES": "en,fr,de,es,ja,ko,zh-CN",
+				"CHATBOT_EVIDENCE_FIRST_V2": "1",
+				"CHATBOT_RAG_ARCHITECTURE": "structured_vector_v2",
+				"CHATBOT_PLATFORM_ENABLED": "1",
+				"CHATBOT_PLATFORM_REMOTE": "1",
+				"CHATBOT_ATTACHMENTS_ENABLED": "0",
+				"CHATBOT_PLATFORM_HYBRID": "1",
+				"CHATBOT_GRAPH_MODE": "off",
+				"CHATBOT_GRAPH_INDEX_ENABLED": "1",
+				"CHATBOT_GRAPH_BM25_RERANK": "0",
+				"CHATBOT_GRAPH_TRIAL_V3": "1",
+				"CHATBOT_STAGING_GRAPH_UNLIMITED": "1",
+				"CHATBOT_GRAPH_CANARY_PERCENT": "0",
+				"CHATBOT_GRAPH_APPROVED": "0",
+				"CHATBOT_SPAM_GUARD_ENABLED": "1",
+				"TURNSTILE_ENABLED": "1",
+				"TURNSTILE_SITE_KEY": "0x4AAAAAAGJ-1frSYIG6lxSb",
+				"CHATBOT_PUBLIC_CONCURRENCY": "4",
+				"CHATBOT_PUBLIC_PER_IP_CONCURRENCY": "1",
+				"CHATBOT_PUBLIC_DAILY_CREDITS": "300",
+				"CHATBOT_ADMIN_DAILY_CREDITS": "60",
+				"CHATBOT_OPENAI_DAILY_CREDITS": "900000",
+				"CHATBOT_BENCHMARK_MODEL_DAILY_CREDITS": "80",
+				"CHATBOT_BENCHMARK_DAILY_RUNS": "2",
+				"CHATBOT_BENCHMARK_ENABLED": "1",
+				"CHATBOT_SCIENTIFIC_MIRROR": "0",
+				"CHATBOT_BENCHMARK_COOLDOWN_MINUTES": "5",
+				"CHATBOT_ANSWER_MODEL": "gpt-6-luna",
+				"CHATBOT_OPENAI_REASONING_EFFORT": "low",
+				"GEMINI_GATEWAY_MODE": "gateway",
+				"CONTACT_FROM_EMAIL": "tienduy10a2@gmail.com",
+				"CF_ACCOUNT_ID": "",
+				"CF_WEB_ANALYTICS_SITE_TAG": "",
+				"CF_ANALYTICS_HOST": ""
+			}
+		}
+	}
+}

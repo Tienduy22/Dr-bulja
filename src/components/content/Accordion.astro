@@ -1,0 +1,82 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+type AccordionMode = "multiple" | "single";
+
+interface Props extends HTMLAttributes<"div"> {
+	/** Cho phép nhiều item cùng mở hoặc chỉ giữ một item mở. */
+	mode?: AccordionMode;
+}
+
+const {
+	mode = "multiple",
+	class: className,
+	...rest
+} = Astro.props;
+---
+
+<div
+	class:list={["accordion", className]}
+	data-accordion
+	data-mode={mode}
+	{...rest}
+>
+	<slot />
+</div>
+
+<script>
+	function initAccordions() {
+		document.querySelectorAll<HTMLElement>("[data-accordion]").forEach((root) => {
+			if (root.dataset.accordionReady === "true") return;
+			root.dataset.accordionReady = "true";
+
+			if (root.dataset.mode !== "single") return;
+
+			const items = Array.from(
+				root.querySelectorAll<HTMLDetailsElement>(":scope > details"),
+			);
+
+			items.forEach((item) => {
+				item.addEventListener("toggle", () => {
+					if (!item.open) return;
+					items.forEach((candidate) => {
+						if (candidate !== item) candidate.open = false;
+					});
+				});
+			});
+		});
+	}
+
+	initAccordions();
+	document.addEventListener("astro:page-load", initAccordions);
+</script>
+
+<style>
+	.accordion {
+		width: 100%;
+		min-width: 0;
+	}
+
+	.accordion > :global(details) {
+		padding: var(--accordion-item-padding, var(--spacing-4)) 0;
+		border-bottom: 1px solid var(--accordion-border, var(--color-border-subtle));
+	}
+
+	.accordion > :global(details:first-child) {
+		border-top: 1px solid var(--accordion-border, var(--color-border-subtle));
+	}
+
+	.accordion > :global(details > summary) {
+		cursor: pointer;
+		font-weight: var(--accordion-summary-weight, 600);
+		line-height: var(--leading-snug);
+	}
+
+	.accordion > :global(details > summary::marker) {
+		color: var(--accordion-marker-color, var(--color-muted));
+	}
+
+	.accordion > :global(details[open] > summary) {
+		color: var(--accordion-open-color, var(--color-text));
+	}
+</style>

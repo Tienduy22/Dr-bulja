@@ -1,0 +1,10 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {bangkokDay,previousWeek,addDays,canonicalPath,chooseTopTwo,dedupeKey,scheduledUtc,isPublishDue} from '../src/autopost/rules.mjs';
+test('Bangkok local dates across UTC midnight',()=>assert.equal(bangkokDay(new Date('2026-11-08T18:00:00Z')),'2026-11-09'));
+test('previous week Monday→Sunday (exclusive Monday)',()=>assert.deepEqual(previousWeek('2026-11-09'),{start:'2026-11-02',end:'2026-11-09',week:'2026-11-09'}));
+test('safe canonical paths; no homepage or admin',()=>{assert.equal(canonicalPath('/posts/example/?utm_source=abc'),'/posts/example/');assert.equal(canonicalPath('/'),null);assert.equal(canonicalPath('/_emdash/admin'),null);assert.equal(canonicalPath('/products/x/'),null)});
+test('top two page views merge same paths, deterministic tie',()=>assert.deepEqual(chooseTopTwo([{path:'/posts/alpha/',views:10},{path:'/posts/alpha/?ref=1',views:5},{path:'/researches/beta/',views:12},{path:'/posts/gamma/',views:2}]),[{path:'/posts/alpha/',views:15},{path:'/researches/beta/',views:12}]));
+test('social network schedule uses separate Bangkok weekdays',()=>{assert.equal(scheduledUtc('2026-11-09','linkedin',0),'2026-11-10T02:00:00.000Z');assert.equal(scheduledUtc('2026-11-09','facebook',0),'2026-11-11T02:00:00.000Z');assert.equal(scheduledUtc('2026-11-09','linkedin',1),'2026-11-13T02:00:00.000Z');assert.equal(scheduledUtc('2026-11-09','facebook',1),'2026-11-14T02:00:00.000Z')});
+test('idempotence and publish states',()=>{assert.equal(dedupeKey('2026-11-09','/posts/a/','linkedin'),dedupeKey('2026-11-09','/posts/a/','linkedin'));assert.equal(isPublishDue({status:'scheduled',scheduled_at:'2026-11-10T02:00:00Z'},'2026-11-10T03:00:00Z'),true);assert.equal(isPublishDue({status:'published',scheduled_at:'2026-11-10T02:00:00Z'},'2026-11-10T03:00:00Z'),false)});
+test('configurable posting day/hour',()=>assert.equal(scheduledUtc('2026-11-09','linkedin',0,10,4),'2026-11-12T03:00:00.000Z'));

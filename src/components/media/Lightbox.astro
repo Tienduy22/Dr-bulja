@@ -1,0 +1,225 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+interface Props extends Omit<HTMLAttributes<"div">, "aria-label"> {
+	ariaLabel?: string;
+	closeLabel?: string;
+	previousLabel?: string;
+	nextLabel?: string;
+	loop?: boolean;
+}
+
+const {
+	ariaLabel = "Image viewer",
+	closeLabel = "Close",
+	previousLabel = "Previous image",
+	nextLabel = "Next image",
+	loop = false,
+	class: className,
+	...rest
+} = Astro.props;
+---
+
+<div
+	class:list={["lightbox", className]}
+	data-lightbox
+	data-loop={loop ? "true" : "false"}
+	{...rest}
+>
+	<slot />
+
+	<dialog class="lightbox__dialog" data-lightbox-dialog aria-label={ariaLabel}>
+		<div class="lightbox__surface">
+			<button type="button" class="lightbox__close" data-lightbox-close aria-label={closeLabel}>×</button>
+			<button type="button" class="lightbox__nav lightbox__nav--previous" data-lightbox-prev aria-label={previousLabel}>←</button>
+			<figure class="lightbox__figure">
+				<img class="lightbox__image" data-lightbox-image alt="" />
+				<figcaption class="lightbox__caption" data-lightbox-caption hidden></figcaption>
+			</figure>
+			<button type="button" class="lightbox__nav lightbox__nav--next" data-lightbox-next aria-label={nextLabel}>→</button>
+		</div>
+	</dialog>
+</div>
+
+<script>
+	function initLightboxes() {
+		document.querySelectorAll<HTMLElement>("[data-lightbox]").forEach((root) => {
+			if (root.dataset.lightboxReady === "true") return;
+
+			const dialog = root.querySelector<HTMLDialogElement>("[data-lightbox-dialog]");
+			const image = root.querySelector<HTMLImageElement>("[data-lightbox-image]");
+			const caption = root.querySelector<HTMLElement>("[data-lightbox-caption]");
+			const close = root.querySelector<HTMLButtonElement>("[data-lightbox-close]");
+			const previous = root.querySelector<HTMLButtonElement>("[data-lightbox-prev]");
+			const next = root.querySelector<HTMLButtonElement>("[data-lightbox-next]");
+			const items = Array.from(
+				root.querySelectorAll<HTMLAnchorElement>("a[data-lightbox-item][href]"),
+			);
+
+			if (!dialog || !image || !caption || !close || !previous || !next || items.length === 0) return;
+			root.dataset.lightboxReady = "true";
+
+			const loop = root.dataset.loop === "true";
+			let activeIndex = 0;
+			let returnFocus: HTMLElement | null = null;
+
+			const updateControls = () => {
+				previous.disabled = !loop && activeIndex === 0;
+				next.disabled = !loop && activeIndex === items.length - 1;
+				previous.hidden = items.length < 2;
+				next.hidden = items.length < 2;
+			};
+
+			const render = (index: number) => {
+				activeIndex = loop
+					? (index + items.length) % items.length
+					: Math.max(0, Math.min(index, items.length - 1));
+				const item = items[activeIndex]!;
+				const thumbnail = item.querySelector<HTMLImageElement>("img");
+				image.src = item.href;
+				image.alt = item.dataset.lightboxAlt || thumbnail?.alt || "";
+
+				const text = item.dataset.lightboxCaption?.trim() || "";
+				caption.textContent = text;
+				caption.hidden = !text;
+				updateControls();
+			};
+
+			const open = (index: number, trigger: HTMLElement) => {
+				if (typeof dialog.showModal !== "function") return;
+				returnFocus = trigger;
+				render(index);
+				dialog.showModal();
+				close.focus();
+			};
+
+			items.forEach((item, index) => {
+				item.addEventListener("click", (event) => {
+					if (typeof dialog.showModal !== "function") return;
+					event.preventDefault();
+					open(index, item);
+				});
+			});
+
+			close.addEventListener("click", () => dialog.close());
+			previous.addEventListener("click", () => render(activeIndex - 1));
+			next.addEventListener("click", () => render(activeIndex + 1));
+			dialog.addEventListener("click", (event) => {
+				if (event.target === dialog) dialog.close();
+			});
+			dialog.addEventListener("keydown", (event) => {
+				if (event.key === "ArrowLeft") {
+					event.preventDefault();
+					render(activeIndex - 1);
+				} else if (event.key === "ArrowRight") {
+					event.preventDefault();
+					render(activeIndex + 1);
+				}
+			});
+			dialog.addEventListener("close", () => returnFocus?.focus());
+		});
+	}
+
+	initLightboxes();
+	document.addEventListener("astro:page-load", initLightboxes);
+</script>
+
+<style>
+	.lightbox {
+		min-width: 0;
+	}
+
+	.lightbox__dialog {
+		width: min(96vw, 90rem);
+		max-width: none;
+		max-height: 94vh;
+		padding: 0;
+		color: var(--color-text);
+		background: var(--color-bg);
+		border: 1px solid var(--color-border);
+		border-radius: var(--radius-lg);
+	}
+
+	.lightbox__dialog::backdrop {
+		background: rgb(0 0 0 / 0.8);
+	}
+
+	.lightbox__surface {
+		position: relative;
+		display: grid;
+		grid-template-columns: auto minmax(0, 1fr) auto;
+		align-items: center;
+		min-height: min(80vh, 56rem);
+		padding: var(--spacing-5);
+	}
+
+	.lightbox__figure {
+		min-width: 0;
+		margin: 0;
+		text-align: center;
+	}
+
+	.lightbox__image {
+		display: block;
+		max-width: 100%;
+		max-height: 78vh;
+		margin: 0 auto;
+		object-fit: contain;
+	}
+
+	.lightbox__caption {
+		margin-top: var(--spacing-3);
+		color: var(--color-text-secondary);
+		font-size: var(--font-size-sm);
+	}
+
+	.lightbox__close,
+	.lightbox__nav {
+		appearance: none;
+		color: inherit;
+		background: var(--color-bg);
+		border: 1px solid var(--color-border);
+		border-radius: 999px;
+		cursor: pointer;
+	}
+
+	.lightbox__close {
+		position: absolute;
+		top: var(--spacing-3);
+		right: var(--spacing-3);
+		z-index: 1;
+		width: 2.5rem;
+		height: 2.5rem;
+	}
+
+	.lightbox__nav {
+		width: 2.75rem;
+		height: 2.75rem;
+	}
+
+	.lightbox__nav:disabled {
+		opacity: 0.35;
+		cursor: default;
+	}
+
+	.lightbox__close:focus-visible,
+	.lightbox__nav:focus-visible {
+		outline: 2px solid var(--color-brand);
+		outline-offset: 2px;
+	}
+
+	@media (max-width: 44rem) {
+		.lightbox__surface {
+			grid-template-columns: 1fr;
+			padding: var(--spacing-4);
+		}
+
+		.lightbox__nav {
+			position: absolute;
+			bottom: var(--spacing-3);
+		}
+
+		.lightbox__nav--previous { left: var(--spacing-3); }
+		.lightbox__nav--next { right: var(--spacing-3); }
+	}
+</style>

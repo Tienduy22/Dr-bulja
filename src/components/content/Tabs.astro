@@ -1,0 +1,172 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+type TabsOrientation = "horizontal" | "vertical";
+
+interface Props extends HTMLAttributes<"div"> {
+	/** Nhãn cho tablist. */
+	ariaLabel?: string;
+	/** Hướng điều hướng bằng phím. */
+	orientation?: TabsOrientation;
+}
+
+const {
+	ariaLabel = "Tabs",
+	orientation = "horizontal",
+	class: className,
+	...rest
+} = Astro.props;
+---
+
+<div
+	class:list={["tabs", className]}
+	data-tabs
+	data-orientation={orientation}
+	data-aria-label={ariaLabel}
+	{...rest}
+>
+	<slot />
+</div>
+
+<script>
+	function initTabs() {
+		document.querySelectorAll<HTMLElement>("[data-tabs]").forEach((root, rootIndex) => {
+			if (root.dataset.tabsReady === "true") return;
+
+			const panels = Array.from(
+				root.querySelectorAll<HTMLElement>(":scope > [data-tab]"),
+			).filter((panel) => panel.dataset.tabLabel?.trim());
+
+			if (panels.length === 0) return;
+
+			root.dataset.tabsReady = "true";
+			root.classList.add("is-enhanced");
+
+			const tablist = document.createElement("div");
+			tablist.className = "tabs__list";
+			tablist.setAttribute("role", "tablist");
+			tablist.setAttribute("aria-label", root.dataset.ariaLabel || "Tabs");
+			tablist.setAttribute(
+				"aria-orientation",
+				root.dataset.orientation === "vertical" ? "vertical" : "horizontal",
+			);
+
+			const buttons: HTMLButtonElement[] = [];
+
+			panels.forEach((panel, index) => {
+				const base = `tabs-${rootIndex + 1}-${index + 1}`;
+				const panelId = panel.id || `${base}-panel`;
+				const buttonId = `${base}-tab`;
+				panel.id = panelId;
+				panel.setAttribute("role", "tabpanel");
+				panel.setAttribute("aria-labelledby", buttonId);
+				panel.tabIndex = 0;
+
+				const button = document.createElement("button");
+				button.type = "button";
+				button.className = "tabs__tab";
+				button.id = buttonId;
+				button.setAttribute("role", "tab");
+				button.setAttribute("aria-controls", panelId);
+				button.textContent = panel.dataset.tabLabel || `Tab ${index + 1}`;
+				tablist.appendChild(button);
+				buttons.push(button);
+			});
+
+			root.insertBefore(tablist, root.firstChild);
+
+			const activate = (index: number, focus = false) => {
+				buttons.forEach((button, buttonIndex) => {
+					const active = buttonIndex === index;
+					button.setAttribute("aria-selected", String(active));
+					button.tabIndex = active ? 0 : -1;
+					panels[buttonIndex]!.hidden = !active;
+				});
+				if (focus) buttons[index]?.focus();
+			};
+
+			buttons.forEach((button, index) => {
+				button.addEventListener("click", () => activate(index));
+				button.addEventListener("keydown", (event) => {
+					const vertical = root.dataset.orientation === "vertical";
+					const previousKey = vertical ? "ArrowUp" : "ArrowLeft";
+					const nextKey = vertical ? "ArrowDown" : "ArrowRight";
+					let nextIndex = index;
+
+					if (event.key === previousKey) nextIndex = (index - 1 + buttons.length) % buttons.length;
+					else if (event.key === nextKey) nextIndex = (index + 1) % buttons.length;
+					else if (event.key === "Home") nextIndex = 0;
+					else if (event.key === "End") nextIndex = buttons.length - 1;
+					else return;
+
+					event.preventDefault();
+					activate(nextIndex, true);
+				});
+			});
+
+			activate(0);
+		});
+	}
+
+	initTabs();
+	document.addEventListener("astro:page-load", initTabs);
+</script>
+
+<style>
+	.tabs {
+		width: 100%;
+		min-width: 0;
+	}
+
+	.tabs :global(.tabs__list) {
+		display: flex;
+		gap: var(--tabs-gap, var(--spacing-2));
+		margin-bottom: var(--tabs-panel-gap, var(--spacing-5));
+		border-bottom: 1px solid var(--tabs-border, var(--color-border-subtle));
+	}
+
+	.tabs[data-orientation="vertical"].is-enhanced {
+		display: grid;
+		grid-template-columns: minmax(10rem, max-content) minmax(0, 1fr);
+		gap: var(--tabs-panel-gap, var(--spacing-6));
+	}
+
+	.tabs[data-orientation="vertical"] :global(.tabs__list) {
+		flex-direction: column;
+		align-self: start;
+		margin-bottom: 0;
+		border-right: 1px solid var(--tabs-border, var(--color-border-subtle));
+		border-bottom: 0;
+	}
+
+	.tabs :global(.tabs__tab) {
+		padding: var(--tabs-tab-padding, var(--spacing-3) var(--spacing-2));
+		color: var(--color-text-secondary);
+		background: transparent;
+		border: 0;
+		border-bottom: 2px solid transparent;
+		font: inherit;
+		cursor: pointer;
+	}
+
+	.tabs[data-orientation="vertical"] :global(.tabs__tab) {
+		text-align: left;
+		border-right: 2px solid transparent;
+		border-bottom: 0;
+	}
+
+	.tabs :global(.tabs__tab[aria-selected="true"]) {
+		color: var(--color-text);
+		border-color: var(--color-brand);
+		font-weight: 600;
+	}
+
+	.tabs :global(.tabs__tab:focus-visible) {
+		outline: 2px solid var(--color-brand);
+		outline-offset: 2px;
+	}
+
+	.tabs > :global([data-tab][hidden]) {
+		display: none;
+	}
+</style>

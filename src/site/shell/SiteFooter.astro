@@ -1,0 +1,65 @@
+---
+import { approvedUi } from "@site/config/approved-ui-copy";
+import { resolveSiteLocale } from "@site/config/locale";
+const t = (english:string) => approvedUi(resolveSiteLocale(Astro.currentLocale), english);
+import { languageChoiceHref } from "@site/config/geo-language-policy";
+import { isSiteLocale } from "@site/config/locale";
+import LocalizedWidgetArea from "./LocalizedWidgetArea.astro";
+import { LanguageSwitcher, Navigation } from "@components/navigation";
+import type { SiteFooterProps } from "./shell-contract";
+interface Props extends SiteFooterProps {}
+const {identity,items:rawItems,widgets:rawWidgets,contactItems:rawContactItems,legalItems:rawLegalItems,
+  currentPath,homeHref,labels,localeLinks=[],menuAvailable=true,exploreHeading,contactHeading}=Astro.props;
+const items=rawItems??[];
+const languageLinks=(localeLinks??[]).flatMap(link=>isSiteLocale(link.locale)?[{...link,href:languageChoiceHref(link.href,link.locale)}]:[]);
+const widgets=rawWidgets??[];
+const contactItems=rawContactItems??[];
+const legalItems=rawLegalItems??[];
+const {siteTitle,siteLogo,siteTagline}=identity;
+const currentYear=new Date().getFullYear();
+---
+<footer class="site-footer" data-footer-menu-state={menuAvailable?"exact":"missing"}>
+ <div class="footer-main">
+  <div class="footer-identity">
+   <a href={homeHref} class="footer-brand" aria-label={`${siteTitle} — ${labels.home}`}>
+    {siteLogo?.url ? <img src={siteLogo.url} alt={siteLogo.alt||siteTitle}/> : <strong>{siteTitle}</strong>}
+   </a>
+   {siteTagline&&<p>{siteTagline}</p>}
+   {contactItems.length>0&&<div class="footer-contact"><Navigation items={contactItems} {currentPath} orientation="vertical" label={contactHeading||labels.footerNavigation}/></div>}
+  </div>
+  {items.length>0&&<div class="footer-explore">
+   <h2>{exploreHeading||labels.footerNavigation}</h2>
+   <div class="footer-list"><Navigation items={items} {currentPath} orientation="vertical" label={exploreHeading||labels.footerNavigation}/></div>
+  </div>}
+  {widgets.length>0&&<div class="footer-widgets"><LocalizedWidgetArea name="footer" widgets={widgets} navigationLabel={labels.footerNavigation}/></div>}
+ </div>
+ <div class="footer-bottom">
+  <p>© {currentYear} {siteTitle}</p>
+  {legalItems.length>0&&<div class="footer-legal"><Navigation items={legalItems} {currentPath} orientation="horizontal" label={labels.footerNavigation}/></div>}
+  <div class="footer-language"><LanguageSwitcher links={languageLinks} label={labels.languageNavigation}/></div>
+  <a href="#main" class="footer-top" aria-label={t("Back to top")}>↑</a>
+ </div>
+</footer>
+<style>
+ .site-footer{background:#101011;color:#fffaf3;padding-inline:var(--container-gutter);border-top:1px solid #584531}
+ .footer-main{width:min(100%,var(--wide-width));margin:auto;display:grid;grid-template-columns:minmax(210px,1.35fr) minmax(140px,.65fr) minmax(350px,1.5fr);gap:clamp(1.5rem,4vw,4.5rem);padding-block:0px clamp(3.5rem,7vw,6rem)}
+ .footer-identity,.footer-explore,.footer-widgets{min-width:0}
+ .footer-brand{display:inline-flex;align-items:center;text-decoration:none;color:#fffaf3}.footer-brand strong{font:900 clamp(2.2rem,3vw,3.2rem)/1 Arial,Helvetica,sans-serif;letter-spacing:-.065em;text-transform:uppercase}.footer-brand img{display:block;max-width:min(210px,100%);max-height:64px;object-fit:contain}
+ .footer-identity p{max-width:32ch;color:#cfc2b4;line-height:1.7;font-size:.9rem;margin:1.25rem 0}
+ .footer-explore h2,.footer-widgets :global(.widget__title){color:#f7a64a;font:800 .73rem var(--font-mono);letter-spacing:.12em;text-transform:uppercase;margin:0 0 1.3rem}
+ .footer-list :global(.navigation-list),.footer-contact :global(.navigation-list),.footer-widgets :global(.navigation-list){display:grid;gap:.4rem}
+ .footer-list :global(a),.footer-contact :global(a),.footer-widgets :global(a),.footer-widgets :global(p){font-size:.89rem;line-height:1.65;color:#fffaf3;text-decoration:none}
+ .footer-contact :global(a){color:#f7a64a;overflow-wrap:anywhere}
+ .footer-list :global(a:hover),.footer-contact :global(a:hover),.footer-widgets :global(a:hover){color:#f7a64a;text-decoration:underline;text-underline-offset:4px}
+ .footer-widgets :global(.localized-widget-area){grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(1.2rem,3vw,3rem)}
+ .footer-widgets :global(.widget__content){color:#d8c8b8}
+ .footer-bottom{width:min(100%,var(--wide-width));margin:auto;min-height:5rem;border-top:1px solid #594c3d;display:flex;align-items:center;gap:clamp(1rem,3vw,3rem);flex-wrap:wrap;padding-block:1.15rem}
+ .footer-bottom p{font:.78rem var(--font-mono);color:#d4c5b5;margin:0}
+ .footer-legal :global(.navigation-list){display:flex;flex-wrap:wrap;gap:.7rem}
+ .footer-legal :global(a){font-size:.78rem;color:#d4c5b5;text-decoration:underline;text-underline-offset:3px}
+ .footer-language{margin-left:auto}.footer-top{font:.8rem var(--font-mono);color:#f7a64a;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+ .site-footer :global(a:focus-visible){outline:2px solid #f7a64a;outline-offset:4px}
+ @media(max-width:960px){.footer-main{grid-template-columns:repeat(2,minmax(0,1fr))}.footer-widgets{grid-column:1/-1}}
+ @media(max-width:600px){.footer-main{grid-template-columns:1fr}.footer-widgets{grid-column:auto}.footer-widgets :global(.localized-widget-area){grid-template-columns:1fr 1fr}.footer-language{margin-left:0}.footer-bottom{align-items:flex-start}}
+ @media(max-width:410px){.footer-widgets :global(.localized-widget-area){grid-template-columns:1fr}}
+</style>

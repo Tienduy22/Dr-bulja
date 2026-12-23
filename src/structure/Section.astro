@@ -1,0 +1,46 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+type SectionElement = "section" | "div";
+type SectionSpace = "none" | "sm" | "md" | "lg" | "xl";
+
+interface Props extends HTMLAttributes<"section"> {
+  /** Phần tử HTML gốc. Mặc định: "section". */
+  as?: SectionElement;
+  /** Nhịp dọc semantic của section. Mặc định: "md". */
+  space?: SectionSpace;
+}
+
+const {
+  as: Tag = "section",
+  space = "md",
+  class: className,
+  ...rest
+} = Astro.props;
+---
+
+<Tag
+  class:list={["section", className]}
+  data-space={space}
+  {...rest}
+>
+  <slot />
+</Tag>
+
+<style>
+  @layer components {
+    .section {
+      --_section-space: var(--section-space-md, var(--spacing-12));
+
+      min-width: 0;
+      padding-block-start: var(--section-space-start, var(--_section-space));
+      padding-block-end: var(--section-space-end, var(--_section-space));
+    }
+
+    .section[data-space="none"] { --_section-space: 0; }
+    .section[data-space="sm"] { --_section-space: var(--section-space-sm, var(--spacing-8)); }
+    .section[data-space="md"] { --_section-space: var(--section-space-md, var(--spacing-12)); }
+    .section[data-space="lg"] { --_section-space: var(--section-space-lg, var(--spacing-16)); }
+    .section[data-space="xl"] { --_section-space: var(--section-space-xl, calc(var(--spacing-16) * 1.5)); }
+  }
+</style>

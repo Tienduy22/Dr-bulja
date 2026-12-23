@@ -1,0 +1,71 @@
+---
+import { approvedUi } from "@site/config/approved-ui-copy";
+import { resolveSiteLocale } from "@site/config/locale";
+const t = (english:string) => approvedUi(resolveSiteLocale(Astro.currentLocale), english);
+import { languageChoiceHref } from "@site/config/geo-language-policy";
+import { isSiteLocale } from "@site/config/locale";
+import LiveSearch from "emdash/ui/search";
+import { LanguageSwitcher, Navigation } from "@components/navigation";
+import type { SiteHeaderProps } from "./shell-contract";
+interface Props extends SiteHeaderProps {}
+const {identity,items:rawItems,currentPath,isLoggedIn=false,homeHref,labels,searchRouteMap,localeLinks=[],menuAvailable=true}=Astro.props;
+const items=rawItems??[];
+const languageLinks=(localeLinks??[]).flatMap(link=>isSiteLocale(link.locale)?[{...link,href:languageChoiceHref(link.href,link.locale)}]:[]);
+const {siteTitle,siteLogo}=identity;
+const brandParts=siteTitle.trim().split(/\s+/);
+---
+<header class="site-header" data-site-header data-primary-menu-state={menuAvailable?"exact":"missing"}>
+ <div class="header-inner">
+  <a href={homeHref} class="site-brand" aria-label={`${siteTitle} — ${labels.home}`}>
+   {siteLogo?.url ? <img src={siteLogo.url} alt={siteLogo.alt||siteTitle}/> : <strong><span>{brandParts[0]}</span><span>{brandParts.slice(1).join(" ")}</span></strong>}
+  </a>
+  <div class="site-primary-panel" id="site-primary-panel" data-menu-panel>
+   {items.length>0 && <Navigation items={items} {currentPath} label={labels.primaryNavigation} class="site-primary-nav"/>}
+   <div class="site-search"><LiveSearch placeholder={labels.searchPlaceholder} collections={["posts","pages","products","services"]} routeMap={searchRouteMap}/></div>
+   <LanguageSwitcher links={languageLinks} label={labels.languageNavigation} class="site-language"/>
+   {isLoggedIn && <a class="site-admin-link" href="/_emdash/admin">{t("Admin")}</a>}
+  </div>
+  <a class="site-contact-link" href="#contact-form">{labels.contact} <span aria-hidden="true">↗</span></a>
+  <button class="site-menu-toggle" type="button" aria-expanded="false" aria-controls="site-primary-panel" data-menu-toggle aria-label={labels.openMenu}>
+   <span aria-hidden="true"></span><span aria-hidden="true"></span><span class="sr-only">{labels.openMenu}</span>
+  </button>
+ </div>
+</header>
+<script>
+ const header=document.querySelector<HTMLElement>("[data-site-header]");
+ const toggle=header?.querySelector<HTMLButtonElement>("[data-menu-toggle]");
+ const panel=header?.querySelector<HTMLElement>("[data-menu-panel]");
+ if(header&&toggle&&panel){
+  const close=()=>{header.dataset.menuOpen="false";toggle.setAttribute("aria-expanded","false")};
+  toggle.addEventListener("click",()=>{let open=header.dataset.menuOpen==="true";header.dataset.menuOpen=open?"false":"true";toggle.setAttribute("aria-expanded",open?"false":"true")});
+  panel.addEventListener("click",e=>{if((e.target as Element).closest("a"))close()});
+  document.addEventListener("keydown",e=>{if(e.key==="Escape")close()});
+  window.addEventListener("resize",()=>{if(window.innerWidth>1100)close()});
+ }
+</script>
+<style>
+ .site-header{position:sticky;top:0;z-index:90;background:rgba(16,16,17,.98);border-bottom:1px solid #3c3228;color:#fffaf3;backdrop-filter:blur(14px)}
+ .header-inner{position:relative;width:min(calc(100% - 2*var(--container-gutter)),78.75rem);min-height:80px;margin:auto;display:flex;align-items:center;gap:clamp(.8rem,1.4vw,1.5rem)}
+ .site-brand{display:inline-flex;min-width:0;flex:none;text-decoration:none;white-space:nowrap}
+ .site-brand strong{font-family:Arial,Helvetica,sans-serif;font-weight:900;letter-spacing:-.06em;font-size:clamp(1.6rem,2.5vw,2.35rem);line-height:1}
+ .site-brand strong span:first-child{color:#fff}.site-brand strong span:last-child{color:#f7a64a;margin-left:.18em}
+ .site-brand img{max-height:42px;max-width:180px;object-fit:contain}
+ .site-primary-panel{min-width:0;display:flex;align-items:center;gap:clamp(.6rem,1.4vw,1.7rem);margin-left:auto}
+ .site-primary-nav{min-width:0}.site-primary-nav :global(.navigation-list){gap:clamp(.5rem,1vw,1.4rem)}
+ .site-primary-nav :global(.navigation-item>a){display:inline-flex;min-height:44px;align-items:center;white-space:nowrap;color:#fffaf3;font-size:.76rem;font-weight:700;transition:color .2s}
+ .site-primary-nav :global(.navigation-item>a:hover),.site-primary-nav :global(.navigation-item>a[aria-current="page"]){color:#f7a64a}
+ .site-primary-nav :global(.navigation-children){color:#101011;background:#fffaf3}
+ .site-search{max-width:170px}.site-search :global(input){font-size:.75rem;min-width:0;height:40px;box-sizing:border-box;border-radius:6px}
+ .site-language{flex:none}.site-admin-link{font-size:.7rem;color:#f7a64a}
+ .site-contact-link{flex:none;display:inline-flex;align-items:center;justify-content:center;gap:.3rem;height:40px;box-sizing:border-box;border-radius:6px;background:#f7a64a;color:#101011!important;text-decoration:none;padding:0 1rem;text-transform:uppercase;font-size:.72rem;font-weight:800;letter-spacing:.04em;white-space:nowrap;transition:transform .25s,background .25s}
+ .site-contact-link:hover{background:#ffc172;transform:translateY(-2px)}
+ .site-menu-toggle{display:none;flex:none;background:transparent;border:1px solid #6f675d;width:44px;height:44px;padding:9px;cursor:pointer}
+ .site-menu-toggle>span:not(.sr-only){display:block;height:2px;width:100%;margin:5px 0;background:#fff}
+ /* Bias the desktop navigation left so the expanded menu clears search/actions. */
+ @media(min-width:1281px){
+  .site-primary-nav{position:absolute;left:45%;top:50%;transform:translate(-50%,-50%);width:max-content;max-width:calc(100% - 420px)}
+  .site-primary-nav :global(.navigation-list){justify-content:center}
+ }
+ @media(max-width:1100px){.site-menu-toggle{display:block}.site-primary-panel{position:absolute;top:100%;left:0;right:0;background:#101011;display:none;flex-direction:column;align-items:stretch;padding:1.5rem var(--container-gutter);border-bottom:1px solid #6f675d;gap:1rem}.site-header[data-menu-open="true"] .site-primary-panel{display:flex}.site-primary-nav :global(.navigation-list){display:flex;flex-direction:column;align-items:stretch;gap:.1rem}.site-primary-nav :global(.navigation-item>a){min-height:44px}.site-search{max-width:100%}.header-inner{justify-content:space-between}.site-contact-link{margin-left:auto}}
+ @media(max-width:390px){.site-contact-link{padding:.75rem .6rem;font-size:.65rem}.header-inner{gap:.6rem}}
+</style>

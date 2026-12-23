@@ -1,0 +1,32 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+interface Props extends HTMLAttributes<"div"> {}
+
+const {
+  class: className,
+  ...rest
+} = Astro.props;
+---
+
+<div class:list={["overlay", className]} {...rest}>
+  <slot />
+</div>
+
+<style>
+  @layer components {
+    .overlay {
+      width: 100%;
+      min-width: 0;
+      display: grid;
+      position: relative;
+      isolation: isolate;
+    }
+
+    .overlay > :global(*) {
+      min-width: 0;
+      min-height: 0;
+      grid-area: 1 / 1;
+    }
+  }
+</style>

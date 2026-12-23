@@ -1,0 +1,56 @@
+{
+  "defaultLocale": "en",
+  "locales": [
+    "en",
+    "fr",
+    "de",
+    "es",
+    "ja",
+    "ko",
+    "zh-CN"
+  ],
+  "metadata": {
+    "en": {
+      "intl": "en-GB",
+      "rssLanguage": "en-gb",
+      "name": "English",
+      "direction": "ltr"
+    },
+    "fr": {
+      "intl": "fr-FR",
+      "rssLanguage": "fr-fr",
+      "name": "Français",
+      "direction": "ltr"
+    },
+    "de": {
+      "intl": "de-DE",
+      "rssLanguage": "de-de",
+      "name": "Deutsch",
+      "direction": "ltr"
+    },
+    "es": {
+      "intl": "es-ES",
+      "rssLanguage": "es-es",
+      "name": "Español",
+      "direction": "ltr"
+    },
+    "ja": {
+      "intl": "ja-JP",
+      "rssLanguage": "ja-jp",
+      "name": "日本語",
+      "direction": "ltr"
+    },
+    "ko": {
+      "intl": "ko-KR",
+      "rssLanguage": "ko-kr",
+      "name": "한국어",
+      "direction": "ltr"
+    },
+    "zh-CN": {
+      "intl": "zh-CN",
+      "rssLanguage": "zh-cn",
+      "name": "简体中文",
+      "direction": "ltr"
+    }
+  }
+}

@@ -1,0 +1,1 @@
+export default function autopostDescriptor(){return {id:'drbulja-autopost',version:'0.1.0',format:'native',entrypoint:'@drbulja/autopost/plugin',adminEntry:'@drbulja/autopost/admin',adminPages:[{path:'/history',label:'AI AutoPost',icon:'calendar'}],options:{}};}

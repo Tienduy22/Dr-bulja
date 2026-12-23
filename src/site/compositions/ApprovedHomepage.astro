@@ -1,0 +1,125 @@
+---
+import { resolveSiteLocale } from "@site/config/locale";
+import { getSiteMessages } from "@site/config/messages";
+import { getApprovedHomeCopy } from "@site/config/approved-home-copy";
+import { localizePath } from "@site/config/url-policy";
+const locale = resolveSiteLocale(Astro.currentLocale);
+const copy = getApprovedHomeCopy(locale);
+const messages = getSiteMessages(locale);
+import { resolveMediaUrl } from "@components/media";
+import type {PostCardDataProps} from "@components/post";
+import type {ProductCardDataProps} from "@components/product";
+interface ServiceItem {title:string;excerpt?:string|null;image?:unknown;href:string;lines?:readonly {label:string;slug:string}[]}
+interface KnowledgeItem {title:string;excerpt?:string|null;image?:unknown;href:string;section:string}
+interface Props { posts?:readonly PostCardDataProps[]; products?:readonly ProductCardDataProps[]; items?:readonly ServiceItem[]; selectedWorks?:readonly {title:string;href:string;image?:unknown;section?:string;year?:string}[]; knowledgeItems?:readonly KnowledgeItem[]; editorial?:Record<string,any>; archiveCopy?:Record<string,string>; totalCount?:number; pageSize?:number; labels?:Record<string,string>; allHref?:string; title?:string; summary?:string|null; heroImage?:unknown; patentFigure?:unknown; editorialHtml?:string|null; editorialFigures?:readonly {key:string;image:unknown}[]; [key:string]:any}
+const {posts=[],products=[],items=[],knowledgeItems=[],selectedWorks=[],editorial={},archiveCopy={},labels={},allHref="/",title="",summary="",totalCount,editorialHtml,heroImage,patentFigure,patentTitle,patentHref}=Astro.props;
+const cmsHeroUrl = resolveMediaUrl(heroImage);
+const patentFigureUrl = resolveMediaUrl(patentFigure);
+const patentDestination = patentHref || localizePath("/patents/", locale);
+const patentFiledDate = new Intl.DateTimeFormat(locale, { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }).format(new Date("2021-10-21T00:00:00Z"));
+// Pass the exact media URL from EmDash to the approved hero CSS.
+const cmsHeroStyle = cmsHeroUrl ? `--drb-hero-image:url(${JSON.stringify(cmsHeroUrl)});` : undefined;
+const count = totalCount ?? posts.length;
+const img = (media:unknown) => typeof media === "string" ? media : resolveMediaUrl(media);
+const short = (t:string|undefined|null,n=145)=>t?.slice(0,n) || "";
+const groups = [...new Set(products.flatMap(p=>p.types?.map(x=>x.label)??[]))];
+const serviceGroups = [...new Set(items.flatMap(p=>p.lines?.map(x=>x.label)??[]))];
+const yearOf=(p:PostCardDataProps)=>p.published?.datetime?.slice(0,4)||"Undated";
+const patentYears=[...new Set(posts.map(yearOf))];
+const cleanTag=(s:string)=>s.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/(^-|-$)/g,"");
+---
+
+<div class="drb-approved drb-approved-homepage" data-approved-page="homepage" style={cmsHeroStyle} data-figure-prefix={copy.figurePrefix} data-product-prefix={copy.productPrefix} data-device-eyebrow={copy.deviceEyebrow} data-search-empty={copy.searchEmpty} data-device-original-alt={copy.deviceOriginalAlt} data-scientific-figure-alt={copy.scientificFigureAlt} data-products-href={localizePath("/products/",locale)} data-research-href={localizePath("/researches/",locale)} data-home-locale={locale} data-home-cms-ready={Boolean(editorial.home_hero_about_cta && editorial.home_hero_contact_cta) ? "yes" : "no"}>
+<a class="skip-link" href="#main">{messages.shell.skip}</a>
+<div aria-hidden="true" class="reading-meter"><span id="reading-bar"></span></div>
+
+<main id="main">
+<!-- 01 / The human source of every investigation -->
+<section aria-labelledby="hero-title" class="hero" id="top">
+<div aria-hidden="true" class="hero-haze"></div>
+<div aria-hidden="true" class="hero-mesh"></div>
+<div aria-hidden="true" class="hero-radar-field"><span class="radar-ring radar-ring-a"></span><span class="radar-ring radar-ring-b"></span><span class="radar-ring radar-ring-c"></span><span class="radar-ring radar-ring-d"></span><span class="radar-sweep"></span></div>
+<svg aria-hidden="true" class="hero-signal-tower" viewBox="0 0 130 240"><g class="tower-structure"><path d="M65 220 L65 75 M45 220 L65 75 L85 220 M50 188 H80 M55 156 H75 M59 125 H71 M39 220 H91 M65 75 V60"></path><path d="M49 220L78 188 M81 220L52 188 M55 185L75 156 M75 185L55 156 M57 155L70 125 M73 155L60 125"></path></g><g class="tower-wave tower-wave-one"><path d="M47 63 Q29 82 47 101 M83 63 Q101 82 83 101"></path></g><g class="tower-wave tower-wave-two"><path d="M34 48 Q4 82 34 116 M96 48 Q126 82 96 116"></path></g><g class="tower-wave tower-wave-three"><path d="M22 34 Q-18 82 22 130 M108 34 Q148 82 108 130"></path></g><circle class="tower-beacon" cx="65" cy="72" r="3.4"></circle></svg>
+<div class="shell hero-layout">
+<div class="hero-copy">
+<p class="kicker hero-kicker"><span class="kicker-line"></span>{editorial.home_hero_kicker}</p>
+<h1 id="hero-title">{editorial.home_hero_title || 'DR. SENAD'} <span>{editorial.home_hero_accent||'BULJA'}<i>.</i></span></h1>
+<p class="degrees">{editorial.home_hero_role || "PhD · FIET · SMIEEE"}</p>
+<p class="hero-lead">{editorial.home_hero_intro}</p>
+<p class="hero-detail">{copy.heroDetail}</p>
+<div class="hero-cta-line"><a class="button-primary" href={localizePath("/researches/", locale)}>{editorial.home_hero_about_cta} <span aria-hidden="true">↗</span></a><a class="text-link" href={localizePath("/about/", locale)}>{editorial.home_hero_contact_cta} <span aria-hidden="true">↗</span></a></div>
+<div class="hero-statline" aria-label={copy.profileFigures}>{[[editorial.home_hero_stat_research_value,editorial.home_hero_stat_research_label],[editorial.home_hero_stat_patents_value,editorial.home_hero_stat_patents_label],[editorial.home_hero_stat_publications_value,editorial.home_hero_stat_publications_label]].filter(x=>x[0]&&x[1]).map(x=><div><strong>{x[0]}</strong><small>{x[1]}</small></div>)}</div>
+</div>
+<div aria-label={copy.portraitAria} class="hero-portrait-stage">
+<svg aria-hidden="true" class="orbit-svg orbit-one" viewBox="0 0 630 630"><circle cx="315" cy="315" r="274"></circle><ellipse cx="315" cy="315" rx="308" ry="170" transform="rotate(-27 315 315)"></ellipse><circle class="orbit-pulse" cx="593" cy="273" r="5"></circle></svg>
+<svg aria-hidden="true" class="orbit-svg orbit-two" viewBox="0 0 630 630"><circle cx="315" cy="315" r="218"></circle><circle cx="315" cy="315" r="305" stroke-dasharray="2 18"></circle></svg>
+<div aria-hidden="true" class="portrait-halo"></div>
+<div class="portrait-silhouette">
+
+</div>
+<span class="portrait-corner-label">{editorial.home_portrait_badge_title || "DR. SENAD BULJA"} <span>{editorial.home_portrait_badge_subtitle}</span></span>
+<span aria-hidden="true" class="portrait-index">{copy.portraitIndex}</span>
+</div>
+</div>
+<div aria-hidden="true" class="hero-wave"><svg preserveAspectRatio="none" viewBox="0 0 1440 160">
+<defs><linearGradient id="spectrum-glow" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#77340e" stop-opacity="0"></stop><stop offset=".36" stop-color="#a7672c" stop-opacity=".35"></stop><stop offset=".63" stop-color="#ffbc6c"></stop><stop offset=".84" stop-color="#ffa64d"></stop><stop offset="1" stop-color="#e58e34" stop-opacity=".45"></stop></linearGradient></defs>
+<path class="spectrum-spectrum" d="M0 118 C170 114 255 135 360 116 S510 130 602 116 S696 50 782 80 S870 150 970 85 S1085 42 1178 91 S1313 132 1440 81"></path>
+<path class="spectrum-spectrum second" d="M0 124 C162 122 255 140 352 124 S520 128 618 123 S708 60 794 85 S880 151 972 90 S1088 48 1175 96 S1315 129 1440 86"></path>
+<path class="spectrum-spectrum thin" d="M0 111 C178 107 250 121 371 107 S513 115 607 108 S696 40 779 72 S864 141 968 78 S1082 31 1182 82 S1311 119 1440 71"></path>
+<path class="spectrum-dots" d="M0 128 C180 124 260 144 365 127 S525 137 614 125 S706 66 782 91 S871 158 970 97 S1083 53 1180 103 S1314 140 1440 96"></path>
+</svg></div>
+<div class="hero-bottom shell"><span aria-hidden="true" class="tiny-marker"><svg viewBox="0 0 54 22"><path d="M1 11H11l3-6 5 12 5-16 5 20 4-10h20"></path></svg></span>{copy.heroBottom} <span class="hero-bottom-right">{copy.heroBottomRight} <span aria-hidden="true">↓</span></span></div>
+</section>
+<!-- 02 / Scientific Scroll Story -->
+<section aria-labelledby="research-title" class="section scientific-section" id="research">
+<div class="shell">
+<div class="research-topline"><div><p class="kicker"><span class="kicker-line"></span>{copy.researchKicker}</p><h2 id="research-title">{copy.researchOur} <em>{copy.researchAccent}</em></h2></div><a class="research-browse" href={localizePath("/researches/", locale)}>{editorial.home_articles_cta} <span aria-hidden="true">↗</span></a></div>
+<div class="story-layout">
+<div class="story-list" id="story-list" aria-label={copy.researchAria}>{posts.slice(0,5).map((post,i)=><button class={`story-entry ${i===0?'is-selected':''}`} type="button" aria-pressed={i===0?'true':'false'} data-story={i} data-href={post.href} data-image={img(post.featuredImage)||''} data-desc={short(post.excerpt,250)}><span class="story-num">{String(i+1).padStart(2,"0")}</span><span class="story-head">{post.title}</span><span class="story-arrow" aria-hidden="true">↗</span></button>)}</div>
+<div class="story-stage" id="story-stage">
+<div class="story-stage-top"><span>{copy.figureLabel}</span><span id="story-count">{copy.figurePrefix} 01 / {String(posts.length).padStart(2,"0")}</span></div>
+<div class="scientific-figure-container">
+<div class="image-fallback" id="story-fallback" role="status"><span>{copy.figureMissing}</span></div>
+<img id="story-image" src={posts[0] ? img(posts[0].featuredImage) : undefined} alt={posts[0]?.title || copy.scientificFigureAlt} loading="eager" />
+</div>
+<div class="story-stage-caption"><h3 id="story-selected-title">{posts[0]?.title}</h3></div>
+<div class="stage-controls"><span>{copy.exploreFigures}</span><div><button aria-label={copy.previousResearch} id="story-prev" type="button">←</button><button aria-label={copy.nextResearch} id="story-next" type="button">→</button></div></div>
+</div>
+</div>
+</div>
+</section>
+<!-- 03 / User-approved expertise component -->
+<section aria-labelledby="expertise-title" class="section expertise-section" id="expertise"><div class="shell">
+<div class="expertise-head"><p class="kicker"><span class="kicker-line"></span>{copy.expertiseKicker}</p><h2 id="expertise-title">{copy.expertiseOur} <em>{copy.expertiseAccent}</em></h2></div>
+<div class="expertise-grid">
+<article class="expertise-card"><div class="expertise-headrow"><span aria-hidden="true" class="expertise-icon"><svg viewBox="0 0 60 60"><rect height="44" rx="3" width="44" x="8" y="8"></rect><rect height="20" rx="2" width="20" x="20" y="20"></rect><path d="M20 10v10m10-10v10m10-10v10M20 40v10m10-10v10m10-10v10M10 20h10M10 30h10M10 40h10m20-20h10m-10 10h10m-10 10h10"></path></svg></span><h3>{copy.simulationTitle}</h3></div><p>{copy.simulationBody}</p></article>
+<article class="expertise-card"><div class="expertise-headrow"><span aria-hidden="true" class="expertise-icon"><svg viewBox="0 0 60 60"><rect height="42" rx="3" width="24" x="20" y="8"></rect><path d="M25 15h14M25 21h14M25 27h14m-14 7h14M25 40h14M7 19h10m-4-4 4 4-4 4M7 32h10m-4-4 4 4-4 4M7 45h10m-4-4 4 4-4 4"></path><circle cx="32" cy="44" r="1"></circle></svg></span><h3>{copy.filterTitle}</h3></div><p>{copy.filterBody}</p></article>
+<article class="expertise-card"><div class="expertise-headrow"><span aria-hidden="true" class="expertise-icon"><svg viewBox="0 0 60 60"><path d="M7 49h46M12 49V23l11 7V19l11 9V13h15v36M16 35h4m5 0h4m-13 7h4m5 0h4m11-20h4m-4 9h4m-4 9h4M37 13V7h7v6"></path></svg></span><h3>{copy.manufacturingTitle}</h3></div><p>{copy.manufacturingBody}</p></article>
+</div>
+</div></section>
+<!-- 04 / RF devices and custom design capability -->
+<section aria-labelledby="engineering-title" class="section engineering-section" id="engineering"><div class="shell">
+<div class="section-heading engineering-heading"><div><p class="kicker"><span class="kicker-line"></span>{copy.productsKicker}</p><h2 id="engineering-title">{copy.productsOur} <em>{copy.productsAccent}</em></h2></div><p class="section-intro">{copy.productsIntro}</p></div>
+<div class="device-layout">
+<div class="device-display" id="device-display"><span aria-hidden="true" class="device-cross device-cross-a"></span><span aria-hidden="true" class="device-cross device-cross-b"></span><svg aria-hidden="true" class="device-path" preserveAspectRatio="none" viewBox="0 0 700 500"><path d="M-12 440H122L208 366H364L485 262H710"></path></svg><div class="device-image-shell"><div class="image-fallback" id="device-fallback"><span>{copy.hardwareImage}</span><strong id="device-fallback-title">{selectedWorks[0]?.title}</strong><a href={selectedWorks[0]?.href||localizePath("/products/",locale)} id="device-fallback-link" rel="noopener noreferrer" target="_blank">{copy.sourceArticle} ↗</a></div><img id="device-image" src={selectedWorks[0] ? img(selectedWorks[0].image) : undefined} alt={selectedWorks[0]?.title || copy.deviceOriginalAlt} loading="lazy" /></div><div class="device-image-label"><span>{copy.documentation}</span><span id="device-id">{copy.productPrefix} 01 / {String(selectedWorks.length).padStart(2,"0")}</span></div></div>
+<div class="device-info"><p class="device-eyebrow" id="device-eyebrow">{copy.deviceEyebrow}</p><h3 id="device-name">{selectedWorks[0]?.title}</h3><p class="device-summary" id="device-summary">{selectedWorks[0]?.section}</p><div class="device-specs" id="device-specs"></div><a class="inline-link" href={selectedWorks[0]?.href||localizePath("/products/",locale)} id="device-link" rel="noopener noreferrer" target="_blank">{copy.productAction} <span aria-hidden="true">↗</span></a><div class="device-selector">{selectedWorks.slice(0,3).map((work,i)=><button class={`device-choice ${i===0?'is-selected':''}`} type="button" aria-pressed={i===0?'true':'false'} data-device={i} data-title={work.title} data-description={work.section} data-image={img(work.image)||''} data-href={work.href}><span>{String(i+1).padStart(2,"0")}</span> {work.title}</button>)}</div></div>
+</div>
+<div class="services-strip"><div><span class="mini-label">{copy.servicesLabel}</span><p>{copy.servicesIntro}</p></div><div class="services-list"><span>{copy.antennaSystems}</span><span>{copy.rfFilters}</span><span>{copy.phaseShifters}</span><span>{copy.attenuators}</span><span>{copy.powerDividers}</span></div><a aria-label={copy.servicesView} href={localizePath("/services/", locale)}>{copy.servicesView} <span aria-hidden="true">↗</span></a></div>
+</div></section>
+<!-- 05 / One patent dossier, not an archive -->
+<section aria-labelledby="patent-title" class="section patent-section" id="patented-innovation"><div class="shell">
+<div class="section-heading patent-heading"><div><p class="kicker"><span class="kicker-line"></span>{copy.patentKicker}</p><h2 id="patent-title">{copy.patentsOur} <em>{copy.patentsAccent}</em></h2></div><p class="section-intro">{copy.patentsIntro}</p></div>
+<div class="patent-dossier"><div class="patent-copy"><p class="patent-status"><span class="status-dot"></span> {copy.patentApplication} <span>{copy.publicationNumber} 20220131251</span></p><h3>{patentTitle || copy.patentFallbackTitle}</h3><p class="patent-description">{copy.patentDescription}</p><dl class="patent-facts"><div><dt>{copy.typeLabel}</dt><dd>{copy.applicationLabel}</dd></div><div><dt>{copy.filedLabel}</dt><dd>{patentFiledDate}</dd></div><div><dt>{copy.applicantLabel}</dt><dd>Nokia Technologies Oy</dd></div></dl><a class="inline-link" href={patentDestination} rel="noopener noreferrer" target="_blank">{copy.patentRead} <span aria-hidden="true">↗</span></a></div>
+<div class="patent-sheet"><div class="patent-sheet-top"><span>{copy.patentFigure}</span><button aria-label={copy.patentEnlarge} id="open-patent-figure" type="button"><svg aria-hidden="true" viewBox="0 0 24 24"><rect height="16" rx="2" width="16" x="4" y="4"></rect><path d="m8 16 8-8M10 8h6v6"></path></svg><span>{copy.patentView}</span></button></div><div class="patent-figure-frame"><div class="image-fallback"><span>{copy.patentDrawing}</span><strong>{copy.publicationLabel} 20220131251</strong><a href={patentDestination} rel="noopener noreferrer" target="_blank">{copy.sourceRecord} ↗</a></div>{patentFigureUrl && <img data-original-figure src={patentFigureUrl} alt={`${copy.patentAlt} — 20220131251`} loading="eager" decoding="async" />}</div><p>{copy.figureCaption}</p></div></div>
+<a class="quiet-cta" href={localizePath("/patents/", locale)}>{copy.patentArchive} <span aria-hidden="true">↗</span></a>
+</div></section>
+<!-- 06 / Real reading paths, not placeholder categories -->
+<section aria-labelledby="knowledge-title" class="section knowledge-section" id="knowledge"><div class="shell">
+<div class="section-heading knowledge-heading"><div><p class="kicker"><span class="kicker-line"></span>{copy.knowledgeKicker}</p><h2 id="knowledge-title">{copy.knowledgeTitle} <em>{copy.knowledgeAccent}</em></h2></div><p class="section-intro">{copy.knowledgeIntro}</p></div>
+<div class="knowledge-grid">{knowledgeItems.map((item,i)=><article class="knowledge-card"><a class="knowledge-image" href={item.href}>{img(item.image)&&<img src={img(item.image)} alt={item.title} loading="lazy"/>}</a><div class="knowledge-content"><span class="knowledge-type">{item.section.toUpperCase()} <i>{String(i+1).padStart(2,"0")}</i></span><h3>{item.title}</h3><p>{short(item.excerpt,185)}</p><a class="inline-link" href={item.href}>{copy.exploreAction} ↗</a></div></article>)}</div>
+</div></section>
+</main>
+
+<dialog aria-labelledby="search-title" class="search-dialog" id="search-dialog"><form method="dialog"><button aria-label={copy.searchClose} class="dialog-close">✕</button></form><p class="kicker">{copy.searchKicker}</p><h2 id="search-title">{copy.searchTitle}</h2><label class="sr-only" for="site-search">{copy.searchLabel}</label><input autocomplete="off" id="site-search" placeholder={copy.searchPlaceholder} type="search"/><div aria-live="polite" class="search-results" id="search-results"></div></dialog>
+<dialog aria-labelledby="patent-dialog-title" class="patent-dialog" id="patent-dialog"><div class="patent-dialog-toolbar"><h2 id="patent-dialog-title">{copy.patentDialogTitle}</h2><button aria-label={copy.patentClose} id="close-patent-figure" type="button">✕</button></div><div class="patent-dialog-media"><img alt={copy.patentAlt} referrerpolicy="no-referrer" src={patentFigureUrl || ""}/></div><a href={patentDestination} rel="noopener noreferrer" target="_blank">{copy.publishedSource} ↗</a></dialog>
+</div>

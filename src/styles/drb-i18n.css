@@ -1,0 +1,23 @@
+/* Localized controls use the approved visual language without overriding global design. */
+.drb-global-language { position:relative; color:#fff; flex:0 0 auto; font-size:.72rem; z-index:120; }
+.drb-global-language summary { cursor:pointer;list-style:none;display:flex;align-items:center;gap:.35rem;max-width:110px;min-height:44px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:700; }
+.drb-global-language summary::-webkit-details-marker{display:none}
+.drb-global-language summary:focus-visible {outline:2px solid #f7a64a;outline-offset:3px}
+.drb-global-language-menu { position:absolute;right:0;top:100%;min-width:175px;background:#151515;border:1px solid #6f5434;padding:.35rem;box-shadow:0 12px 28px #0008;display:grid;max-height:60vh;overflow:auto }
+.drb-global-language-menu :is(a,span) {padding:.5rem .65rem;font-size:.8rem;color:#fff;text-decoration:none;line-height:1.4;white-space:nowrap}
+.drb-global-language-menu a:hover,.drb-global-language-menu a[aria-current=page]{color:#ffb86e;background:#37281b}
+.drb-global-language-menu span[aria-disabled=true]{color:#8f8c89;cursor:not-allowed}
+.drb-global-actions {gap:clamp(.3rem,.9vw,.8rem)}
+@media(max-width:1280px){.drb-global-header-inner{gap:.5rem}.drb-global-nav{gap:clamp(.2rem,.75vw,.85rem)}.drb-global-nav>a{font-size:clamp(.61rem,.74vw,.77rem)} }
+@media(max-width:1000px){.drb-global-language{order:0}.drb-global-language-menu{right:0}.drb-global-nav{overflow-y:auto;max-height:65vh}}
+@media(max-width:440px){.drb-global-language summary{max-width:75px;font-size:.66rem}}
+
+.drb-global-footer-locale-nav{display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:1rem;border-top:1px solid #594c3d;margin-top:2rem;padding-top:1.2rem}
+.drb-global-footer-locale-nav nav{display:flex;flex-wrap:wrap;gap:.6rem 1.2rem}
+.drb-global-footer-locale-nav a{color:#e3d0bc;text-decoration:none;font-size:.8rem;line-height:1.7}
+.drb-global-footer-locale-nav a:hover{color:#ffb86e;text-decoration:underline}
+/* Native CJK fallbacks avoid missing glyphs when Inter lacks the script. */
+html:lang(ja) .drb-approved,html:lang(ja) .drb-global-header,html:lang(ja) .drb-global-footer{font-family:Inter,"Hiragino Kaku Gothic ProN","Yu Gothic","Meiryo",system-ui,sans-serif}
+html:lang(ko) .drb-approved,html:lang(ko) .drb-global-header,html:lang(ko) .drb-global-footer{font-family:Inter,"Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif}
+html:lang(zh-CN) .drb-approved,html:lang(zh-CN) .drb-global-header,html:lang(zh-CN) .drb-global-footer{font-family:Inter,"Microsoft YaHei","PingFang SC",system-ui,sans-serif}
+.drb-approved :is(h1,h2,h3,p),.drb-global-footer :is(p,label){overflow-wrap:break-word}

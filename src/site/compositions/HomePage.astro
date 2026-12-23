@@ -1,0 +1,430 @@
+---
+import { Image } from "emdash/ui";
+import { Prose } from "@components/content";
+import type { PostCardDataProps } from "@components/post";
+import type { ProductCardDataProps } from "@components/product";
+import { Container, Section } from "@structure";
+
+interface Service { title:string; excerpt?:string|null; image?:unknown; href:string }
+interface SelectedWork { title:string; href:string; image?:unknown; section:string; year:string }
+interface HomeEditorial {
+  home_hero_kicker?:string;
+  home_hero_title?:string;
+  home_hero_accent?:string;
+  home_hero_role?:string;
+  home_hero_intro?:string;
+  home_hero_stat_research_value?:string;
+  home_hero_stat_research_label?:string;
+  home_hero_stat_patents_value?:string;
+  home_hero_stat_patents_label?:string;
+  home_hero_stat_publications_value?:string;
+  home_hero_stat_publications_label?:string;
+  home_profile_kicker?:string;
+  home_profile_title?:string;
+  home_profile_accent?:string;
+  home_profile_summary?:string;
+  home_profile_keywords?:string;
+  home_work_title?:string;
+  home_work_summary?:string;
+  home_services_title?:string;
+  home_services_summary?:string;
+  home_signal_title?:string;
+  home_signal_accent?:string;
+  home_signal_summary?:string;
+  home_articles_title?:string;
+  home_articles_summary?:string;
+  home_hero_about_cta?:string;
+  home_hero_contact_cta?:string;
+  home_scroll_label?:string;
+  home_profile_cta?:string;
+  home_work_kicker?:string;
+  home_work_cta?:string;
+  home_services_kicker?:string;
+  home_services_cta?:string;
+  home_signal_kicker?:string;
+  home_signal_cta?:string;
+  home_signal_note?:string;
+  home_signal_input_label?:string;
+  home_articles_kicker?:string;
+  home_articles_cta?:string;
+  home_portrait_src?:string; home_portrait_alt?:string;
+  home_portrait_badge_title?:string; home_portrait_badge_subtitle?:string;
+  home_selected_work_image_label?:string; home_selected_work_item_label?:string;
+  home_selected_work_view_cta?:string; home_services_item_label?:string;
+  home_article_label?:string;
+}
+interface Props {
+  siteTitle:string;
+  siteTagline?:string|null;
+  posts:readonly PostCardDataProps[];
+  products:readonly ProductCardDataProps[];
+  selectedWorks:readonly SelectedWork[];
+  services:readonly Service[];
+  heroImage?:unknown;
+  editorial:HomeEditorial;
+  contentHtml?:string|null;
+  figures?:readonly {key:string;image:unknown}[];
+  aboutHref:string;
+  postsHref:string;
+  productsHref:string;
+  servicesHref:string;
+  signalHref?:string|null;
+}
+const {siteTitle,siteTagline,posts,selectedWorks,services,editorial,contentHtml,figures=[],aboutHref,postsHref,productsHref,servicesHref,signalHref}=Astro.props;
+const keywords=(editorial.home_profile_keywords||"").split(",").map(keyword=>keyword.trim()).filter(Boolean);
+const heroStats=[
+  {value:editorial.home_hero_stat_research_value,label:editorial.home_hero_stat_research_label},
+  {value:editorial.home_hero_stat_patents_value,label:editorial.home_hero_stat_patents_label},
+  {value:editorial.home_hero_stat_publications_value,label:editorial.home_hero_stat_publications_label},
+].filter((stat):stat is {value:string;label:string}=>Boolean(stat.value&&stat.label));
+const hasBio=Boolean(editorial.home_profile_title||editorial.home_profile_accent||editorial.home_profile_summary);
+const hasSignal=Boolean(editorial.home_signal_title||editorial.home_signal_accent);
+---
+<section class="home-hero-v5" aria-labelledby="home-title">
+  <div class="hero-waves" aria-hidden="true"><svg viewBox="0 0 840 640" preserveAspectRatio="xMidYMid slice" fill="none"><path d="M-20 465L126 465L184 404H286L336 468H466L532 333H655L800 333"/><path d="M-20 523H138L212 578H360L446 449H604L714 512H860"/><path d="M430 120L521 120L572 165H665L734 83H830"/><circle cx="184" cy="404" r="6"/><circle cx="532" cy="333" r="6"/><circle cx="734" cy="83" r="7"/></svg></div>
+  <Container width="wide">
+    <div class="hero-layout">
+      <div class="hero-content">
+        {editorial.home_hero_kicker && <span class="eyebrow">{editorial.home_hero_kicker}</span>}
+        <h1 id="home-title" class="hero-person-name"><span>{editorial.home_hero_title}</span> <em>{editorial.home_hero_accent}</em></h1>
+        {editorial.home_hero_role && <p class="hero-role"><span aria-hidden="true"></span>{editorial.home_hero_role}</p>}
+        {(editorial.home_hero_intro || siteTagline) && <p class="hero-intro">{editorial.home_hero_intro || siteTagline}</p>}
+        <div class="hero-actions">
+          {editorial.home_hero_about_cta && <a class="action-primary" href={aboutHref}>{editorial.home_hero_about_cta}<span aria-hidden="true">↗</span></a>}
+          {editorial.home_hero_contact_cta && <a class="action-outline" href="#contact-form">{editorial.home_hero_contact_cta}<span aria-hidden="true">↗</span></a>}
+        </div>
+        {heroStats.length > 0 && <dl class="hero-stats" aria-label="Professional achievements">
+          {heroStats.map(stat=><div><dt>{stat.value}</dt><dd>{stat.label}</dd></div>)}
+        </dl>}
+      </div>
+      <div class="hero-portrait-wrap" aria-hidden="true">
+        <div class="portrait-ring"></div><div class="portrait-ring ring-b"></div>
+        <div class="hero-portrait-frame">{editorial.home_portrait_src && <img src={editorial.home_portrait_src} alt={editorial.home_portrait_alt || ""} width="555" height="684" loading="eager" fetchpriority="high" decoding="async" />}</div>
+        <div class="portrait-overlay"><span>{editorial.home_portrait_badge_title}</span><span>{editorial.home_portrait_badge_subtitle}</span></div>
+      </div>
+    </div>
+    <div class="hero-bottom"><span>{siteTitle}</span>{editorial.home_scroll_label && <a href="#profile">{editorial.home_scroll_label}<span aria-hidden="true">↓</span></a>}</div>
+  </Container>
+</section>
+
+{hasBio && <Section space="xl" class="home-bio" id="profile">
+  <Container width="wide">
+    <div class="bio-layout reveal">
+      <div class="bio-main">
+        {editorial.home_profile_kicker && <p class="section-eyebrow"><span>01</span> {editorial.home_profile_kicker}</p>}
+        <h2>{editorial.home_profile_title}{editorial.home_profile_accent && <em>{editorial.home_profile_accent}</em>}</h2>
+      </div>
+      <div class="bio-side">
+        {editorial.home_profile_summary && <p>{editorial.home_profile_summary}</p>}
+        {keywords.length>0 && <div class="bio-tags">{keywords.map(keyword=><span>{keyword}</span>)}</div>}
+        {editorial.home_profile_cta && <a class="dark-link" href={aboutHref}>{editorial.home_profile_cta}<span aria-hidden="true">↗</span></a>}
+      </div>
+    </div>
+  </Container>
+</Section>}
+
+{contentHtml?.trim() && <Section space="lg" class="home-editorial"><Container width="wide"><Prose html={contentHtml} figures={figures}/></Container></Section>}
+
+<Section space="xl" class="home-work" id="featured">
+  <Container width="wide">
+    <header class="selected-work-heading reveal">
+      <p class="selected-eyebrow"><span class="selected-rule" aria-hidden="true"></span><span>02</span> {editorial.home_work_kicker}</p>
+      <div class="selected-title-grid">
+        <h2>{editorial.home_work_title}</h2>
+        <div class="selected-intro">
+          {editorial.home_work_summary && <p>{editorial.home_work_summary}</p>}
+          <a href={productsHref}>{editorial.home_work_cta} <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </header>
+    <div class="selected-feature-grid">
+      {selectedWorks.map((work,i)=><a href={work.href} class="selected-feature-card reveal">
+        <div class="selected-feature-art">
+          {work.image && <Image image={work.image as any}/>}
+          <span class="selected-feature-kicker">{work.section} / {String(i+1).padStart(2,"0")}</span>
+          <span class="selected-feature-date">{work.year} / {editorial.home_selected_work_image_label}</span>
+        </div>
+        <div class="selected-feature-details">
+          <span class="selected-feature-counter">{String(i+1).padStart(2,"0")} / {editorial.home_selected_work_item_label}</span>
+          <h3>{work.title}</h3>
+          <span class="selected-feature-open">{editorial.home_selected_work_view_cta} ↗</span>
+        </div>
+      </a>)}
+    </div>
+  </Container>
+</Section>
+
+<Section space="xl" class="home-services">
+  <Container width="wide">
+    <header class="section-heading reveal">{editorial.home_services_kicker && <p class="section-eyebrow"><span>03</span> {editorial.home_services_kicker}</p>}
+      <div class="heading-grid"><h2>{editorial.home_services_title}</h2>{editorial.home_services_summary && <p>{editorial.home_services_summary}</p>}</div>
+    </header>
+    <div class="service-grid">
+      {services.map((service,i)=><a class="service-card reveal" href={service.href}>
+        <div class="service-image">{service.image && <Image image={service.image as any}/>}</div>
+        <div class="service-caption"><span>{String(i+1).padStart(2,"0")} / {editorial.home_services_item_label}</span><h3>{service.title}</h3><span aria-hidden="true">↗</span></div>
+      </a>)}
+    </div>
+    {editorial.home_services_cta && <a class="inline-link" href={servicesHref}>{editorial.home_services_cta} ↗</a>}
+  </Container>
+</Section>
+
+{hasSignal && <Section space="xl" class="home-signal">
+  <Container width="wide">
+    <div class="signal-layout">
+      <div class="signal-copy reveal">
+        {editorial.home_signal_kicker && <p class="section-eyebrow"><span>04</span> {editorial.home_signal_kicker}</p>}
+        <h2>{editorial.home_signal_title}{editorial.home_signal_accent && <em>{editorial.home_signal_accent}</em>}</h2>
+        {editorial.home_signal_summary && <p>{editorial.home_signal_summary}</p>}
+        <div class="signal-controls" role="group" aria-label="Signal branch count">
+          {[2,4,8,16].map(n=><button type="button" data-branches={n} aria-pressed={n===16?"true":"false"}>1:{n}</button>)}
+        </div>
+        {signalHref && editorial.home_signal_cta && <a class="signal-link" href={signalHref}>{editorial.home_signal_cta} ↗</a>}
+      </div>
+      <div class="signal-graphic reveal" data-signal-graphic aria-label="Conceptual RF signal branches; not a measured response">
+        <div class="graphic-meta"><span>{editorial.home_signal_input_label}</span><span data-branch-caption>16 OUTPUT PATHS</span></div>
+        <svg viewBox="0 0 580 390" fill="none" role="img" aria-label="Conceptual signal splitter with selectable 2, 4, 8 or 16 output paths">
+          <defs><linearGradient id="drbulja-signal-gradient" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff0d6"/><stop offset="1" stop-color="#ffad56"/></linearGradient></defs>
+          <path class="root-line" d="M120 195 H155"/>
+          <circle class="root-node" cx="32" cy="195" r="7"/>
+          <g data-branch-lines></g>
+        </svg>
+        {editorial.home_signal_note && <p class="graphic-note">{editorial.home_signal_note}</p>}
+      </div>
+    </div>
+  </Container>
+</Section>}
+
+<Section space="xl" class="home-articles">
+  <Container width="wide">
+    <header class="section-heading reveal">{editorial.home_articles_kicker && <p class="section-eyebrow"><span>05</span> {editorial.home_articles_kicker}</p>}
+      <div class="heading-grid"><h2>{editorial.home_articles_title}</h2><div>{editorial.home_articles_summary && <p>{editorial.home_articles_summary}</p>}{editorial.home_articles_cta && <a href={postsHref}>{editorial.home_articles_cta} ↗</a>}</div></div>
+    </header>
+    <div class="home-article-list">
+      {posts.slice(0,5).map((post,i)=><a class="archive-row reveal is-visible" href={post.href}><span class="item-index">{String(i+1).padStart(2,"0")}</span><span class="archive-entry"><strong>{post.title}</strong><small>{editorial.home_article_label} {post.published && <><span class="dotsep">·</span>{post.published.datetime.slice(0,10)}</>}</small></span><span class="item-arrow">↗</span></a>)}
+    </div>
+  </Container>
+</Section>
+
+<script>
+  function setupHomeSignal() {
+    const graphic=document.querySelector<HTMLElement>("[data-signal-graphic]");
+    const buttons=document.querySelectorAll<HTMLButtonElement>(".home-signal [data-branches]");
+    if(!graphic||!buttons.length)return;
+    const group=graphic.querySelector<SVGGElement>("[data-branch-lines]");
+    const caption=graphic.querySelector<HTMLElement>("[data-branch-caption]");
+    if(!group)return;
+    function draw(count:number){
+      // Recursive binary tree, matching the approved v5 illustration.
+      // Redrawing the group restarts its staggered line animation.
+      count=[2,4,8,16].includes(count)?count:16;
+      group!.replaceChildren();
+      const ns="http://www.w3.org/2000/svg";
+      const levels=Math.log2(count);
+      const x0=155;
+      const step=100;
+      let parents=[195];
+      for(let level=1;level<=levels;level++){
+        const childCount=2**level;
+        const ys=Array.from({length:childCount},(_,i)=>45+(i+.5)*300/childCount);
+        const x=x0+step*level;
+        ys.forEach((y,i)=>{
+          const parentY=parents[Math.floor(i/2)];
+          const prevX=x0+step*(level-1);
+          const path=document.createElementNS(ns,"path");
+          path.setAttribute("d",`M${prevX} ${parentY} H${prevX+35} L${x-17} ${y} H${x}`);
+          path.setAttribute("class","branch-line");
+          path.style.animationDelay=`${level*.07+i*.012}s`;
+          group!.appendChild(path);
+          if(level===levels){
+            const node=document.createElementNS(ns,"circle");
+            node.setAttribute("cx",String(x));
+            node.setAttribute("cy",String(y));
+            node.setAttribute("r","3");
+            node.setAttribute("class","branch-node");
+            group!.appendChild(node);
+          }
+        });
+        parents=ys;
+      }
+      if(caption)caption.textContent=`${count} OUTPUT PATHS`;
+      buttons.forEach(button=>button.setAttribute("aria-pressed",String(Number(button.dataset.branches)===count)));
+    }
+    buttons.forEach(button=>button.addEventListener("click",()=>draw(Number(button.dataset.branches)||16)));
+    draw(16);
+  }
+  setupHomeSignal();
+  document.addEventListener("astro:page-load",setupHomeSignal);
+</script>
+
+<style>
+  .home-hero-v5{position:relative;isolation:isolate;overflow:hidden;color:#fffaf3;background:linear-gradient(115deg,#0e0d0e,#19120e 68%,#111)}
+  .home-hero-v5> :global(.container){position:relative;z-index:2}
+  .hero-background{position:absolute;inset:0 0 0 25%;z-index:0;overflow:hidden;mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.85) 28%,#000 55%)}
+  .hero-background :global(img){display:block;width:100%;height:100%;object-fit:cover;object-position:center right}
+  .home-hero-v5::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;background:linear-gradient(90deg,#0e0d0e 0%,rgba(14,13,14,.85) 27%,transparent 75%)}
+  .hero-layout{display:grid;grid-template-columns:minmax(0,1.07fr) minmax(0,.93fr);align-items:center;gap:clamp(1.5rem,4vw,4.5rem);min-height:clamp(520px,49vw,660px);padding:clamp(3rem,6vw,5.5rem) 0}
+  .hero-content{z-index:2;position:relative;min-width:0}
+  .eyebrow,.section-eyebrow{font:700 .73rem/1.5 var(--font-mono);letter-spacing:.12em;text-transform:uppercase}.hero-content .eyebrow{color:#f7a64a}
+  .hero-content h1{font:900 clamp(3.4rem,6.2vw,6.8rem)/.95 Arial,Helvetica,sans-serif;letter-spacing:-.07em;margin:2rem 0 1.75rem;overflow-wrap:break-word}
+  .hero-content h1 em,.bio-main h2 em,.signal-copy h2 em{display:block;font-style:normal;color:#f7a64a}
+  .hero-content h1 em{display:inline;color:#f7a64a}
+  .hero-content h1{white-space:nowrap;letter-spacing:-.055em}
+  .hero-content .hero-person-name{white-space:normal;overflow-wrap:normal;max-width:9.5ch;font-size:clamp(3rem,5.4vw,6rem);line-height:.95;letter-spacing:-.06em}
+  .hero-content .hero-person-name span,.hero-content .hero-person-name em{display:block;white-space:nowrap}
+  .hero-content .hero-person-name em{color:#f7a64a}
+  .hero-role{display:flex;align-items:center;gap:.8rem;font-size:.77rem;font-weight:700;letter-spacing:.08em;line-height:1.5;text-transform:uppercase;color:#f5ad60}.hero-role span{display:block;width:36px;height:2px;background:currentColor;flex:0 0 auto}
+  .hero-intro{max-width:530px;font-size:clamp(1rem,1.5vw,1.2rem);line-height:1.7;color:#d7c6b4;margin:1.4rem 0}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:2rem}.hero-actions a,.dark-link{display:inline-flex;align-items:center;justify-content:center;gap:1.2rem;min-height:50px;padding:.95rem 1.3rem;font-size:.75rem;font-weight:800;letter-spacing:.03em;text-transform:uppercase;text-decoration:none}
+  .action-primary{background:#f7a64a;color:#16110d!important}.action-outline{border:1px solid #947359;color:#fffaf3!important}.hero-actions a:hover,.dark-link:hover{transform:translateY(-2px)}
+  .hero-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:min(100%,570px);margin:0;padding:0;color:#fffaf3}
+  .hero-stats>div{min-width:0;padding:0 clamp(.8rem,1.5vw,1.35rem);border-left:1px solid #6e5138}
+  .hero-stats>div:first-child{padding-left:0;border-left:0}
+  .hero-stats dt{font:900 clamp(1.8rem,2.7vw,2.7rem)/1 Arial,Helvetica,sans-serif;letter-spacing:-.05em}
+  .hero-stats dd{margin:.42rem 0 0;color:#f7a64a;font:700 clamp(.52rem,.62vw,.64rem)/1.35 var(--font-mono);letter-spacing:.08em;text-transform:uppercase}
+  .hero-image-space{min-width:0;min-height:400px;pointer-events:none}
+  .hero-bottom{display:flex;justify-content:space-between;padding:1rem 0;border-top:1px solid #544332;font:.7rem var(--font-mono);letter-spacing:.12em;text-transform:uppercase;color:#cab39c}.hero-bottom a{text-decoration:none}
+  .home-bio{background:linear-gradient(135deg,#f7f0e6,#f0e4d5)}.bio-layout{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(2rem,7vw,7rem);align-items:start}
+  .bio-main h2{font-size:clamp(2.55rem,4.6vw,4.6rem);letter-spacing:-.065em;line-height:1.08;margin:2rem 0 0}.bio-main h2 em{color:#ac6323}.bio-side{padding-top:3rem}.bio-side p{font-size:clamp(1rem,1.4vw,1.23rem);line-height:1.72;color:#5c4d3d;margin:0 0 1.5rem}.bio-tags{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.6rem}.bio-tags span{font:600 .7rem var(--font-mono);padding:.6rem .75rem;border:1px solid #d1b58c;color:#845c2d}.dark-link{color:#fffaf3;background:#111}
+  .section-eyebrow{margin:0 0 1.4rem;color:#ac6323}.section-eyebrow span{margin-right:.8rem;color:#c9782e}
+  .section-heading{margin-bottom:clamp(1.5rem,3vw,3rem)}.heading-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);align-items:end;gap:clamp(1.5rem,5vw,5rem)}.heading-grid h2{font-size:clamp(2.6rem,4.6vw,5rem);line-height:1.02;letter-spacing:-.055em;margin:0;max-width:700px}.heading-grid p{margin:0 0 1.2rem;font-size:1rem;line-height:1.7}.heading-grid a,.inline-link{display:inline-flex;align-items:center;text-decoration:none;text-transform:uppercase;font-size:.8rem;font-weight:800;border-bottom:1px solid currentColor;padding:.3rem 0}
+  /* SELECTED WORK — match the approved v5 composition; scoped to Home only. */
+  .home-work{background:#151313;color:#fff5e8;padding:clamp(80px,10vw,146px) 0;font-family:Arial,Helvetica,sans-serif}
+  .selected-work-heading{margin-bottom:45px}
+  .selected-eyebrow{display:flex;align-items:center;gap:14px;margin:0 0 27px;color:#ffad56;font:700 11px/1.5 var(--font-mono,monospace);letter-spacing:.13em;text-transform:uppercase}
+  .selected-eyebrow span:nth-child(2){opacity:.8}.selected-rule{display:block;width:36px;height:1px;background:#ffad56;margin-right:2px}
+  .selected-title-grid{display:grid;grid-template-columns:1.15fr .85fr;align-items:end;gap:6vw}
+  .selected-title-grid h2{max-width:580px;margin:0;color:#fff5e8;font:800 clamp(39px,4.6vw,70px)/1.07 Arial,Helvetica,sans-serif;letter-spacing:-.06em}
+  .selected-intro p{font:400 16px/1.8 Arial,Helvetica,sans-serif;color:#bcae9d;max-width:510px;margin:0 0 25px}
+  .selected-intro a{display:inline-flex;align-items:center;gap:5px;color:#ffad56;text-decoration:none;text-transform:uppercase;font:800 15px/1.3 Arial,Helvetica,sans-serif;border-bottom:1px solid #ffad56;padding-bottom:10px}
+  .selected-intro a:hover{color:#ffd39b}
+  .selected-feature-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+  .selected-feature-card{min-width:0;display:flex;flex-direction:column;min-height:440px;border:1px solid #3c2d20;background:#231c17;color:#fff5e8;text-decoration:none;transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .35s,box-shadow .35s}
+  .selected-feature-card:hover{transform:translateY(-8px);border-color:#ffad56;box-shadow:0 25px 50px #0005}
+  .selected-feature-card:focus-visible{outline:2px solid #ffad56;outline-offset:4px}
+  .selected-feature-art{height:235px;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#ffffff}
+  .selected-feature-art::after{content:"";position:absolute;inset:12px;border:1px solid #ce915326;pointer-events:none}
+  .selected-feature-art :global(img){display:block;width:100%;height:100%;object-fit:contain;padding:10px 16px;background:#ffffff;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+  .selected-feature-card:hover .selected-feature-art :global(img){transform:scale(1.025)}
+  .selected-feature-kicker,.selected-feature-date{position:absolute;z-index:1;padding:7px 8px;background:#fff9f0dd;color:#874f18;font:10px/1.3 var(--font-mono,monospace);letter-spacing:.04em}
+  .selected-feature-kicker{left:20px;top:20px}.selected-feature-date{right:20px;bottom:20px}
+  .selected-feature-details{display:flex;flex-direction:column;flex:1;gap:16px;padding:28px 26px}
+  .selected-feature-counter{color:#bd8b5c;font:10px var(--font-mono,monospace)}
+  .selected-feature-details h3{flex:1;color:#fff5e8;font:700 clamp(18px,1.5vw,24px)/1.35 Arial,Helvetica,sans-serif;letter-spacing:-.035em;margin:0}
+  .selected-feature-open{display:block;border-top:1px solid #4f3623;padding-top:14px;color:#ffad56;font:11px var(--font-mono,monospace)}
+  @media(max-width:900px){.selected-feature-grid{gap:10px}.selected-feature-details{padding:23px 20px}}
+  @media(max-width:700px){.selected-title-grid{grid-template-columns:1fr;gap:35px}.selected-work-heading{margin-bottom:30px}.selected-feature-grid{grid-template-columns:1fr;gap:15px}.selected-feature-card{min-height:380px}.selected-feature-art{height:230px}.selected-feature-details h3{font-size:22px}}
+  @media(prefers-reduced-motion:reduce){.selected-feature-card,.selected-feature-art :global(img){transition:none}}
+  .home-services{background:#f6f1ea}.home-services .heading-grid p{color:#655547}.service-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.1rem;margin-bottom:2rem}.service-card{min-width:0;text-decoration:none;color:inherit;border:1px solid #dac9b8;background:#fffaf3}.service-card:hover{transform:translateY(-3px)}.service-image{aspect-ratio:4/3;overflow:hidden;background:#ffffff}.service-image :global(img){display:block;width:100%;height:100%;object-fit:contain}.service-caption{padding:1rem;display:grid;grid-template-columns:1fr auto;gap:.55rem}.service-caption span:first-child{grid-column:1/-1;font:.66rem var(--font-mono);color:#826a55}.service-caption h3{margin:0;font-size:1.3rem;line-height:1.25}.service-caption span:last-child{font-size:1.5rem;color:#bc6b19}
+  .home-signal{color:#fff6ea;background:#21170f;position:relative;overflow:hidden}
+  .home-signal::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 80% 50%,#804b1b1e,transparent 55%);pointer-events:none}
+  .signal-layout{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(35px,8vw,110px);align-items:center;position:relative}
+  .home-signal .section-eyebrow{color:#ffad56}
+  .signal-copy h2{font-size:clamp(2.5rem,4.7vw,5rem);line-height:.98;letter-spacing:-.06em;margin:1rem 0 1.5rem}
+  .signal-copy h2 em{color:#ffad56}
+  .signal-copy p:not(.section-eyebrow){color:#c7b6a3;line-height:1.8;font-size:16px;max-width:480px}
+  .signal-controls{display:flex;flex-wrap:wrap;gap:8px;margin:27px 0 10px}
+  .signal-controls button{cursor:pointer;min-width:54px;border:1px solid #7c5b3d;color:#eec89d;background:transparent;font:700 13px var(--font-mono,monospace);padding:11px 12px;transition:background .25s,color .25s}
+  .signal-controls button:hover,.signal-controls button[aria-pressed="true"]{background:#ffad56;border-color:#ffad56;color:#16100b}
+  .signal-controls button:focus-visible{outline:2px solid #fff;outline-offset:3px}
+  .signal-link{display:inline-block;color:#ffad56;text-transform:uppercase;text-decoration:none;font-size:.8rem;border-bottom:1px solid currentColor;padding-bottom:.3rem;margin-top:25px}
+  .signal-graphic{min-width:0;border:1px solid #694722;background:linear-gradient(160deg,#15110e,#2a1d13);padding:24px;position:relative;box-shadow:0 27px 45px #09080733}
+  .graphic-meta{display:flex;justify-content:space-between;gap:10px;color:#e4bc91;font:10px var(--font-mono,monospace);letter-spacing:.09em}
+  .signal-graphic svg{width:100%;display:block;margin-top:12px;max-height:400px;overflow:hidden}
+  .signal-graphic .root-line,.signal-graphic :global(.branch-line){fill:none;stroke:url(#drbulja-signal-gradient);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+  .signal-graphic .root-line{stroke-width:2.6}
+  .signal-graphic :global(.branch-line){stroke-dasharray:900;stroke-dashoffset:900;animation:drbulja-signal-draw .75s cubic-bezier(.16,1,.3,1) forwards}
+  .signal-graphic .root-node{fill:#fcb565;filter:drop-shadow(0 0 6px #ffad57bb)}
+  .signal-graphic :global(.branch-node){fill:#ffbd73}
+  .graphic-note{font:10px var(--font-mono,monospace);text-align:center;letter-spacing:.06em;color:#ba9b7d;border-top:1px solid #563b24;padding:18px 0 0;margin:0}
+  @keyframes drbulja-signal-draw{to{stroke-dashoffset:0}}
+  @media(prefers-reduced-motion:reduce){.signal-graphic :global(.branch-line){animation:none;stroke-dashoffset:0}}
+  .home-articles{background:#fffaf3}.home-articles .heading-grid p{color:#776657}.article-card{background:#f6f1ea;border:1px solid #dbcfc0;min-width:0;padding:1rem}.article-card :global(.post-card__image img){object-fit:contain}
+  .reveal{transition:opacity .55s,transform .55s}.reveal.is-pending:not(.is-visible){opacity:0;transform:translateY(22px)}
+  @media(max-width:920px){.hero-layout{grid-template-columns:1.1fr .9fr;gap:1.5rem}.hero-content h1{font-size:clamp(3rem,6vw,5rem)}.signal-layout{grid-template-columns:1fr}.hero-image-space{min-height:350px}}
+  @media(max-width:700px){.hero-content .hero-person-name{font-size:clamp(2.2rem,9vw,4.1rem)}
+  .hero-layout{grid-template-columns:1fr;padding:3.5rem 0 2.5rem}.hero-image-space{display:none}.hero-background{inset:0;opacity:.35;mask-image:none}.home-hero-v5::after{background:linear-gradient(90deg,rgba(14,13,14,.94),rgba(14,13,14,.72))}.bio-layout,.heading-grid{grid-template-columns:1fr}.bio-side{padding-top:0}.service-grid{grid-template-columns:1fr 1fr}.hero-content h1{font-size:clamp(3rem,11vw,4.6rem)}.hero-stats{margin-top:1.6rem}.hero-stats>div{padding-inline:.65rem}.hero-stats dt{font-size:clamp(1.5rem,7vw,2.2rem)}.bio-main h2,.heading-grid h2{font-size:clamp(2.2rem,8vw,3.5rem)}}
+  @media(max-width:470px){.service-grid{grid-template-columns:1fr}.hero-actions{flex-direction:column;align-items:stretch}.hero-actions a{width:100%}.hero-bottom{gap:1rem;flex-wrap:wrap}.signal-controls button{min-width:56px}}
+  @media(prefers-reduced-motion:reduce){.reveal{transition:none}.reveal.is-pending:not(.is-visible){opacity:1;transform:none}}
+
+  /* Six 1550×619 hero banners: intrinsic ratio, full canvas, no cropping. */
+  .home-hero-v5{aspect-ratio:1550 / 619;min-height:0}
+  .hero-background{inset:0;mask-image:none;opacity:1}
+  .hero-background :global(img){width:100%;height:100%;object-fit:contain;object-position:center;display:block}
+  .home-hero-v5::after{background:linear-gradient(90deg,rgba(14,13,14,.76) 0%,rgba(14,13,14,.25) 29%,transparent 53%)}
+  .hero-layout{min-height:0;padding:clamp(1.25rem,3.2vw,3rem) 0}
+  .hero-image-space{min-height:0}
+  .hero-content h1{font-size:clamp(2.5rem,5vw,5.8rem);margin:clamp(.7rem,2vw,1.5rem) 0}
+  .hero-intro{margin:.8rem 0;line-height:1.5}
+  .hero-actions{margin-top:1.25rem}
+  @media(max-width:950px){
+    .home-hero-v5{aspect-ratio:auto;min-height:0}
+    .hero-background{inset:0 0 auto 0;width:100%;aspect-ratio:1550 / 619;height:auto;opacity:1;mask-image:none}
+    .hero-background :global(img){height:100%;object-fit:contain}
+    .home-hero-v5::after{display:none}
+    .hero-layout{padding:calc(39.9355vw + 1.4rem) 0 2rem;grid-template-columns:1fr}
+    .hero-content h1{font-size:clamp(2.6rem,9vw,4.6rem)}
+    .hero-image-space{display:none}
+  }
+
+  /* Prevent upscaling the 1550×619 source on wide desktop screens. */
+  @media (min-width:951px) {
+    .home-hero-v5 { aspect-ratio:auto; height:min(39.9355vw,619px); max-height:619px; min-height:0; }
+    .hero-background { inset:0; display:flex; justify-content:center; align-items:center; }
+    .hero-background :global(img) { width:100%; max-width:1550px; height:auto; max-height:619px; aspect-ratio:1550 / 619; object-fit:contain; object-position:center; }
+  }
+
+  /* Home Hero desktop composition: preserve the approved art, move actions/divider into the unused lower area. */
+  @media (min-width:1100px) {
+    .home-hero-v5 > :global(.container) {
+      height:100%;
+      display:flex;
+      flex-direction:column;
+    }
+    .hero-layout {
+      flex:1 1 auto;
+      width:100%;
+      min-height:0;
+      align-items:stretch;
+      padding-top:clamp(1.5rem,2.8vw,2.75rem);
+      padding-bottom:clamp(1rem,1.7vw,1.75rem);
+    }
+    .hero-portrait-wrap {
+      top:clamp(-120px,-6vw,-80px);
+    }
+    .hero-portrait-frame {
+      height:calc(min(600px,90%) + clamp(70px,4vw,90px));
+      max-height:none;
+      transform:translateY(clamp(70px,4vw,90px));
+    }
+    .hero-content {
+      height:100%;
+      display:flex;
+      flex-direction:column;
+      align-items:flex-start;
+      /* Share free vertical space across ALL five content groups. */
+      justify-content:space-between;
+      gap:clamp(.65rem,1.3vw,1.2rem);
+    }
+    .hero-content h1 { margin:0; }
+    .hero-content .hero-role { margin:0; }
+    .hero-content .hero-intro { margin:0; }
+    .hero-content .eyebrow,
+    .hero-content .hero-role,
+    .hero-content .hero-intro { max-width:520px; }
+    .hero-intro { width:100%; max-width:500px; }
+    .hero-actions {
+      width:100%;
+      margin-top:0;
+      padding-top:0;
+      flex-shrink:0;
+    }
+    .hero-bottom {
+      margin-top:0;
+      flex:0 0 auto;
+      width:100%;
+      padding-top:1rem;
+      padding-bottom:1rem;
+    }
+  }
+</style>

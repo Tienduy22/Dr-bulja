@@ -1,0 +1,86 @@
+---
+import { localizePath } from "@site/config/url-policy";
+import { resolveSiteLocale } from "@site/config/locale";
+import { Image } from "emdash/ui";
+import { Prose } from "@components/content";
+import type { ProductCardDataProps } from "@components/product";
+import { ProductCard } from "@components/product";
+interface ArchiveLink {label:string;href:string}
+interface Labels {eyebrow:string;title:string;summary:string;all:string;empty:string;pagination:string;type:string;tags:string;[key:string]:string}
+interface Props {products?:readonly ProductCardDataProps[];types?:readonly ArchiveLink[];allHref:string;labels:Labels;heroImage?:unknown;editorialHtml?:string|null;editorialFigures?:readonly {key:string;image:unknown}[];titleEdit?:Record<string,unknown>;archiveCopy?:Record<string,string>;[key:string]:unknown}
+const {products=[],types=[],allHref,labels,heroImage,editorialHtml,editorialFigures=[],titleEdit={},archiveCopy={}}=Astro.props;
+const locale=resolveSiteLocale(Astro.currentLocale);
+---
+<div class="v5-product-page">
+ <section class={`archive-hero archive-hero-products dr-full-bleed-hero ${heroImage ? "dr-has-hero-image" : ""}`}>{heroImage&&<div class="dr-hero-background" aria-hidden="true"><Image image={heroImage as any}/></div>}<div class="shell archive-hero-inner"><div><div class="eyebrow"><span>ARCHIVE</span> PRODUCTS</div><h1 {...titleEdit}>{archiveCopy.archive_headline}</h1><p>{labels.summary}</p><div class="archive-meta"><span>{String(products.length).padStart(3,"0")} ORIGINAL TITLES</span><span>{archiveCopy.archive_domain_label}</span></div></div></div></section>
+ {editorialHtml?.trim()&&<div class="shell v5-product-editorial"><Prose html={editorialHtml} figures={editorialFigures}/></div>}
+ <section class="archive-body archive-body-products" id="product-index"><div class="shell"><div class="archive-toolbar"><div class="archive-counter"><strong>{products.length}</strong><span>{archiveCopy.archive_this_page_label}</span></div><label class="archive-search-wrap"><span>{archiveCopy.archive_filter_label}</span><input type="search" data-v5-product-filter placeholder={archiveCopy.archive_filter_placeholder} /></label></div>
+ <div class="product-deck" data-v5-product-deck>
+  {products.map((product,i)=><div class="v5-product-card reveal is-visible" data-v5-product-title={product.title.toLocaleLowerCase()}><span class="v5-product-index">{String(i+1).padStart(2,"0")} / {archiveCopy.archive_index_label}</span><ProductCard {...product} imageFlush={true} showExcerpt={false} metaSections={["types"]} metaShowLabels={false} typesLabel={labels.type} tagsLabel={labels.tags}/></div>)}
+ </div>
+ {products.length===0&&<p class="empty-state">{labels.empty}</p>}
+ <p class="empty-state" data-v5-product-empty hidden>{archiveCopy.archive_no_matches}</p>
+
+ {types.length>0&&<div class="quick-links"><a href={allHref}>{labels.all}</a>{types.map(type=><a href={type.href}>{type.label}</a>)}</div>}
+ </div></section>
+ <section class="archive-end"><div class="shell"><h2>{archiveCopy.archive_cta_title}</h2><a href={localizePath("/contact",locale)} class="button orange">{archiveCopy.archive_cta_label} ↗</a></div></section>
+</div>
+<script>document.querySelectorAll<HTMLElement>(".v5-product-page").forEach(root=>{const input=root.querySelector<HTMLInputElement>("[data-v5-product-filter]");const cards=[...root.querySelectorAll<HTMLElement>("[data-v5-product-title]")];input?.addEventListener("input",()=>{let n=0;for(const card of cards){const yes=(card.dataset.v5ProductTitle||"").includes(input.value.toLocaleLowerCase().trim());card.hidden=!yes;if(yes)n++;}const empty=root.querySelector<HTMLElement>("[data-v5-product-empty]");if(empty)empty.hidden=n!==0;});});</script>
+<style>
+/* Products: repurpose existing CMS hero artwork as a full-width background. */
+.v5-product-page .dr-full-bleed-hero{position:relative;isolation:isolate;overflow:hidden}
+.v5-product-page .dr-hero-background{position:absolute;inset:0;z-index:0;pointer-events:none}
+.v5-product-page .dr-hero-background :global(picture){display:block;width:100%;height:100%}
+.v5-product-page .dr-hero-background :global(img){display:block;width:100%;height:100%;object-fit:cover;object-position:75% center}
+.v5-product-page .dr-has-hero-image::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,#0e0b0af7 0%,#150e0be8 30%,#170f0b8c 50%,#120d0a14 72%,transparent 100%)}
+.v5-product-page .dr-has-hero-image .archive-hero-inner{display:flex;align-items:center;justify-content:flex-start;position:relative;z-index:2}
+.v5-product-page .dr-has-hero-image .archive-hero-inner>div:first-child{width:min(100%,520px);min-width:0}
+.v5-product-page .dr-has-hero-image .archive-meta{flex-wrap:wrap}
+.v5-product-page .dr-has-hero-image p{color:#eee0d2;text-shadow:0 1px 2px #0009}
+.v5-product-page .dr-has-hero-image h1{text-shadow:0 2px 14px #0006}
+@media(max-width:700px){.v5-product-page .dr-has-hero-image .archive-hero-inner>div:first-child{width:100%}.v5-product-page .dr-hero-background :global(picture){display:block;width:100%;height:100%}
+.v5-product-page .dr-hero-background :global(img){object-position:70% center}.v5-product-page .dr-has-hero-image::after{background:linear-gradient(90deg,#120e0dec,#120e0dd9 58%,#120e0d88)}}
+
+/* Product archive ONLY: neutral white image canvas instead of beige letterbox. */
+.v5-product-page .product-deck :global(.product-card__image),
+.v5-product-page .product-deck :global(.product-card__image-link),
+.v5-product-page .product-deck :global(.product-card__image picture),
+.v5-product-page .product-deck :global(.product-card__image img),
+.v5-product-page .product-deck :global(.product-card__placeholder) {
+  background: #fff !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+.v5-product-page .product-deck .v5-product-card :global(.product-card--image-flush .product-card__image img) {
+  display: block;
+  width: 100%;
+  height: 100% !important;
+  object-fit: contain;
+}
+.v5-product-page .product-deck .v5-product-card :global(.product-card--image-flush .product-card__image) {
+  aspect-ratio: 4 / 3 !important;
+  height: auto !important;
+  overflow: hidden !important;
+}
+.v5-product-page .product-deck .v5-product-card :global(.product-card--image-flush .product-card__image-link),
+.v5-product-page .product-deck .v5-product-card :global(.product-card--image-flush .product-card__image picture) {
+  display: block;
+  width: 100%;
+  height: 100% !important;
+}
+.v5-product-page .product-deck :global(.product-card__title) {
+  min-height: 2.4em;
+}
+.v5-product-page .v5-product-hero-image :global(img){width:100%;height:100%;max-height:290px;object-fit:contain;display:block}
+.v5-product-page .v5-product-hero-image{background:#1b1713;border:1px solid #9a6539;padding:8px}
+.v5-product-editorial{padding:30px 0}.v5-product-editorial :global(.prose){max-width:100%}
+.v5-product-page .product-deck{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;background:transparent;border:0}
+.v5-product-card{min-width:0;display:flex;flex-direction:column;background:#fffaf3;border:1px solid #d4c3ae;padding:15px;transition:transform .3s ease,box-shadow .3s ease}
+.v5-product-page .product-deck .v5-product-card :global(.product-card){height:auto!important;flex:1 1 auto}
+.v5-product-card:hover{transform:translateY(-6px);box-shadow:0 18px 38px #412a1626}
+/* Framing for product images is owned by ProductCard imageFlush mode. */
+.v5-product-index{display:block;font:10px ui-monospace,monospace;letter-spacing:.09em;color:#966735;margin:0 0 13px}
+.v5-product-card[hidden]{display:none!important}.v5-product-pages{padding:35px 0}
+@media(max-width:950px){.v5-product-page .product-deck{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){.v5-product-page .product-deck{grid-template-columns:1fr}}
+</style>

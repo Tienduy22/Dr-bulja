@@ -1,0 +1,222 @@
+{
+  "name": "Dr Bulja - seven-language Astro/EmDash overwrite patch",
+  "date": "2026-11-19",
+  "baselineArchive": "client-drbulja-redesign(4).zip",
+  "updatedArchive": "drbulja-7-ngon-ngu-astro-emdash-source.zip",
+  "format": "Relative paths from the root that contains package.json",
+  "includesChanged": 23,
+  "includesNew": 7,
+  "deletions": [],
+  "files": [
+    {
+      "path": "astro.config.mjs",
+      "action": "replace",
+      "originalSha256": "fe2f4eb92efa083c592f74357162157fd3567b96407c09c6e5b8c46c4ed55f43",
+      "patchedSha256": "5b57887543f36814c474890f2f8f4f383396b8c55e73a2f6a5be4f17c30aae21",
+      "bytes": 3584
+    },
+    {
+      "path": "package.json",
+      "action": "replace",
+      "originalSha256": "59a3f7b0f8002995bb33b03efe46ef3d4ac7400dc822c5e7c0f0224219c18bbc",
+      "patchedSha256": "9ab369a14041578807043d042177a5314dd448d5e2d3c36433cf5d2b093cfd5d",
+      "bytes": 3651
+    },
+    {
+      "path": "scripts/verify-i18n-runtime.mjs",
+      "action": "replace",
+      "originalSha256": "1029a90079fc4bd20b15a847da9bd90ecde3a5f836d05a34ddbde676263cae52",
+      "patchedSha256": "73327dd75cf1d730baf4c674484884ae53b9dd2c3f4d0ab759cfbaa72f1e9c95",
+      "bytes": 15187
+    },
+    {
+      "path": "scripts/verify-i18n-topology.mjs",
+      "action": "replace",
+      "originalSha256": "ec78a231fc027a2fec5f16f56829454e68c26944928b24eb1c216e5e4a0574ed",
+      "patchedSha256": "cd48cff37573d58a85221fb9bb0f0168fe465c78ac66ddabf422474ebeb20902",
+      "bytes": 2269
+    },
+    {
+      "path": "scripts/verify-shell-locale.mjs",
+      "action": "replace",
+      "originalSha256": "d5e5aba22804e67fc047f4c719c9dfcf16f42781c55777ae18a797a61210c466",
+      "patchedSha256": "22edf9451bdc7bbe7454e08bd6e07982755b577cca293ecc1aad3bd11d232c54",
+      "bytes": 5467
+    },
+    {
+      "path": "src/layouts/Base.astro",
+      "action": "replace",
+      "originalSha256": "b97726817d0065197550365498d7ec1902b1279ff8b5889cfe29e3808bf8e329",
+      "patchedSha256": "b70468ef1ad772c81eca1a93922028bc0379f22482616f18cda7a1c6e77d1536",
+      "bytes": 11200
+    },
+    {
+      "path": "src/pages/[section].astro",
+      "action": "replace",
+      "originalSha256": "4ba2ee85558ab7c1b893a587045626955cce43e6b82cc83acb757d122abb34e2",
+      "patchedSha256": "cfee01385fd911b61224ebb5f5f93f126362bcb9f3fbd485462de16c0911df95",
+      "bytes": 7607
+    },
+    {
+      "path": "src/pages/index.astro",
+      "action": "replace",
+      "originalSha256": "8e3d4864075054f9a9c008f126ffe1a99988b73548eae6115588357d9e54c7a7",
+      "patchedSha256": "531221379bff4bffe6a6b4ce358362b1b2e43e1f04f79385b9265c2dd0b7b801",
+      "bytes": 7701
+    },
+    {
+      "path": "src/pages/pages/[slug].astro",
+      "action": "replace",
+      "originalSha256": "5dfec3ada6c1ba673196f3ca11924ef2d7648089a71eded81256bc59cf55197d",
+      "patchedSha256": "ddfe1a917e141f8cad68fe6f04afae277e9e809c1435bb3e2a7a8ecf7934d509",
+      "bytes": 3051
+    },
+    {
+      "path": "src/pages/posts/[slug].astro",
+      "action": "replace",
+      "originalSha256": "6378b6c0213b89769f3536d003698a4d826cb4a2edab8fc74824a51fc057bd75",
+      "patchedSha256": "0b2c8ad1f862a968ed0c72695b401c1d721e8930d36d590a587369e194ab1a5f",
+      "bytes": 6734
+    },
+    {
+      "path": "src/pages/products/[slug].astro",
+      "action": "replace",
+      "originalSha256": "a764c10dd59108d090e8efdbb6e210e055c281b794986dea4d579de6dab25904",
+      "patchedSha256": "d01a9716036d830f76337f1fdaf87b443c0f75b1e152260ff7dfbbc504b5136c",
+      "bytes": 6009
+    },
+    {
+      "path": "src/pages/services/[slug].astro",
+      "action": "replace",
+      "originalSha256": "36cec2c262855548ec9580d832b518c7cfdec33ba7f2b68ac42e3b2afa577f28",
+      "patchedSha256": "1cbeb5f1c7c3f2e93fedd7e021131e4c17cbf6938a373340b95849a35fb39220",
+      "bytes": 4073
+    },
+    {
+      "path": "src/queries/page-presentation/page-presentation.ts",
+      "action": "replace",
+      "originalSha256": "fa492ecc1feef3dbc2093258078ac0369d41d950afddebd01dfd249669fc6d5e",
+      "patchedSha256": "0f608cb39652366456eb59b2080ab6428f7b722d970e9f725bc3148b48dd125d",
+      "bytes": 1866
+    },
+    {
+      "path": "src/site/compositions/ApprovedHomepage.astro",
+      "action": "replace",
+      "originalSha256": "a316f177e2692e8c1cebdda6dc8cac56f9bd0e34e628be3d0d4743f6c41d9b07",
+      "patchedSha256": "e14edae9d25f0dc8e6b58247dc368e644ff65f49b1c29ce0aa7808221aef1ade",
+      "bytes": 19828
+    },
+    {
+      "path": "src/site/compositions/ApprovedProducts.astro",
+      "action": "replace",
+      "originalSha256": "4d4c8b0b8f0bb8f50faf96968b5d4ed33ff78cc690d40940722c6335a745f322",
+      "patchedSha256": "2423eac2efd3172d1ac66f528bc8ab02322d6a77bc38627a24b807fbb40e3112",
+      "bytes": 8299
+    },
+    {
+      "path": "src/site/compositions/ApprovedResearches.astro",
+      "action": "replace",
+      "originalSha256": "9af3b4a35a87efaad0ffd57b71d3a8b9076f41e208187dfb8f55c9fba0f5aabd",
+      "patchedSha256": "2a38b1a9923a4eaf3155ec0bb1546bf7dbf021fcde6b4219edf5fa2248d419b9",
+      "bytes": 9109
+    },
+    {
+      "path": "src/site/compositions/ApprovedTutorials.astro",
+      "action": "replace",
+      "originalSha256": "c061364d00542fe1a6ce473cab1bce3c3f4c2166795a885f1ed918a0a7ed14b9",
+      "patchedSha256": "6f5ea2f787fdd6555614ae0ee45ef7018385b24a046156522b070c37965580e7",
+      "bytes": 5021
+    },
+    {
+      "path": "src/site/config/locale-navigation.ts",
+      "action": "replace",
+      "originalSha256": "93b19f5fb8a799db8137ac59990f4ea09b33504c124dd7efd175df1e382884a4",
+      "patchedSha256": "8294084730d51c943de1716c5e0b1973fcf545d0e1ba9a69e1a6a018a26b0722",
+      "bytes": 2897
+    },
+    {
+      "path": "src/site/config/locale.ts",
+      "action": "replace",
+      "originalSha256": "585744dc31608d7884705b83e4ba113c219bef5109d1dbb4f6a6ee6aaf2dcf14",
+      "patchedSha256": "1b707cc7ebbb54b3fb2928513ad64e59476dde81431b187cf50c9b19be3e71bd",
+      "bytes": 4064
+    },
+    {
+      "path": "src/site/config/messages.ts",
+      "action": "replace",
+      "originalSha256": "cebb54871f3158b23d56fa6fac6499ca3fef9c1f755e2304e347664665b6f405",
+      "patchedSha256": "e5516419ea3ca728474fa76adef922e76dd94182594182ff7c6a0ad09f9bd28f",
+      "bytes": 19765
+    },
+    {
+      "path": "src/site/config/url-policy.ts",
+      "action": "replace",
+      "originalSha256": "d1d9ff4747e95292e566e4ea4af4b29a69c7e3d8682fe5bb929781011f9e6add",
+      "patchedSha256": "a08d14d0460027df06330a206e7928690ba0b04b3dd2320e4cc1ddf73403691a",
+      "bytes": 6739
+    },
+    {
+      "path": "src/site/shell/ApprovedGlobalFooter.astro",
+      "action": "replace",
+      "originalSha256": "e3b06e001308dfec5d986a7b3b281cfe08dc2d8b31490cea16a9cde97514f9f3",
+      "patchedSha256": "7e1fb9598dcb79db02ba97d6f8884fa328a158b4a3682fa1c4a3bd642e82cfb8",
+      "bytes": 5245
+    },
+    {
+      "path": "src/site/shell/ApprovedGlobalHeader.astro",
+      "action": "replace",
+      "originalSha256": "0fdf58b35618e1f45a56233e3ae765e09a0b661d5cec91083a38c2e43c24cbee",
+      "patchedSha256": "ee78d054a650a2b6fb741e24b4dd1cbea13f2c8d136be535cc62bc3565d492ac",
+      "bytes": 3439
+    },
+    {
+      "path": "docs/i18n/README.md",
+      "action": "add",
+      "originalSha256": null,
+      "patchedSha256": "303c5e142e42153168848adba289c755e5a3fd9630ca49da4b1b6ef8f3c6fe3f",
+      "bytes": 7192
+    },
+    {
+      "path": "docs/i18n/rf-amplifiers-drafts.json",
+      "action": "add",
+      "originalSha256": null,
+      "patchedSha256": "58599f6f714de23030f497abe1c99fc68efd4e101536f12b7d7d717d86980821",
+      "bytes": 12903
+    },
+    {
+      "path": "scripts/verify-drbulja-i18n-source.mjs",
+      "action": "add",
+      "originalSha256": null,
+      "patchedSha256": "880342849e714bdffa136f906ec6811a774375b29870ffc94aca6aa2809285b6",
+      "bytes": 3406
+    },
+    {
+      "path": "src/site/config/locale-registry.json",
+      "action": "add",
+      "originalSha256": null,
+      "patchedSha256": "68d4a40795034e41635b364c2ef00d5569512b22b6f1741178a8fe22882d146d",
+      "bytes": 1009
+    },
+    {
+      "path": "src/site/config/shell-copy.ts",
+      "action": "add",
+      "originalSha256": null,
+      "patchedSha256": "91d35b19fb7c1863689bd255f40d5b7b911c85ee7c4f2fdc7647dc9700c18c08",
+      "bytes": 7127
+    },
+    {
+      "path": "src/site/config/ui-translations.ts",
+      "action": "add",
+      "originalSha256": null,
+      "patchedSha256": "8dbfc05ccc1ab38f729b18c6fda2b3279bddae966d45206d7cea19effe60ad9e",
+      "bytes": 16308
+    },
+    {
+      "path": "src/styles/drb-i18n.css",
+      "action": "add",
+      "originalSha256": null,
+      "patchedSha256": "a633e20da1a17c102b9fa901fff31cf713e9a04da63e6c636756c29bd378f442",
+      "bytes": 2700
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+Independent text-channel Worker. Generate `wrangler.json` using scripts/configure-platform-v2.mjs. All website routes require a trusted service secret. Provider webhook routes have signature verification. Administrative API requires a separate operator secret. Never expose operator secret to the browser.

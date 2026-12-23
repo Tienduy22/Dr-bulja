@@ -1,0 +1,206 @@
+---
+import { legacyHref } from "@site/config/legacy-permalinks";
+import { decodeSlug, getEmDashEntry, getSeoMeta } from "emdash";
+import Base from "@layouts/Base.astro";
+import { resolveMediaUrl } from "@components/media";
+import { toPostCardProps } from "@components/post";
+import { loadListing } from "@queries/listing";
+import { loadSiteIdentity } from "@queries/site-identity";
+import PostDetail from "@site/compositions/PostDetail.astro";
+import {
+	createDateFormatter,
+	resolveSiteLocale,
+    DEFAULT_SITE_LOCALE,
+} from "@site/config/locale";
+import { getSiteMessages } from "@site/config/messages";
+import {
+	collectionIndexHref,
+	entryHref,
+	homeHref,
+	toTermLinks,
+} from "@site/config/url-policy";
+
+const locale = resolveSiteLocale(Astro.currentLocale);
+const messages = getSiteMessages(locale);
+const formatDate = createDateFormatter(locale);
+const slug = decodeSlug(Astro.params.slug);
+
+if (!slug) {
+	return new Response(null, { status: 404 });
+}
+
+const {
+	entry: post,
+	error: postError,
+	cacheHint,
+	fallbackLocale,
+} = await getEmDashEntry("posts", slug, { locale });
+
+if (postError) {
+	console.error(`[post:${locale}:${slug}] Failed to load post:`, postError);
+	return new Response("Unable to load post", { status: 500 });
+}
+
+// Public locale routes are strict: never render a fallback locale under the
+// requested locale URL. Each locale owns its own slug and publish state.
+if (!post || fallbackLocale) {
+	return new Response(null, { status: 404 });
+}
+
+if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
+
+const identityResult = await loadSiteIdentity();
+if (Astro.cache?.enabled) Astro.cache.set(identityResult.cacheHint);
+const { siteTitle } = identityResult.identity;
+
+const featuredImageUrl = resolveMediaUrl(
+	post.data.featured_image,
+	Astro.url.origin,
+);
+const downloadFile = (post.data as unknown as { download_file?: unknown }).download_file;
+const downloadUrl = resolveMediaUrl(downloadFile);
+const downloadFilename =
+	downloadFile && typeof downloadFile === "object" &&
+	typeof (downloadFile as { filename?: unknown }).filename === "string"
+		? (downloadFile as { filename: string }).filename
+		: undefined;
+const originalAuthor = (post.data as unknown as { author_original?: unknown }).author_original;
+
+const seo = getSeoMeta(post, {
+	siteTitle,
+	 siteUrl: (locale === DEFAULT_SITE_LOCALE ? legacyHref("posts", slug) : undefined) ? "https://drbulja.com" : Astro.url.origin,
+	path: ((locale === DEFAULT_SITE_LOCALE ? legacyHref("posts", slug) : undefined) ?? Astro.url.pathname).replace(/\/$/, ""),
+	defaultOgImage: featuredImageUrl,
+});
+
+const categoryLinks = toTermLinks(
+	"category",
+	post.data.terms?.category ?? [],
+	locale,
+);
+const categorySlugs = (post.data.terms?.category ?? []).map((term) => term.slug);
+const detailVariant = categorySlugs.some((category) =>
+	["tutorials", "solutions", "workshops"].includes(category),
+)
+	? "tutorials"
+	: "default";
+const tagLinks = toTermLinks("tag", post.data.terms?.tag ?? [], locale);
+const postHref = entryHref("posts", post, locale);
+const postsIndexHref = collectionIndexHref("posts", locale);
+const presentation = toPostCardProps(post, {
+	href: postHref,
+	categories: categoryLinks,
+	tags: tagLinks,
+	formatDate,
+});
+const detailAuthors = (presentation.authors?.length ?? 0) > 0
+	? presentation.authors!
+	: [{ displayName: originalAuthor === "admin" ? "Dr. Senad Bulja" : (typeof originalAuthor === "string" ? originalAuthor : "Dr. Senad Bulja") }];
+const detailPublished = presentation.published
+	? {
+		...presentation.published,
+		label: new Intl.DateTimeFormat(locale, { day: "2-digit", month: "2-digit", year: "numeric" })
+			.format(new Date(presentation.published.datetime)),
+	}
+	: undefined;
+
+const recentListing = await loadListing("posts", {
+	locale,
+	orderBy: { published_at: "desc" },
+	limit: 4,
+	includeTerms: ["category", "tag"],
+});
+
+if (recentListing.error) {
+	console.error(
+		`[post:${locale}:${slug}] Failed to load related posts:`,
+		recentListing.error,
+	);
+} else if (Astro.cache?.enabled) {
+	Astro.cache.set(recentListing.cacheHint);
+}
+
+const relatedPosts = recentListing.error
+	? []
+	: recentListing.entries
+			.filter((candidate) => candidate.id !== post.id)
+			.slice(0, 3)
+			.map((relatedPost) =>
+				toPostCardProps(relatedPost, {
+					href: entryHref("posts", relatedPost, locale),
+					categories: toTermLinks(
+						"category",
+						recentListing.getTerms("category", relatedPost.data.id),
+						locale,
+					),
+					tags: toTermLinks(
+						"tag",
+						recentListing.getTerms("tag", relatedPost.data.id),
+						locale,
+					),
+					formatDate,
+				}),
+			);
+
+const breadcrumbs = [
+	{ label: messages.shell.home, href: homeHref(locale) },
+	// Show the post's first assigned category in the breadcrumb, not generic "Posts".
+	// Retain the Posts index as a fallback for entries with no category.
+	...(categoryLinks.length > 0
+		? [{ label: categoryLinks[0].label, href: categoryLinks[0].href }]
+		: [{ label: messages.posts.title, href: postsIndexHref }]),
+	{ label: post.data.title, href: postHref },
+];
+---
+
+<Base
+	title={seo.title}
+	pageTitle={seo.ogTitle}
+	description={seo.description}
+	image={seo.ogImage}
+	canonical={seo.canonical}
+	robots={seo.robots}
+	type="article"
+	publishedTime={post.data.publishedAt?.toISOString() ?? null}
+	modifiedTime={post.data.updatedAt.toISOString()}
+	content={{ collection: "posts", id: post.data.id, slug: post.id }}
+>
+	<PostDetail
+		variant={detailVariant}
+		title={post.data.title}
+		excerpt={post.data.excerpt}
+		titleEdit={post.edit.title}
+		summaryEdit={post.edit.excerpt}
+		featuredImage={post.data.featured_image}
+		featuredImageEdit={post.edit.featured_image}
+		content={(post.data as unknown as {content?:import("emdash").PortableTextBlock[]}).content ?? []}
+		html={locale === DEFAULT_SITE_LOCALE ? (post.data as unknown as {content_html?:string}).content_html : undefined}
+		figures={(post.data as unknown as {scientific_figures?: {key:string;image:unknown}[]}).scientific_figures ?? []}
+		{downloadUrl}
+		{downloadFilename}
+		contentId={post.data.id}
+		{breadcrumbs}
+		authors={detailAuthors}
+		published={detailPublished}
+		readingTime={presentation.readingTime}
+		categories={categoryLinks}
+		tags={tagLinks}
+		{relatedPosts}
+		labels={{
+			breadcrumbs: messages.posts.breadcrumbs,
+			post: messages.posts.title,
+			author: messages.posts.author,
+			published: messages.posts.published,
+			readingTime: messages.posts.readingTime,
+			readingTimeUnit: messages.posts.readingTimeUnit,
+			category: messages.posts.category,
+			tags: messages.posts.tags,
+			inThisPost: messages.posts.inThisPost,
+			tocLabel: messages.posts.tocLabel,
+			readNext: messages.posts.readNext,
+			latestPosts: messages.posts.latestPosts,
+			comments: messages.posts.comments,
+			download: messages.posts.download,
+		}}
+	/>
+</Base>

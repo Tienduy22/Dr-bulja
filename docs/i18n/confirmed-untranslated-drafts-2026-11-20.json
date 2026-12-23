@@ -1,0 +1,339 @@
+{
+  "staging": "drbulja-v2-staging",
+  "date": "2026-11-20",
+  "basis": "All 105 posts/list per target locale; content_get for every list-placeholder candidate (102 details). Not a full content_get audit of all 804 translations.",
+  "counts": {
+    "source": {
+      "posts": 105,
+      "pages": 11,
+      "products": 7,
+      "services": 11
+    },
+    "perTargetLocale": 134,
+    "expectedTargetEntries": 804,
+    "postDetailPlaceholdersConfirmed": 40,
+    "postListStalePlaceholderTitles": 62
+  },
+  "blockedDrafts": [
+    {
+      "collection": "posts",
+      "locale": "fr",
+      "id": "01M7SMJJN7DQ1T8CJ7YV8F6K4H",
+      "status": "draft",
+      "evidence": "content_get has untranslated Vietnamese placeholder in current draft title and body",
+      "priority": "critical"
+    },
+    {
+      "collection": "posts",
+      "locale": "fr",
+      "id": "01M7SMFEQ7BEFYK5Z8SDWK6E3W",
+      "status": "draft",
+      "evidence": "content_get has untranslated Vietnamese placeholder in current draft title and body",
+      "priority": "critical"
+    },
+    {
+      "collection": "posts",
+      "locale": "fr",
+      "id": "01M7SJZZE6TW899M0101FSEDZF",
+      "status": "draft",
+      "evidence": "content_get has untranslated Vietnamese placeholder in current draft title and body",
+      "priority": "critical"
+    },
+    {
+      "collection": "posts",
+      "locale": "fr",
+      "id": "01M7SJYHW1EKSY36BHZE8WYWJK",
+      "status": "draft",
+      "evidence": "content_get has untranslated Vietnamese placeholder in current draft title and body",
+      "priority": "critical"
+    },
+    {
+      "collection": "posts",
+      "locale": "fr",
+      "id": "01M7SJVDZ8FDXX93VM7DYF2CFV",
+      "status": "draft",
+      "evidence": "content_get has untranslated Vietnamese placeholder in current draft title and body",
+      "priority": "critical"
+    },
+    {
+      "collection": "posts",
+      "locale": "fr",
+      "id": "01M7SJT0A4XKRG873G09W74MTS",
+      "status": "draft",
+      "evidence": "content_get has untranslated Vietnamese placeholder in current draft title and body",
+      "priority": "critical"
+    },
+    {
+      "collection": "posts",
+      "locale": "fr",
+      "id": "01M7SJPMJ42H3TCAPP14D7NM73",
+      "status": "draft",
+      "evidence": "content_get has untranslated Vietnamese placeholder in current draft title and body",
+      "priority": "critical"
+    },
+    {
+      "collection": "posts",
+      "locale": "fr",
+      "id": "01M7SJN786W4MQM9CKRRMN32Y5",
+      "status": "draft",
+      "evidence": "content_get has untranslated Vietnamese placeholder in current draft title and body",
+      "priority": "critical"
+    },
+    {
+      "collection": "posts",
+      "locale": "de",
+      "id": "01M7SMJSBGMB6HPD1S24645HY6",
+      "status": "draft",
+      "evidence": "content_get has untranslated Vietnamese placeholder in current draft title and body",
+      "priority": "critical"
+    },
+    {
+      "collection": "posts",
+      "locale": "de",
+      "id": "01M7SMFNNXS368PHX6FKBB03GZ",
+      "status": "draft",
+      "evidence": "content_get has untranslated Vietnamese placeholder in current draft title and body",
+      "priority": "critical"
+    },
+    {
+      "collection": "posts",
+      "locale": "de",
+      "id": "01M7SJYT8JDW1RKHWQSD8Q8AKV",
+      "status": "draft",
+      "evidence": "content_get has untranslated Vietnamese placeholder in current draft title and body",
+      "priority": "critical"
+    },
+    {
+      "collection": "posts",
+      "locale": "de",
+      "id": "01M7SJVMGX2QNAMT2P6ZC3007R",
+      "status": "draft",
+      "evidence": "content_get has untranslated Vietnamese placeholder in current draft title and body",
+      "priority": "critical"
+    },
+    {
+      "collection": "posts",
+      "locale": "de",
+      "id": "01M7SJT7BW8C25B7YG0423EHXX",
+      "status": "draft",
+      "evidence": "content_get has untranslated Vietnamese placeholder in current draft title and body",
+      "priority": "critical"
+    },
+    {
+      "collection": "posts",
+      "locale": "de",
+      "id": "01M7SJPWJ0XPBYPB5PADJC3J29",
+      "status": "draft",
+      "evidence": "content_get has untranslated Vietnamese placeholder in current draft title and body",
+      "priority": "critical"
+    },
+    {
+      "collection": "posts",
+      "locale": "de",
+      "id": "01M7SJNEDAYY6CNP1H6AZECVZ3",
+      "status": "draft",
+      "evidence": "content_get has untranslated Vietnamese placeholder in current draft title and body",
+      "priority": "critical"
+    },
+    {
+      "collection": "posts",
+      "locale": "es",
+      "id": "01M7SMK018WKCVBSSXS5F4HHC7",
+      "status": "draft",
+      "evidence": "content_get has untranslated Vietnamese placeholder in current draft title and body",
+      "priority": "critical"
+    },
+    {
+      "collection": "posts",
+      "locale": "es",
+      "id": "01M7SMFWT1Y9DW8PHAJQ61QB1N",
+      "status": "draft",
+      "evidence": "content_get has untranslated Vietnamese placeholder in current draft title and body",
+      "priority": "critical"
+    },
+    {
+      "collection": "posts",
+      "locale": "es",
+      "id": "01M7SJVV0YAQPYXA2J3FHXDDMD",
+      "status": "draft",
+      "evidence": "content_get has untranslated Vietnamese placeholder in current draft title and body",
+      "priority": "critical"
+    },
+    {
+      "collection": "posts",
+      "locale": "es",
+      "id": "01M7SJTE2KJ1TACBM343HX64VF",
+      "status": "draft",
+      "evidence": "content_get has untranslated Vietnamese placeholder in current draft title and body",
+      "priority": "critical"
+    },
+    {
+      "collection": "posts",
+      "locale": "es",
+      "id": "01M7SJQ4SF9Z06X74G1WRZXE62",
+      "status": "draft",
+      "evidence": "content_get has untranslated Vietnamese placeholder in current draft title and body",
+      "priority": "critical"
+    },
+    {
+      "collection": "posts",
+      "locale": "es",
+      "id": "01M7SJNNQ4TRVVQHEHW1RKWW6E",
+      "status": "draft",
+      "evidence": "content_get has untranslated Vietnamese placeholder in current draft title and body",
+      "priority": "critical"
+    },
+    {
+      "collection": "posts",
+      "locale": "ja",
+      "id": "01M7SMK6RRTCTP7J37T4A4KAGG",
+      "status": "draft",
+      "evidence": "content_get has untranslated Vietnamese placeholder in current draft title and body",
+      "priority": "critical"
+    },
+    {
+      "collection": "posts",
+      "locale": "ja",
+      "id": "01M7SMG3WK4Q8QT1G1A14FMG5J",
+      "status": "draft",
+      "evidence": "content_get has untranslated Vietnamese placeholder in current draft title and body",
+      "priority": "critical"
+    },
+    {
+      "collection": "posts",
+      "locale": "ja",
+      "id": "01M7SJZ93WZA2GEQBWJ58VPABY",
+      "status": "draft",
+      "evidence": "content_get has untranslated Vietnamese placeholder in current draft title and body",
+      "priority": "critical"
+    },
+    {
+      "collection": "posts",
+      "locale": "ja",
+      "id": "01M7SJTN23TB8BM57CW0E7DG7S",
+      "status": "draft",
+      "evidence": "content_get has untranslated Vietnamese placeholder in current draft title and body",
+      "priority": "critical"
+    },
+    {
+      "collection": "posts",
+      "locale": "ja",
+      "id": "01M7SJQCKGABJGYDMWQD5Y0DWC",
+      "status": "draft",
+      "evidence": "content_get has untranslated Vietnamese placeholder in current draft title and body",
+      "priority": "critical"
+    },
+    {
+      "collection": "posts",
+      "locale": "ja",
+      "id": "01M7SJNXKYDWGG7ZSZ2TTNPK6G",
+      "status": "draft",
+      "evidence": "content_get has untranslated Vietnamese placeholder in current draft title and body",
+      "priority": "critical"
+    },
+    {
+      "collection": "posts",
+      "locale": "ko",
+      "id": "01M7SMKDZAXHFP12SV6MVK8EQ3",
+      "status": "draft",
+      "evidence": "content_get has untranslated Vietnamese placeholder in current draft title and body",
+      "priority": "critical"
+    },
+    {
+      "collection": "posts",
+      "locale": "ko",
+      "id": "01M7SMGATBW70A6MKVXH45W8XH",
+      "status": "draft",
+      "evidence": "content_get has untranslated Vietnamese placeholder in current draft title and body",
+      "priority": "critical"
+    },
+    {
+      "collection": "posts",
+      "locale": "ko",
+      "id": "01M7SJZGFB50Z8V97VCWT7NSBP",
+      "status": "draft",
+      "evidence": "content_get has untranslated Vietnamese placeholder in current draft title and body",
+      "priority": "critical"
+    },
+    {
+      "collection": "posts",
+      "locale": "ko",
+      "id": "01M7SJW8P9H48P76RHH07BQF8S",
+      "status": "draft",
+      "evidence": "content_get has untranslated Vietnamese placeholder in current draft title and body",
+      "priority": "critical"
+    },
+    {
+      "collection": "posts",
+      "locale": "ko",
+      "id": "01M7SJQMFN2KKNBNH7JJ46ZVD6",
+      "status": "draft",
+      "evidence": "content_get has untranslated Vietnamese placeholder in current draft title and body",
+      "priority": "critical"
+    },
+    {
+      "collection": "posts",
+      "locale": "ko",
+      "id": "01M7SJP5FHDFWYEK3202RQ1VD7",
+      "status": "draft",
+      "evidence": "content_get has untranslated Vietnamese placeholder in current draft title and body",
+      "priority": "critical"
+    },
+    {
+      "collection": "posts",
+      "locale": "zh-CN",
+      "id": "01M7SN893F195S7QKTYP8XWTSQ",
+      "status": "draft",
+      "evidence": "content_get has untranslated Vietnamese placeholder in current draft title and body",
+      "priority": "critical"
+    },
+    {
+      "collection": "posts",
+      "locale": "zh-CN",
+      "id": "01M7SMGHHE8G3F6P5FTT8JPDKG",
+      "status": "draft",
+      "evidence": "content_get has untranslated Vietnamese placeholder in current draft title and body",
+      "priority": "critical"
+    },
+    {
+      "collection": "posts",
+      "locale": "zh-CN",
+      "id": "01M7SJZR1EX5RG0DEKXH92HMWW",
+      "status": "draft",
+      "evidence": "content_get has untranslated Vietnamese placeholder in current draft title and body",
+      "priority": "critical"
+    },
+    {
+      "collection": "posts",
+      "locale": "zh-CN",
+      "id": "01M7SJWF6RX0BZQ0NN2JSC0Y9Y",
+      "status": "draft",
+      "evidence": "content_get has untranslated Vietnamese placeholder in current draft title and body",
+      "priority": "critical"
+    },
+    {
+      "collection": "posts",
+      "locale": "zh-CN",
+      "id": "01M7SJV5RRHT1WSY2DZPZZ8ZB3",
+      "status": "draft",
+      "evidence": "content_get has untranslated Vietnamese placeholder in current draft title and body",
+      "priority": "critical"
+    },
+    {
+      "collection": "posts",
+      "locale": "zh-CN",
+      "id": "01M7SJQWC62P70NKZZF0G1GT51",
+      "status": "draft",
+      "evidence": "content_get has untranslated Vietnamese placeholder in current draft title and body",
+      "priority": "critical"
+    },
+    {
+      "collection": "posts",
+      "locale": "zh-CN",
+      "id": "01M7SJPCX8GYH5CXE9K838C2AR",
+      "status": "draft",
+      "evidence": "content_get has untranslated Vietnamese placeholder in current draft title and body",
+      "priority": "critical"
+    }
+  ]
+}

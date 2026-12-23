@@ -1,0 +1,1 @@
+export default function chatbotDescriptor(){return {id:'drbulja-chatbot',version:'0.1.0',format:'native',entrypoint:'@drbulja/chatbot/plugin',adminEntry:'@drbulja/chatbot/admin',adminPages:[{path:'/overview',label:'AI Chatbot',icon:'message-circle'}],options:{}}}

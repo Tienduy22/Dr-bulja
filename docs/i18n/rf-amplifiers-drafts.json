@@ -1,0 +1,176 @@
+{
+  "format": "drbulja-emdash-translation-draft-manifest-v1",
+  "source": {
+    "collection": "posts",
+    "id": "01M76WGNAR44CSJMB1Z05W8T5J",
+    "slug": "rf-amplifiers",
+    "locale": "en",
+    "status": "published",
+    "figureKey": "figure-b6237fabddb642da5dca"
+  },
+  "note": "This is a preflight, NOT a CMS import receipt. Stage rejected fr because locale is not configured. Preserve the full source and technical values; verify Portable Text figures and terminology before any publication.",
+  "entries": [
+    {
+      "collection": "posts",
+      "translationOf": "01M76WGNAR44CSJMB1Z05W8T5J",
+      "locale": "fr",
+      "slug": "amplificateurs-rf",
+      "status": "draft",
+      "data": {
+        "title": "Amplificateurs RF",
+        "excerpt": "Les amplificateurs sont essentiels au fonctionnement des systèmes de communication. Ils doivent concilier linéarité et rendement.",
+        "content": "Les amplificateurs sont indispensables au bon fonctionnement de tous les systèmes de communication. Outre l’exigence de linéarité de leur fonctionnement, le rendement est également essentiel. En général, les amplificateurs à haut rendement ne sont pas nécessairement linéaires. La linéarisation s’effectue habituellement au moyen d’un prédistorsionneur numérique (Digital Pre-Distorter, DPD) appliqué à un amplificateur efficace : il déforme le signal d’entrée d’une manière particulière afin d’obtenir un signal de sortie linéaire. Plusieurs techniques permettent d’améliorer le rendement des amplificateurs. Toutefois, l’amplificateur de Doherty, présenté en 1936 [1], reste une référence dans l’industrie des télécommunications grâce à sa simplicité intrinsèque et à son rendement.\n\nMes travaux sur les amplificateurs remontent à 2002. Ils ont notamment porté sur la caractérisation de transistors discrets (séries de Volterra et de Taylor), la conception d’amplificateurs à faible bruit (Low Noise Amplifiers, LNA) et celle d’amplificateurs à rendement amélioré, comme les amplificateurs de Doherty.\n\n<!--ec:block {\"_type\":\"drbulja_figure\",\"_key\":\"drbpt000001639\",\"figureKey\":\"figure-b6237fabddb642da5dca\",\"alt\":\"Fig. 1 Prototype fabriqué de l’amplificateur Doherty (DPA) à α réduit\",\"caption\":\"\"} -->\n"
+      },
+      "review": {
+        "originalParagraphs": 2,
+        "translatedParagraphs": 2,
+        "figureKeyPreserved": true,
+        "technicalReferences": [
+          "1936 [1]",
+          "2002",
+          "Digital Pre-Distorter (DPD)",
+          "LNA",
+          "Doherty",
+          "Volterra",
+          "Taylor"
+        ],
+        "scientificReviewRequired": true
+      }
+    },
+    {
+      "collection": "posts",
+      "translationOf": "01M76WGNAR44CSJMB1Z05W8T5J",
+      "locale": "de",
+      "slug": "hf-verstaerker",
+      "status": "draft",
+      "data": {
+        "title": "HF-Verstärker",
+        "excerpt": "Verstärker sind für Kommunikationssysteme unverzichtbar; neben der Linearität spielt ihr Wirkungsgrad eine entscheidende Rolle.",
+        "content": "Verstärker sind für den ordnungsgemäßen Betrieb sämtlicher Kommunikationssysteme unverzichtbar. Neben den Anforderungen an ihren linearen Betrieb ist auch ein hoher Wirkungsgrad erforderlich. Wirkungsgradstarke Verstärker sind üblicherweise nicht unbedingt linear. Die Linearisierung erfolgt daher oft durch einen digitalen Vorverzerrer (Digital Pre-Distorter, DPD), der das Eingangssignal eines effizienten Verstärkers gezielt verzerrt, damit am Ausgang ein lineares Signal entsteht. Es gibt verschiedene Verfahren zur Verbesserung des Verstärkerwirkungsgrads. Der 1936 vorgestellte Doherty-Verstärker [1] ist jedoch aufgrund seiner inhärenten Einfachheit und Effizienz nach wie vor eine tragende Säule der Telekommunikationsbranche.\n\nMeine Arbeiten an Verstärkern reichen bis in das Jahr 2002 zurück. Dazu gehörten die Charakterisierung diskreter Transistoren (Volterra- und Taylor-Reihen), der Entwurf rauscharmer Verstärker (Low Noise Amplifiers, LNA) und die Entwicklung von Verstärkern mit verbessertem Wirkungsgrad, etwa Doherty-Verstärkern.\n\n<!--ec:block {\"_type\":\"drbulja_figure\",\"_key\":\"drbpt000001639\",\"figureKey\":\"figure-b6237fabddb642da5dca\",\"alt\":\"Abb. 1 Gefertigter Schaltungsprototyp des vorgeschlagenen Doherty-Leistungsverstärkers (DPA) mit reduziertem α\",\"caption\":\"\"} -->\n"
+      },
+      "review": {
+        "originalParagraphs": 2,
+        "translatedParagraphs": 2,
+        "figureKeyPreserved": true,
+        "technicalReferences": [
+          "1936 [1]",
+          "2002",
+          "Digital Pre-Distorter (DPD)",
+          "LNA",
+          "Doherty",
+          "Volterra",
+          "Taylor"
+        ],
+        "scientificReviewRequired": true
+      }
+    },
+    {
+      "collection": "posts",
+      "translationOf": "01M76WGNAR44CSJMB1Z05W8T5J",
+      "locale": "es",
+      "slug": "amplificadores-rf",
+      "status": "draft",
+      "data": {
+        "title": "Amplificadores de RF",
+        "excerpt": "Los amplificadores son fundamentales en los sistemas de comunicación y deben combinar un funcionamiento lineal con una buena eficiencia.",
+        "content": "Los amplificadores son esenciales para el correcto funcionamiento de todos los sistemas de comunicación. Además de los requisitos de funcionamiento lineal, también se exige eficiencia. Normalmente, los amplificadores eficientes no son necesariamente lineales y el proceso de linealización suele realizarse mediante un predistorsionador digital (Digital Pre-Distorter, DPD) aplicado a un amplificador eficiente. Este modifica la señal de entrada de una manera determinada para obtener una salida lineal. Existen varias técnicas para mejorar la eficiencia de los amplificadores; sin embargo, el amplificador Doherty, introducido en 1936 [1], sigue siendo una tecnología fundamental en la industria de las telecomunicaciones debido a su sencillez y eficiencia inherentes.\n\nMi trabajo sobre amplificadores se remonta a 2002. Ha incluido la caracterización de transistores discretos (series de Volterra y Taylor), el diseño de amplificadores de bajo ruido (Low Noise Amplifiers, LNA) y el diseño de amplificadores con mayor eficiencia, como los amplificadores Doherty.\n\n<!--ec:block {\"_type\":\"drbulja_figure\",\"_key\":\"drbpt000001639\",\"figureKey\":\"figure-b6237fabddb642da5dca\",\"alt\":\"Fig. 1 Prototipo de circuito fabricado del amplificador Doherty (DPA) propuesto con α reducido\",\"caption\":\"\"} -->\n"
+      },
+      "review": {
+        "originalParagraphs": 2,
+        "translatedParagraphs": 2,
+        "figureKeyPreserved": true,
+        "technicalReferences": [
+          "1936 [1]",
+          "2002",
+          "Digital Pre-Distorter (DPD)",
+          "LNA",
+          "Doherty",
+          "Volterra",
+          "Taylor"
+        ],
+        "scientificReviewRequired": true
+      }
+    },
+    {
+      "collection": "posts",
+      "translationOf": "01M76WGNAR44CSJMB1Z05W8T5J",
+      "locale": "ja",
+      "slug": "rf-amplifiers-ja",
+      "status": "draft",
+      "data": {
+        "title": "RF増幅器",
+        "excerpt": "増幅器は通信システムの動作に不可欠であり、線形性に加えて効率も重要な要件となります。",
+        "content": "増幅器は、あらゆる通信システムの正常な動作に不可欠です。線形動作に関する要件に加えて、効率も求められます。一般に、高効率の増幅器が必ずしも線形であるとは限りません。そのため、効率の高い増幅器の入力信号にデジタル・プリディストータ（Digital Pre-Distorter、DPD）を用いて特定のひずみを加え、線形な出力を得ることで線形化するのが一般的です。増幅器の効率を改善する手法はいくつかありますが、1936年に提案されたドハティ増幅器 [1] は、その構造の簡潔さと効率の良さから、現在も通信業界の主要な方式となっています。\n\n私が増幅器に関する研究を始めたのは2002年までさかのぼります。主な研究には、個別トランジスタの特性評価（Volterra級数とTaylor級数）、低雑音増幅器（Low Noise Amplifiers、LNA）の設計、ドハティ増幅器などの効率向上型増幅器の設計が含まれます。\n\n<!--ec:block {\"_type\":\"drbulja_figure\",\"_key\":\"drbpt000001639\",\"figureKey\":\"figure-b6237fabddb642da5dca\",\"alt\":\"図1 提案したα低減型ドハティ電力増幅器（DPA）の製作回路試作機\",\"caption\":\"\"} -->\n"
+      },
+      "review": {
+        "originalParagraphs": 2,
+        "translatedParagraphs": 2,
+        "figureKeyPreserved": true,
+        "technicalReferences": [
+          "1936 [1]",
+          "2002",
+          "Digital Pre-Distorter (DPD)",
+          "LNA",
+          "Doherty",
+          "Volterra",
+          "Taylor"
+        ],
+        "scientificReviewRequired": true
+      }
+    },
+    {
+      "collection": "posts",
+      "translationOf": "01M76WGNAR44CSJMB1Z05W8T5J",
+      "locale": "ko",
+      "slug": "rf-amplifiers-ko",
+      "status": "draft",
+      "data": {
+        "title": "RF 증폭기",
+        "excerpt": "증폭기는 모든 통신 시스템에 필수적이며, 선형 동작과 함께 높은 효율이 요구됩니다.",
+        "content": "증폭기는 모든 통신 시스템의 올바른 동작에 필수적입니다. 선형 동작에 대한 요구 사항뿐만 아니라 효율에 대한 요구 사항도 있습니다. 일반적으로 효율이 높은 증폭기가 반드시 선형적인 것은 아닙니다. 따라서 효율적인 증폭기의 입력 신호를 특정 방식으로 왜곡하여 선형 출력 신호를 얻는 디지털 사전 왜곡기(Digital Pre-Distorter, DPD)를 사용해 선형화하는 경우가 많습니다. 증폭기 효율을 높이는 여러 기법이 있지만, 1936년에 도입된 도허티 증폭기 [1]는 본질적인 단순성과 효율 덕분에 통신 산업에서 핵심적인 방식으로 자리 잡았습니다.\n\n증폭기에 관한 저의 연구는 2002년으로 거슬러 올라갑니다. 이 연구에는 개별 트랜지스터 특성 분석(Volterra 및 Taylor 급수), 저잡음 증폭기(Low Noise Amplifiers, LNA) 설계, 도허티 증폭기와 같은 효율 향상형 증폭기 설계가 포함되었습니다.\n\n<!--ec:block {\"_type\":\"drbulja_figure\",\"_key\":\"drbpt000001639\",\"figureKey\":\"figure-b6237fabddb642da5dca\",\"alt\":\"그림 1 제안된 α 감소형 도허티 전력 증폭기(DPA)의 제작 회로 시제품\",\"caption\":\"\"} -->\n"
+      },
+      "review": {
+        "originalParagraphs": 2,
+        "translatedParagraphs": 2,
+        "figureKeyPreserved": true,
+        "technicalReferences": [
+          "1936 [1]",
+          "2002",
+          "Digital Pre-Distorter (DPD)",
+          "LNA",
+          "Doherty",
+          "Volterra",
+          "Taylor"
+        ],
+        "scientificReviewRequired": true
+      }
+    },
+    {
+      "collection": "posts",
+      "translationOf": "01M76WGNAR44CSJMB1Z05W8T5J",
+      "locale": "zh-CN",
+      "slug": "rf-amplifiers-zh-cn",
+      "status": "draft",
+      "data": {
+        "title": "射频放大器",
+        "excerpt": "放大器是通信系统正常运行的关键器件；除了线性工作要求，还必须考虑效率。",
+        "content": "放大器对于所有通信系统的正常运行都至关重要。除了要求其线性工作外，还必须考虑效率。通常，高效率的放大器并不一定具有良好的线性度，因此常通过数字预失真器（Digital Pre-Distorter，DPD）对高效率放大器进行线性化处理：以特定方式预先改变输入信号，从而获得线性输出。提高放大器效率的方法有多种，但由于其固有的结构简洁性和高效率，1936 年提出的多尔蒂（Doherty）放大器 [1] 一直是电信行业的重要技术。\n\n我对放大器的研究始于 2002 年。相关工作包括分立晶体管特性表征（Volterra 级数与 Taylor 级数）、低噪声放大器（Low Noise Amplifiers，LNA）设计，以及多尔蒂放大器等效率增强型放大器的设计。\n\n<!--ec:block {\"_type\":\"drbulja_figure\",\"_key\":\"drbpt000001639\",\"figureKey\":\"figure-b6237fabddb642da5dca\",\"alt\":\"图 1 所提出的低 α 多尔蒂功率放大器（DPA）已制造电路原型\",\"caption\":\"\"} -->\n"
+      },
+      "review": {
+        "originalParagraphs": 2,
+        "translatedParagraphs": 2,
+        "figureKeyPreserved": true,
+        "technicalReferences": [
+          "1936 [1]",
+          "2002",
+          "Digital Pre-Distorter (DPD)",
+          "LNA",
+          "Doherty",
+          "Volterra",
+          "Taylor"
+        ],
+        "scientificReviewRequired": true
+      }
+    }
+  ]
+}

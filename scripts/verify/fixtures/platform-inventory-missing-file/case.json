@@ -1,0 +1,7 @@
+{
+  "verifier": "inventory",
+  "expectedRule": "INV-FILE-001",
+  "remove": [
+    "src/components/product/ProductCard.astro"
+  ]
+}

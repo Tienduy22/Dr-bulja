@@ -1,0 +1,114 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+type FlowElement = "div" | "ul" | "ol";
+type MasonryColumns = 1 | 2 | 3 | 4 | 5 | 6;
+type LayoutGap = "none" | "sm" | "md" | "lg";
+
+interface Props extends HTMLAttributes<"div"> {
+  /** Phần tử HTML chứa items. Mặc định: "div". */
+  as?: FlowElement;
+  /** Số cột mục tiêu ở vùng rộng. Mặc định: 3. */
+  columns?: MasonryColumns;
+  /** Khoảng cách giữa items. Mặc định: "md". */
+  gap?: LayoutGap;
+}
+
+const {
+  as: Tag = "div",
+  columns = 3,
+  gap = "md",
+  class: className,
+  ...rest
+} = Astro.props;
+---
+
+<div class="masonry-shell">
+  <Tag
+    class:list={["masonry", className]}
+    data-columns={columns}
+    data-gap={gap}
+    {...rest}
+  >
+    <slot />
+  </Tag>
+</div>
+
+<style>
+  @layer components {
+    .masonry-shell {
+      width: 100%;
+      min-width: 0;
+      container-name: layout-masonry;
+      container-type: inline-size;
+    }
+
+    /* Fallback tương thích rộng: multicol giữ item nguyên khối và tạo waterfall.
+       Khi Grid Lanes khả dụng, @supports bên dưới thay bằng native packing. */
+    .masonry {
+      width: 100%;
+      min-width: 0;
+      column-count: var(--_masonry-columns);
+      column-gap: var(--_masonry-gap);
+    }
+
+    .masonry > :global(*) {
+      break-inside: avoid;
+      padding-block-end: var(--_masonry-gap);
+    }
+
+    .masonry[data-columns="1"] { --_masonry-columns: 1; }
+    .masonry[data-columns="2"] { --_masonry-columns: 2; }
+    .masonry[data-columns="3"] { --_masonry-columns: 3; }
+    .masonry[data-columns="4"] { --_masonry-columns: 4; }
+    .masonry[data-columns="5"] { --_masonry-columns: 5; }
+    .masonry[data-columns="6"] { --_masonry-columns: 6; }
+
+    .masonry[data-gap="none"] { --_masonry-gap: 0; }
+    .masonry[data-gap="sm"] { --_masonry-gap: var(--layout-gap-sm, var(--spacing-4)); }
+    .masonry[data-gap="md"] { --_masonry-gap: var(--layout-gap-md, var(--spacing-8)); }
+    .masonry[data-gap="lg"] { --_masonry-gap: var(--layout-gap-lg, var(--spacing-12)); }
+
+    @container layout-masonry (max-width: 68rem) {
+      .masonry[data-columns="4"],
+      .masonry[data-columns="5"],
+      .masonry[data-columns="6"] {
+        --_masonry-columns: 3;
+      }
+    }
+
+    @container layout-masonry (max-width: 54rem) {
+      .masonry[data-columns="3"],
+      .masonry[data-columns="4"],
+      .masonry[data-columns="5"],
+      .masonry[data-columns="6"] {
+        --_masonry-columns: 2;
+      }
+    }
+
+    @container layout-masonry (max-width: 36rem) {
+      .masonry[data-columns="2"],
+      .masonry[data-columns="3"],
+      .masonry[data-columns="4"],
+      .masonry[data-columns="5"],
+      .masonry[data-columns="6"] {
+        --_masonry-columns: 1;
+      }
+    }
+
+    @supports (display: grid-lanes) {
+      .masonry {
+        display: grid-lanes;
+        grid-template-columns: repeat(var(--_masonry-columns), minmax(0, 1fr));
+        gap: var(--_masonry-gap);
+        column-count: initial;
+        column-gap: normal;
+      }
+
+      .masonry > :global(*) {
+        break-inside: auto;
+        padding-block-end: 0;
+      }
+    }
+  }
+</style>

@@ -1,0 +1,77 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import type { LocaleLinkData } from "./navigation-types";
+
+interface Props extends Omit<HTMLAttributes<"nav">, "aria-label"> {
+	links?: readonly LocaleLinkData[] | null;
+	label: string;
+}
+
+const {
+	links: rawLinks,
+	label,
+	class: className,
+	...rest
+} = Astro.props;
+
+const links = rawLinks ?? [];
+---
+
+{
+	links.length > 1 && (
+		<nav
+			class:list={["language-switcher", className]}
+			aria-label={label}
+			{...rest}
+		>
+			<ul class="language-switcher__list">
+				{links.map((link) => (
+					<li>
+						<a
+							href={link.href}
+							hreflang={link.locale}
+							lang={link.locale}
+							aria-current={link.current ? "page" : undefined}
+						>
+							{link.label}
+						</a>
+					</li>
+				))}
+			</ul>
+		</nav>
+	)
+}
+
+<style>
+	.language-switcher__list {
+		display: flex;
+		align-items: center;
+		gap: var(--spacing-1);
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.language-switcher a {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		min-width: 2.25rem;
+		min-height: 2.25rem;
+		padding-inline: var(--spacing-2);
+		color: var(--color-muted);
+		border: 1px solid transparent;
+		border-radius: var(--radius);
+		font-size: var(--font-size-xs);
+		font-weight: 600;
+		text-decoration: none;
+	}
+
+	.language-switcher a:hover,
+	.language-switcher a:focus-visible,
+	.language-switcher a[aria-current="page"] {
+		color: var(--color-text);
+		background: var(--color-bg-subtle);
+		border-color: var(--color-border);
+	}
+</style>

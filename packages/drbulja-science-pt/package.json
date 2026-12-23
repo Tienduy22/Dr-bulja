@@ -1,0 +1,19 @@
+{
+  "name": "@drbulja/science-pt",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./index.mjs",
+    "./plugin": "./plugin.mjs",
+    "./admin": "./admin/index.tsx"
+  },
+  "dependencies": {
+    "@tiptap/react": "3.31.4",
+    "@tiptap/starter-kit": "3.31.4",
+    "@tiptap/extension-subscript": "3.31.4",
+    "@tiptap/extension-superscript": "3.31.4",
+    "react": "19.2.4",
+    "react-dom": "19.2.4"
+  }
+}

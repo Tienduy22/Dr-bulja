@@ -1,0 +1,196 @@
+---
+/** Public, lightweight, accessible chat interface. Server API remains the security boundary. */
+import { env } from 'cloudflare:workers';
+import { resolveSiteLocale } from '@site/config/locale';
+import { chatCopy,chatWidgetDictionary } from '@site/config/chat-widget-copy';
+const locale=resolveSiteLocale(Astro.currentLocale);
+const t=(english:string)=>chatCopy(locale,english);
+const dictionary=chatWidgetDictionary(locale);
+let available = false;
+const platformEnabled = (env as any).CHATBOT_PLATFORM_ENABLED === '1';
+const turnstileEnabled = (env as any).TURNSTILE_ENABLED === '1';
+const turnstileSiteKey = (env as any).TURNSTILE_SITE_KEY || '';
+try {
+  const row = await env.DB.prepare('SELECT enabled,quality_gate_passed FROM chatbot_settings WHERE id=1').first<{enabled:number;quality_gate_passed:number}>();
+  available = Boolean(row?.enabled && row?.quality_gate_passed);
+} catch { /* Fail closed when the DB or gate is unavailable. */ }
+---
+<aside class="db-chat" data-db-chat data-platform-enabled={String(platformEnabled)} data-platform-remote={String((env as any).CHATBOT_PLATFORM_REMOTE==='1')} data-platform-attachments={String((env as any).CHATBOT_ATTACHMENTS_ENABLED==='1')} data-locale={locale} data-chat-copy={JSON.stringify(dictionary)} data-available={String(available)} data-turnstile-enabled={String(turnstileEnabled)} data-turnstile-sitekey={turnstileSiteKey} aria-label={t("Dr Bulja AI Assistant")}>
+  <button class="db-chat-launch" type="button" aria-label={t("Open Dr Bulja AI Assistant")} aria-expanded="false" aria-controls="db-chat-panel">
+    <svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="6" width="16" height="13" rx="4"/><path d="M12 3v3M8.5 11h.01M15.5 11h.01M9 15c1.8 1.5 4.2 1.5 6 0"/></svg>
+    <span>{t("Ask Dr Bulja")}</span>
+  </button>
+  <section id="db-chat-panel" class="db-chat-panel" role="dialog" aria-modal="false" aria-label={t("Dr Bulja AI Assistant")} hidden>
+    <header class="db-chat-header">
+      <span class="db-chat-avatar" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="6" width="16" height="13" rx="4"/><path d="M12 3v3M8.5 11h.01M15.5 11h.01M9 15c1.8 1.5 4.2 1.5 6 0"/></svg></span>
+      <span class="db-chat-heading"><strong>{t("Dr Bulja AI Assistant")}</strong><small>{t("Research & Engineering Support")}</small></span>
+      <button class="db-chat-minimize" type="button" aria-label={t("Minimize chat")}><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14"/></svg></button>
+      <button class="db-chat-close" type="button" aria-label={t("Close chat")}><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </header>
+    <div class="db-chat-messages" role="log" aria-live="polite" aria-relevant="additions text">
+      <div class="db-chat-welcome"><span class="db-chat-welcome-icon" aria-hidden="true">✦</span><strong>{t("How can I help you?")}</strong><p>{t("Ask about Dr Bulja's research, technical publications and RF engineering services.")}</p></div>
+      <p class="db-chat-unavailable" role="status" hidden={available}>{t("The assistant is not available yet. You can explore our published research and services in the meantime.")}</p>
+      <p class="db-chat-preview-notice" role="status" hidden>{t("Admin Preview · Scientific RAG D1. Public chat remains unavailable.")}</p>
+    </div>
+    <div class="db-chat-suggestions" aria-label={t("Suggested questions")} hidden={!available}><button type="button" data-suggest={t("What antenna design services are available?")}>{t("Antenna services")}</button><button type="button" data-suggest={t("What RF filters are available?")}>{t("RF filters")}</button><button type="button" data-suggest={t("Who is Dr. Senad Bulja?")}>{t("About Dr Bulja")}</button></div>
+    <div class="db-chat-turnstile-wrap" hidden><div class="db-chat-turnstile"></div><small>{t("Verification is required before your first question.")}</small></div>
+    {platformEnabled&&<label class="db-chat-consent"><input type="checkbox" class="db-chat-storage-consent"/> {t("I agree to conversation storage for support and analytics (30 days after last activity). AI providers process messages. Do not share confidential information.")}</label>}
+    {platformEnabled&&(env as any).CHATBOT_PLATFORM_REMOTE==='1'&&<div class="db-chat-platform-actions"><button type="button" class="db-chat-forget">Delete stored chat</button><label>Rate chat <select class="db-chat-rating"><option value="">—</option>{[1,2,3,4,5].map(n=><option value={n}>{n}/5</option>)}</select></label><button type="button" class="db-chat-crm-optin">Allow CRM event sharing</button><button type="button" class="db-chat-crm-optout">Stop CRM sharing</button>{(env as any).CHATBOT_ATTACHMENTS_ENABLED==='1'&&<label>File for human review <input type="file" class="db-chat-attachment" accept="image/png,image/jpeg,application/pdf" /></label>}<div class="db-chat-agent-files"></div><small class="db-chat-agent-status" role="status"></small></div>}
+    <form class="db-chat-form">
+      <label for="db-chat-question" class="db-chat-sr">{t("Ask a question")}</label>
+      <textarea id="db-chat-question" name="question" rows="1" maxlength="500" placeholder={available?t('Ask a question...'):t('Chat is currently unavailable')} disabled={!available} required></textarea>
+      <button class="db-chat-send" type="submit" aria-label={t("Send message")} disabled={!available}><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6"/></svg></button>
+    </form>
+    <div class="db-chat-footer"><span>{t("Answers are based on available website sources.")}</span><button type="button" class="db-chat-reset" aria-label={t("Start a new conversation")}>{t("New chat")}</button></div>
+  </section>
+</aside>
+<style is:global>
+.db-chat{--db-yellow:#D9A400;--db-yellow-hover:#C29200;--db-text:#242424;--db-border:#E5E5E5;--db-chat-top-clearance:118px;--db-chat-launch-stack:86px;position:fixed;right:clamp(12px,2vw,28px);bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:800;color:var(--db-text);font-family:inherit}
+.db-chat-platform-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:4px 12px;font-size:11px}.db-chat-platform-actions button{border:1px solid #ddd;background:white;border-radius:5px;padding:4px}.db-chat button,.db-chat textarea{font:inherit}.db-chat button{cursor:pointer;touch-action:manipulation}.db-chat button:focus-visible,.db-chat textarea:focus-visible,.db-chat a:focus-visible{outline:3px solid #805F00;outline-offset:3px}
+.db-chat-launch{border:1px solid #9c7500;background:var(--db-yellow);color:#1f1f1f;display:flex;align-items:center;gap:10px;border-radius:999px;padding:13px 18px;min-height:48px;font-weight:700;box-shadow:0 7px 25px #0002;transition:background .15s,transform .15s}.db-chat-launch:hover,.db-chat-send:hover:not(:disabled){background:var(--db-yellow-hover)}
+.db-chat-panel{position:absolute;right:0;bottom:calc(100% + 12px);width:min(430px,calc(100vw - 24px));height:660px;max-height:calc(100dvh - var(--db-chat-top-clearance) - var(--db-chat-launch-stack));background:#fff;border:1px solid var(--db-border);border-radius:19px;box-shadow:0 16px 48px #0003;display:flex;flex-direction:column;overflow:hidden}.db-chat-panel[hidden]{display:none}
+.db-chat-header{background:var(--db-yellow);display:flex;align-items:center;gap:10px;padding:14px 12px 14px 15px;min-height:76px;flex-shrink:0}.db-chat-avatar{height:40px;width:40px;display:grid;place-items:center;border-radius:12px;background:#fff;flex-shrink:0}.db-chat-heading{flex:1;min-width:0}.db-chat-heading strong{font-size:15px;display:block;line-height:1.3}.db-chat-heading small{display:block;font-size:12px;line-height:1.4;color:#392e00}.db-chat-header button{border:0;background:transparent;display:grid;place-items:center;width:40px;height:44px;color:#242424;border-radius:8px}.db-chat-header button:hover{background:#00000010}
+.db-chat-messages{min-height:0;flex:1;overflow-y:auto;overscroll-behavior:contain;padding:18px 14px;display:flex;flex-direction:column;gap:13px;font-size:14px;line-height:1.65}.db-chat-welcome{align-self:center;text-align:center;margin:auto 10px;color:#333;max-width:320px}.db-chat-welcome-icon{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;margin:0 auto 12px;background:#fff2c7;color:#805f00;font-size:23px}.db-chat-welcome strong{font-size:17px}.db-chat-welcome p{font-size:13px;color:#626262;margin:7px 0}.db-chat-unavailable{background:#fff7e1;border:1px solid #e9d38e;padding:12px;border-radius:12px;font-size:13px}.db-chat-preview-notice{background:#eef6ff;border:1px solid #9bc3ec;padding:9px 11px;border-radius:10px;font-size:12px;color:#174b78}
+.db-chat .db-chat-message{display:flex;flex-direction:column;gap:7px;width:min(89%,370px);min-width:0}.db-chat .db-chat-message-user{align-self:flex-end;align-items:flex-end}.db-chat .db-chat-message-assistant{align-self:flex-start;align-items:flex-start}.db-chat .db-chat-bubble{box-sizing:border-box;width:fit-content;max-width:100%;padding:12px 14px;border-radius:16px;color:#242424;overflow-wrap:anywhere;word-break:break-word;line-height:1.62}.db-chat .db-chat-user{margin-left:auto;background:#fff1bf}.db-chat .db-chat-assistant{background:#f7f7f7;border:1px solid #e5e5e5}.db-chat .db-chat-bubble p,.db-chat .db-chat-bubble ul,.db-chat .db-chat-bubble ol,.db-chat .db-chat-bubble h2,.db-chat .db-chat-bubble h3,.db-chat .db-chat-bubble h4{margin:0}.db-chat .db-chat-bubble p+p,.db-chat .db-chat-bubble p+ul,.db-chat .db-chat-bubble p+ol,.db-chat .db-chat-bubble ul+p,.db-chat .db-chat-bubble ol+p,.db-chat .db-chat-bubble h2+*,.db-chat .db-chat-bubble h3+*,.db-chat .db-chat-bubble h4+*{margin-top:10px}.db-chat .db-chat-bubble ul,.db-chat .db-chat-bubble ol{padding-left:1.35rem}.db-chat .db-chat-bubble li+li{margin-top:6px}.db-chat .db-chat-bubble h2,.db-chat .db-chat-bubble h3,.db-chat .db-chat-bubble h4{font-size:1em;line-height:1.45;font-weight:700}.db-chat .db-chat-bubble a{color:#6c5000;text-decoration:underline;text-underline-offset:2px}.db-chat .db-chat-pending{color:#626262}.db-chat .db-chat-error{background:#fff1ed;border-color:#f5c4bc}.db-chat .db-chat-message-meta{display:flex;align-items:flex-start;flex-wrap:wrap;gap:7px 10px;width:100%;padding:0 3px;font-size:12px}.db-chat .db-chat-copy{border:0;background:transparent;color:#6a530e;padding:3px 0;text-decoration:underline}.db-chat .db-chat-copy[disabled]{color:#666;cursor:default;text-decoration:none}.db-chat .db-chat-sources{display:flex;flex-direction:column;gap:5px;min-width:0;max-width:100%;font-size:12px}.db-chat .db-chat-sources-label{font-weight:600;color:#595959}.db-chat .db-chat-sources a{color:#805f00;text-decoration:underline;overflow-wrap:anywhere}.db-chat .db-chat-sources a:hover{color:#4d3800}
+.db-chat-suggestions{display:flex;flex-wrap:wrap;gap:6px;padding:0 13px 10px}.db-chat-suggestions button{border:1px solid #e6d49a;border-radius:999px;background:#fffdf7;color:#6a530e;padding:8px 10px;font-size:12px;min-height:38px}.db-chat-suggestions button:hover{background:#fff1bf}
+.db-chat-consent{display:flex;align-items:flex-start;gap:7px;padding:7px 13px;font-size:11px;color:#555;border-top:1px solid #eee}.db-chat-consent[hidden]{display:none}.db-chat-consent input{margin:2px 0 0;flex-shrink:0}.db-chat-turnstile-wrap{padding:8px 13px;flex-shrink:0}.db-chat-turnstile-wrap[hidden]{display:none}.db-chat-turnstile-wrap small{display:block;font-size:11px;color:#626262}.db-chat-form{display:flex;align-items:flex-end;gap:9px;padding:11px 13px 6px;border-top:1px solid #eee}.db-chat-form textarea{flex:1;min-width:0;resize:none;max-height:112px;min-height:46px;border:1px solid #d5d5d5;border-radius:12px;padding:12px;line-height:1.4;color:#242424;background:#fff;font-size:16px}.db-chat-form textarea:disabled{background:#f7f7f7;color:#666}.db-chat-send{flex-shrink:0;background:var(--db-yellow);border:0;border-radius:11px;display:grid;place-items:center;color:#242424;height:46px;width:46px}.db-chat-send:disabled{opacity:.5;cursor:not-allowed}.db-chat-footer{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:5px 13px 12px;color:#6b6b6b;font-size:11px}.db-chat-reset{background:none;border:0;color:#805f00;text-decoration:underline;white-space:nowrap;font-size:12px}
+.db-chat-admin-trace{margin:6px 2px;padding:8px 10px;background:#eff6ff;border:1px solid #bfdbfe;border-radius:8px;font-size:11px;max-width:100%;overflow-wrap:anywhere}.db-chat-admin-trace summary{cursor:pointer;font-weight:600}.db-chat-admin-trace pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:300px;overflow:auto}.db-chat-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:600px){.db-chat{right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px))}.db-chat-panel{position:fixed;inset:0;width:100%;height:100dvh;max-height:100dvh;border-radius:0;border:0}.db-chat-header{padding-top:calc(12px + env(safe-area-inset-top,0px))}.db-chat-footer{padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))}.db-chat-launch{padding:11px 15px}}
+@media(prefers-reduced-motion:reduce){.db-chat-launch{transition:none}.db-chat-messages{scroll-behavior:auto}}
+</style>
+<script>
+const host=document.querySelector<HTMLElement>('[data-db-chat]');
+if(host){
+ let dictionary:Record<string,string>={};
+ try{dictionary=JSON.parse(host.dataset.chatCopy||'{}')}catch{}
+ const s=(english:string):string=>dictionary[english]??english;
+
+ let available=host.dataset.available==='true';
+ let previewMode=false;
+ const panel=host.querySelector<HTMLElement>('.db-chat-panel')!;
+ const launch=host.querySelector<HTMLButtonElement>('.db-chat-launch')!;
+ const close=host.querySelector<HTMLButtonElement>('.db-chat-close')!;
+ const minimize=host.querySelector<HTMLButtonElement>('.db-chat-minimize')!;
+ const form=host.querySelector<HTMLFormElement>('.db-chat-form')!;
+ const challenge=host.querySelector<HTMLElement>('.db-chat-turnstile-wrap')!;
+ const challengeHost=host.querySelector<HTMLElement>('.db-chat-turnstile')!;
+ let chatVerifiedUntil=0;
+ const input=host.querySelector<HTMLTextAreaElement>('.db-chat-form textarea')!;
+ const send=form.querySelector<HTMLButtonElement>('.db-chat-send')!;
+ const messages=host.querySelector<HTMLElement>('.db-chat-messages')!;
+ const reset=host.querySelector<HTMLButtonElement>('.db-chat-reset')!;
+ const suggestions=host.querySelector<HTMLElement>('.db-chat-suggestions');
+ const unavailable=host.querySelector<HTMLElement>('.db-chat-unavailable');
+ const previewNotice=host.querySelector<HTMLElement>('.db-chat-preview-notice');
+ type Message={role:'user'|'assistant';content:string};
+ let history:Message[]=[];
+ const platform=host.dataset.platformEnabled==='true';
+ const consent=host.querySelector<HTMLInputElement>('.db-chat-storage-consent');
+ const conversationKeyName=()=>`drbulja_platform_session_v1_${host.dataset.locale||'en'}`;
+ let conversationKey='';
+ let retryRequest:{question:string;id:string}|null=null;
+ const newKey=()=>`${crypto.randomUUID()}.${crypto.randomUUID()}`;
+ if(platform){try{conversationKey=sessionStorage.getItem(conversationKeyName())||'';if(consent)consent.checked=!!conversationKey}catch{}}
+ const getConversationKey=()=>{if(!conversationKey){conversationKey=newKey();try{sessionStorage.setItem(conversationKeyName(),conversationKey)}catch{}}return conversationKey};
+ const nearBottom=()=>messages.scrollHeight-messages.scrollTop-messages.clientHeight<72;
+ const scroll=(shouldScroll=true)=>{if(shouldScroll)messages.scrollTop=messages.scrollHeight};
+ const appendInline=(parent:HTMLElement,text:string)=>{const pattern=/(\[([^\]]+)\]\(([^)]+)\)|\*\*([^*]+)\*\*|__([^_]+)__|(?<!\*)\*([^*\n]+)\*(?!\*)|(?<!_)_([^_\n]+)_(?!_))/g;let cursor=0;for(const match of text.matchAll(pattern)){const index=match.index??0;if(index>cursor)parent.appendChild(document.createTextNode(text.slice(cursor,index)));if(match[2]&&match[3]){try{const url=new URL(match[3],location.origin);if(!/^https?:$/.test(url.protocol))throw Error('unsafe');const link=document.createElement('a');link.href=url.href;link.textContent=match[2];link.rel='noopener noreferrer';if(url.origin!==location.origin)link.target='_blank';parent.appendChild(link)}catch{parent.appendChild(document.createTextNode(match[0]))}}else if(match[4]||match[5]){const strong=document.createElement('strong');strong.textContent=match[4]||match[5];parent.appendChild(strong)}else{const em=document.createElement('em');em.textContent=match[6]||match[7]||'';parent.appendChild(em)}cursor=index+match[0].length}if(cursor<text.length)parent.appendChild(document.createTextNode(text.slice(cursor)))};
+ const renderMarkdown=(parent:HTMLElement,content:string)=>{const lines=content.replace(/\r\n?/g,'\n').split('\n');let i=0;while(i<lines.length){const line=lines[i].trim();if(!line){i++;continue}const heading=line.match(/^(#{1,3})\s+(.+)$/);if(heading){const h=document.createElement(heading[1].length===1?'h2':heading[1].length===2?'h3':'h4');appendInline(h,heading[2]);parent.appendChild(h);i++;continue}const bullet=line.match(/^[-*+]\s+(.+)$/);const numbered=line.match(/^\d+[.)]\s+(.+)$/);if(bullet||numbered){const list=document.createElement(numbered?'ol':'ul');while(i<lines.length){const item=lines[i].trim().match(numbered?/^\d+[.)]\s+(.+)$/:/^[-*+]\s+(.+)$/);if(!item)break;const li=document.createElement('li');appendInline(li,item[1]);list.appendChild(li);i++}parent.appendChild(list);continue}const paragraph:string[]=[line];i++;while(i<lines.length&&lines[i].trim()&&!/^(#{1,3})\s+|^[-*+]\s+|^\d+[.)]\s+/.test(lines[i].trim())){paragraph.push(lines[i].trim());i++}const p=document.createElement('p');appendInline(p,paragraph.join(' '));parent.appendChild(p)}};
+ const bubble=(content:string,role:'user'|'assistant',sources?:{title:string;url:string}[])=>{
+  const shouldScroll=nearBottom();const group=document.createElement('article');group.className=`db-chat-message db-chat-message-${role}`;const element=document.createElement('div');element.className=`db-chat-bubble db-chat-${role}`;renderMarkdown(element,content);group.appendChild(element);
+  if(role==='assistant'){const meta=document.createElement('div');meta.className='db-chat-message-meta';const copy=document.createElement('button');copy.type='button';copy.className='db-chat-copy';copy.textContent=s("Copy");copy.setAttribute('aria-label',s("Copy assistant response"));copy.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(content);copy.textContent=s("Copied");copy.disabled=true;window.setTimeout(()=>{copy.textContent=s("Copy");copy.disabled=false},1500)}catch{copy.textContent=s("Copy failed")}});meta.appendChild(copy);
+  if(sources?.length){const block=document.createElement('div');block.className='db-chat-sources';const label=document.createElement('span');label.className='db-chat-sources-label';label.textContent=s("Supporting sources");block.appendChild(label);
+   const seen=new Set<string>();for(const source of sources){if(!source||typeof source.url!=='string'||seen.has(source.url))continue;seen.add(source.url);try{const parsed=new URL(source.url,location.origin);if(parsed.origin!==location.origin||!/^https?:$/.test(parsed.protocol))continue;const link=document.createElement('a');link.href=parsed.href;link.target='_blank';link.rel='noopener noreferrer';link.textContent=source.title||s("Website source");block.appendChild(link)}catch{}}
+   if(block.querySelector('a'))meta.appendChild(block);
+  }group.appendChild(meta)}messages.appendChild(group);scroll(shouldScroll);return element;
+ };
+ const toggle=(open:boolean)=>{panel.hidden=!open;launch.setAttribute('aria-expanded',String(open));if(open){if(available)input.focus();else close.focus()}else launch.focus()};
+ launch.addEventListener('click',()=>toggle(Boolean(panel.hidden)));close.addEventListener('click',()=>toggle(false));minimize.addEventListener('click',()=>toggle(false));
+ host.addEventListener('keydown',event=>{if(event.key==='Escape'&&!panel.hidden)toggle(false)});
+ // Version the Preview transcript when the response presentation contract
+ // changes so a freshly deployed UI cannot replay pre-presentation raw text.
+ const historyKey=()=>previewMode?`drbulja_chat_admin_preview_v3_${host.dataset.locale||'en'}`:`drbulja_chat_${platform?'platform_v1':'v3'}_${host.dataset.locale||'en'}`;
+ const loadHistory=()=>{history=[];try{const stored=JSON.parse(sessionStorage.getItem(historyKey())||'[]');if(Array.isArray(stored))history=stored.filter((m:any)=>(m?.role==='user'||m?.role==='assistant')&&typeof m.content==='string'&&m.content.length<=2000).slice(-6)}catch{}};
+ const displayHistory=()=>{messages.querySelectorAll('.db-chat-message').forEach(el=>el.remove());for(const msg of history)bubble(msg.content,msg.role)};
+ loadHistory();
+ displayHistory();
+ reset.addEventListener('click',()=>{history=[];if(platform&&!previewMode){conversationKey='';retryRequest=null;if(consent)consent.checked=false;try{sessionStorage.removeItem(conversationKeyName())}catch{}}try{sessionStorage.removeItem(historyKey())}catch{}displayHistory();input.value='';if(available)input.focus()});
+ if(consent)consent.addEventListener('change',()=>{if(previewMode)return;if(!consent.checked&&conversationKey&&remote){const key=conversationKey;consent.checked=true;void (async()=>{try{await ensureChatVerification();await platformAction('forget');if(key===conversationKey)reset.click()}catch{if(agentStatus)agentStatus.textContent='Could not delete stored chat. Please retry.'}})();return;}history=[];conversationKey='';retryRequest=null;try{sessionStorage.removeItem(conversationKeyName());sessionStorage.removeItem(historyKey())}catch{}displayHistory()});
+ const setBusy=(busy:boolean)=>{reset.disabled=busy;if(consent)consent.disabled=busy;input.disabled=busy||!available;send.disabled=busy||!available;input.setAttribute('aria-busy',String(busy))};
+ let turnstileScript:Promise<any>|null=null;
+ const loadTurnstile=async():Promise<any>=>{
+  if((window as any).turnstile)return (window as any).turnstile;
+  if(turnstileScript)return turnstileScript;
+  turnstileScript=new Promise((resolve,reject)=>{
+   const script=document.createElement('script');script.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+   script.async=true;script.onload=()=>{if((window as any).turnstile)resolve((window as any).turnstile);else reject(Error(s("Turnstile unavailable")))};
+   script.onerror=()=>reject(Error(s("Could not load verification")));document.head.appendChild(script);
+  }).catch(err=>{turnstileScript=null;throw err});
+  return turnstileScript;
+ };
+ const ensureChatVerification=async()=>{
+  if(previewMode||host.dataset.turnstileEnabled!=='true'||Date.now()<chatVerifiedUntil)return;
+  // A previously issued server cookie survives page reload; avoid a second challenge.
+  try{
+   const check=await fetch('/api/chat/session',{method:'GET',credentials:'same-origin',cache:'no-store'});
+   if(check.ok){chatVerifiedUntil=Date.now()+60_000;return}
+  }catch{/* Proceed with human verification. */}
+  const sitekey=host.dataset.turnstileSitekey||'';
+  if(!sitekey)throw Error(s("Chat verification is not configured. Please contact the website administrator."));
+  challenge.hidden=false;
+  try{
+   const turnstile=await loadTurnstile();
+   const token=await new Promise<string>((resolve,reject)=>{
+    challengeHost.replaceChildren();
+    const widget=turnstile.render(challengeHost,{
+     sitekey,action:'drbulja-chat',theme:'light',
+     callback:(value:string)=>{resolve(value)},
+     'error-callback':()=>reject(Error(s("Verification failed. Please try again."))),
+     'expired-callback':()=>reject(Error(s("Verification expired. Please retry."))),
+    });
+    if(widget===undefined)reject(Error(s("Verification cannot be displayed")));
+   });
+   const response=await fetch('/api/chat/session',{method:'POST',credentials:'same-origin',
+    headers:{'content-type':'application/json'},body:JSON.stringify({token})});
+   if(!response.ok)throw Error(s("Verification was not accepted. Please retry."));
+   chatVerifiedUntil=Date.now()+14*60_000;
+  }finally{challenge.hidden=true;challengeHost.replaceChildren()}
+ };
+ const remote=host.dataset.platformRemote==='true';
+ const agentStatus=host.querySelector<HTMLElement>('.db-chat-agent-status');
+ const seenAgent=new Set<string>();let seenKey='',polling=false;
+ type InboxResponse={status:string;replies?:{id:string;content:string}[];files?:{id:string;media_type:string}[]};
+ const platformAction=async<T=unknown,>(op:string,extra:Record<string,unknown>={}):Promise<T>=>{if(!conversationKey)throw Error('No stored conversation');const response=await fetch('/api/chat/conversation',{method:'POST',credentials:'same-origin',headers:{'content-type':'application/json'},body:JSON.stringify({op,conversationKey,...extra})});if(!response.ok)throw Error('Conversation service unavailable');return await response.json() as T};
+ for(const [selector,granted] of [['.db-chat-crm-optin',true],['.db-chat-crm-optout',false]] as const)host.querySelector(selector)?.addEventListener('click',async()=>{if(!conversationKey)return;if(granted&&!confirm('Allow sharing conversation/customer identifiers and support event metadata with the configured CRM? No message text is exported.'))return;try{await ensureChatVerification();await platformAction('crm-consent',{granted});if(agentStatus)agentStatus.textContent=granted?'CRM sharing enabled.':'CRM sharing stopped.'}catch{if(agentStatus)agentStatus.textContent='Preference not saved.'}});
+ host.querySelector<HTMLInputElement>('.db-chat-attachment')?.addEventListener('change',async event=>{const field=event.target as HTMLInputElement;const file=field.files?.[0];if(!file)return;field.value='';if(previewMode||!conversationKey||!consent?.checked){if(agentStatus)agentStatus.textContent='Start a stored conversation before attaching a file.';return;}if(file.size>5*1024*1024||!confirm('Send this file for human review? Do not share confidential material.'))return;field.disabled=true;try{await ensureChatVerification();const r=await fetch('/api/chat/attachment',{method:'POST',credentials:'same-origin',headers:{'content-type':'application/octet-stream','x-conversation-key':conversationKey},body:file});if(!r.ok)throw Error('Upload failed');if(agentStatus)agentStatus.textContent='File stored for human review.';}catch{if(agentStatus)agentStatus.textContent='File not accepted.';}finally{field.disabled=false;}});
+ const pollInbox=async()=>{if(!remote||previewMode||panel.hidden||!conversationKey||!consent?.checked||polling||send.disabled)return;polling=true;try{const key=conversationKey;if(seenKey!==key){seenAgent.clear();seenKey=key;try{for(const id of JSON.parse(sessionStorage.getItem('drbulja_agent_seen_'+key)||'[]'))seenAgent.add(id)}catch{}}const data=await platformAction<InboxResponse>('inbox');if(key!==conversationKey)return;if(agentStatus)agentStatus.textContent=['waiting_agent','human_active'].includes(data.status)?'Human support: '+data.status.replace('_',' '):'';const files=host.querySelector<HTMLElement>('.db-chat-agent-files');if(files){files.replaceChildren();for(const f of data.files??[]){const button=document.createElement('button');button.type='button';button.textContent='Download advisor file ('+String(f.media_type)+')';button.onclick=async()=>{try{await ensureChatVerification();if(key!==conversationKey)return;const r=await fetch('/api/chat/conversation',{method:'POST',credentials:'same-origin',headers:{'content-type':'application/json'},body:JSON.stringify({op:'file',conversationKey:key,id:f.id})});if(!r.ok)throw Error('Download failed');const u=URL.createObjectURL(await r.blob());const a=document.createElement('a');a.href=u;a.download=f.media_type==='application/pdf'?'advisor.pdf':f.media_type==='image/png'?'advisor.png':'advisor.jpg';a.click();setTimeout(()=>URL.revokeObjectURL(u),30000);}catch{if(agentStatus)agentStatus.textContent='File unavailable.'}};files.appendChild(button);}}for(const r of data.replies??[]){if(!seenAgent.has(r.id)){seenAgent.add(r.id);const content='Human advisor: '+r.content;bubble(content,'assistant');history=[...history,{role:'assistant',content}].slice(-6) as Message[];}}try{sessionStorage.setItem('drbulja_agent_seen_'+key,JSON.stringify([...seenAgent]));sessionStorage.setItem(historyKey(),JSON.stringify(history))}catch{}}catch{/* expired verification; next user message re-verifies */}finally{polling=false}};
+ if(remote)window.setInterval(()=>void pollInbox(),12000);
+ host.querySelector('.db-chat-forget')?.addEventListener('click',async()=>{if(!conversationKey||!confirm('Permanently delete this stored conversation?'))return;try{await ensureChatVerification();await platformAction('forget');sessionStorage.removeItem('drbulja_agent_seen_'+conversationKey);reset.click();if(agentStatus)agentStatus.textContent='Stored conversation deleted.'}catch{if(agentStatus)agentStatus.textContent='Delete failed; please retry.'}});
+ host.querySelector<HTMLElement>('.db-chat-rating')?.addEventListener('change',async event=>{if(!(event.target instanceof HTMLSelectElement))return;const rating=Number(event.target.value);if(!rating||!conversationKey)return;try{await ensureChatVerification();await platformAction('feedback',{rating});if(agentStatus)agentStatus.textContent='Thank you for your feedback.'}catch{if(agentStatus)agentStatus.textContent='Feedback not saved.'}});
+ const submit=async()=>{
+  if(!available||send.disabled)return;const question=input.value.trim();if(!question||question.length>500)return;
+  const persist=platform&&!previewMode&&!!consent?.checked;
+  const previous=history.slice(-3);bubble(question,'user');input.value='';const pending=bubble(s("Finding relevant website sources…"),'assistant');pending.classList.add('db-chat-pending');setBusy(true);
+  const controller=new AbortController();let timeout:number|undefined;
+  try{await ensureChatVerification();timeout=window.setTimeout(()=>controller.abort(),platform&&!previewMode?160000:45000);const endpoint=previewMode?'/_emdash/api/plugins/drbulja-chatbot/previewChat':'/api/chat';const headers:Record<string,string>={'content-type':'application/json'};if(previewMode)headers['X-EmDash-Request']='1';const response=await fetch(endpoint,{method:'POST',credentials:'same-origin',headers,body:JSON.stringify(persist?{question,pageLocale:document.documentElement.lang,conversationKey:getConversationKey(),requestId:(retryRequest?.question===question?retryRequest:(retryRequest={question,id:crypto.randomUUID()})).id,storageConsent:'2026-12-v1',attribution:{source:new URLSearchParams(location.search).get('utm_source'),medium:new URLSearchParams(location.search).get('utm_medium'),campaign:new URLSearchParams(location.search).get('utm_campaign')}}:{question,history:previous,pageLocale:document.documentElement.lang}),signal:controller.signal});
+   type ChatPayload={answer?:string;error?:string;sources?:{title:string;url:string}[];diagnostic?:Record<string,unknown>};type ApiResponse={success?:boolean;data?:ChatPayload;error?:unknown;answer?:string;sources?:{title:string;url:string}[]};const raw=await response.json() as ApiResponse;const data:ChatPayload=raw.data??{answer:raw.answer,sources:raw.sources,error:typeof raw.error==='string'?raw.error:undefined};const nestedError=typeof raw.error==='object'&&raw.error!==null&&'message' in raw.error&&typeof raw.error.message==='string'?raw.error.message:undefined;const serverError=typeof raw.error==='string'?raw.error:nestedError??data.error;pending.remove();
+   if(response.status===403&&data.error==='Human verification required')chatVerifiedUntil=0;
+   if(!response.ok||raw.success===false||typeof data.answer!=='string'){if(response.status===409)retryRequest=null;const reason=response.status===401?s("Your Admin session has expired. Sign in again to continue Preview."):response.status===403?(previewMode?s("Your account does not have permission to use Admin Preview."):s("Your verification session expired. Please retry your question.")):response.status===429?(serverError && Object.hasOwn(dictionary,serverError) ? s(serverError) : previewMode ? s("Admin Preview message limit reached. Please try again later.") : s("Too many requests")):response.status===503?s("The assistant is temporarily unavailable. Please try again later."):(serverError && Object.hasOwn(dictionary,serverError) ? s(serverError) : s("Unable to answer. Please try again."));const node=bubble(reason,'assistant');node.classList.add('db-chat-error');return}
+   retryRequest=null;const rendered=bubble(data.answer,'assistant',data.sources);
+   if(previewMode&&data.diagnostic){const wrapper=rendered.closest('.db-chat-message');if(wrapper){
+    const details=document.createElement('details');details.className='db-chat-admin-trace';
+    const summary=document.createElement('summary');summary.textContent=s("Admin diagnostic trace");details.appendChild(summary);
+    const code=document.createElement('pre');code.textContent=JSON.stringify(data.diagnostic,null,2).slice(0,13000);details.appendChild(code);wrapper.appendChild(details);
+   }}
+   const next:Message[]=[...history,{role:'user',content:question},{role:'assistant',content:data.answer}];history=next.slice(-6);
+   try{sessionStorage.setItem(historyKey(),JSON.stringify(history))}catch{}
+  }catch(error){pending.remove();const node=bubble(error instanceof DOMException&&error.name==='AbortError'?s("This request took too long. Please retry."):(error instanceof Error&&Object.values(dictionary).includes(error.message)?error.message:s("Unable to connect. Please try again.")),'assistant');node.classList.add('db-chat-error')}
+  finally{if(timeout!==undefined)window.clearTimeout(timeout);setBusy(false);if(!panel.hidden)input.focus()}
+ };
+ form.addEventListener('submit',event=>{event.preventDefault();void submit()});
+ input.addEventListener('keydown',event=>{if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();void submit()}});
+ suggestions?.querySelectorAll<HTMLButtonElement>('[data-suggest]').forEach(button=>button.addEventListener('click',()=>{input.value=button.dataset.suggest||'';void submit()}));
+ const enablePreview=()=>{if(consent?.parentElement)consent.parentElement.hidden=true;previewMode=true;available=true;host.dataset.available='true';input.disabled=false;send.disabled=false;input.placeholder=s("Ask D1 in Admin Preview...");if(unavailable)unavailable.hidden=true;if(previewNotice)previewNotice.hidden=false;if(suggestions)suggestions.hidden=false;loadHistory();displayHistory();if(!panel.hidden)input.focus()};
+ void fetch('/_emdash/api/plugins/drbulja-chatbot/previewState',{method:'GET',credentials:'same-origin',headers:{'X-EmDash-Request':'1'}}).then(async response=>{if(!response.ok)return;const result=await response.json() as {data?:{available?:boolean};available?:boolean};const state=result.data??result;if(state.available===true)enablePreview()}).catch(()=>{});
+}
+</script>

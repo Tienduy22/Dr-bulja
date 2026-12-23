@@ -1,0 +1,25 @@
+-- Independent Worker platform. Apply to CHATBOT_DB only.
+CREATE TABLE bot_configs(tenant_id TEXT PRIMARY KEY REFERENCES tenants(id),enabled INTEGER NOT NULL DEFAULT 0,locale TEXT NOT NULL DEFAULT 'en',knowledge_revision TEXT NOT NULL DEFAULT 'initial',policy_version TEXT NOT NULL DEFAULT '2026-12-v1',knowledge_mode TEXT NOT NULL DEFAULT 'local' CHECK(knowledge_mode IN ('local','cms')),model TEXT NOT NULL DEFAULT 'gpt-4o-mini',reasoning_effort TEXT NOT NULL DEFAULT 'none',instructions TEXT NOT NULL DEFAULT '');
+INSERT INTO bot_configs(tenant_id,enabled,knowledge_mode) VALUES('drbulja',1,'cms');
+CREATE TABLE approved_cache(id TEXT PRIMARY KEY,tenant_id TEXT NOT NULL REFERENCES tenants(id),locale TEXT NOT NULL,intent TEXT NOT NULL,question TEXT NOT NULL,normalized_question TEXT NOT NULL,answer TEXT NOT NULL,sources_json TEXT NOT NULL DEFAULT '[]',knowledge_revision TEXT NOT NULL,policy_version TEXT NOT NULL,embedding_json TEXT,expires_at TEXT NOT NULL,created_at TEXT DEFAULT CURRENT_TIMESTAMP,UNIQUE(tenant_id,locale,intent,normalized_question,knowledge_revision,policy_version));
+CREATE INDEX cache_scope ON approved_cache(tenant_id,locale,intent,knowledge_revision,policy_version,expires_at);
+CREATE TABLE knowledge_documents(id TEXT PRIMARY KEY,tenant_id TEXT NOT NULL REFERENCES tenants(id),external_id TEXT NOT NULL,title TEXT NOT NULL,url TEXT NOT NULL,revision TEXT NOT NULL,valid_from TEXT,valid_to TEXT,active INTEGER NOT NULL DEFAULT 1,UNIQUE(tenant_id,external_id,revision));
+CREATE TABLE knowledge_chunks(id TEXT PRIMARY KEY,document_id TEXT NOT NULL REFERENCES knowledge_documents(id) ON DELETE CASCADE,ordinal INTEGER NOT NULL,body TEXT NOT NULL,UNIQUE(document_id,ordinal));
+CREATE VIRTUAL TABLE knowledge_fts USING fts5(chunk_id UNINDEXED,title,body,tokenize='unicode61');
+CREATE TRIGGER knowledge_fts_delete AFTER DELETE ON knowledge_chunks BEGIN DELETE FROM knowledge_fts WHERE chunk_id=old.id; END;
+CREATE TABLE knowledge_relations(id TEXT PRIMARY KEY,tenant_id TEXT NOT NULL REFERENCES tenants(id),subject TEXT NOT NULL,predicate TEXT NOT NULL,object TEXT NOT NULL,document_id TEXT NOT NULL REFERENCES knowledge_documents(id),quote TEXT NOT NULL,valid_from TEXT,valid_to TEXT,reviewed INTEGER NOT NULL DEFAULT 0);
+CREATE INDEX relation_subject ON knowledge_relations(tenant_id,subject,reviewed);
+CREATE TABLE channel_permissions(tenant_id TEXT NOT NULL REFERENCES tenants(id),channel TEXT NOT NULL,account_id TEXT NOT NULL,external_id TEXT NOT NULL,granted_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,PRIMARY KEY(tenant_id,channel,account_id,external_id));
+CREATE TABLE channel_destinations(conversation_id TEXT PRIMARY KEY REFERENCES conversations(id) ON DELETE CASCADE,account_id TEXT NOT NULL,recipient TEXT NOT NULL);
+CREATE TABLE inbound_events(id TEXT PRIMARY KEY,tenant_id TEXT NOT NULL REFERENCES tenants(id),channel TEXT NOT NULL,account_id TEXT NOT NULL,recipient TEXT NOT NULL,payload TEXT NOT NULL,status TEXT NOT NULL DEFAULT 'pending',created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP);
+CREATE TABLE delivery_jobs(id TEXT PRIMARY KEY,conversation_id TEXT NOT NULL REFERENCES conversations(id) ON DELETE CASCADE,content TEXT NOT NULL,status TEXT NOT NULL DEFAULT 'pending' CHECK(status IN ('pending','sending','sent','failed','uncertain')),attempts INTEGER NOT NULL DEFAULT 0,updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP);
+CREATE INDEX delivery_pending ON delivery_jobs(status,updated_at);
+CREATE TABLE agent_replies(id TEXT PRIMARY KEY,conversation_id TEXT NOT NULL REFERENCES conversations(id) ON DELETE CASCADE,content TEXT NOT NULL,created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP);
+CREATE TABLE conversation_feedback(conversation_id TEXT PRIMARY KEY REFERENCES conversations(id) ON DELETE CASCADE,rating INTEGER NOT NULL CHECK(rating BETWEEN 1 AND 5),updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP);
+ALTER TABLE integration_outbox ADD COLUMN last_attempt_at TEXT;
+ALTER TABLE integration_outbox ADD COLUMN next_attempt_at TEXT;
+ALTER TABLE integration_outbox ADD COLUMN payload_json TEXT NOT NULL DEFAULT '{}';
+CREATE TABLE attribution(conversation_id TEXT PRIMARY KEY REFERENCES conversations(id) ON DELETE CASCADE,source TEXT,medium TEXT,campaign TEXT,recorded_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP);
+CREATE TABLE knowledge_vector_state(chunk_id TEXT PRIMARY KEY REFERENCES knowledge_chunks(id) ON DELETE CASCADE);
+ALTER TABLE approved_cache ADD COLUMN source_binding_json TEXT;
+ALTER TABLE approved_cache ADD COLUMN source_url TEXT;

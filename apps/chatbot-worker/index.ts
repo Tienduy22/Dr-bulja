@@ -1,0 +1,6 @@
+import {adminUpload} from '../../src/chatbot/platform/v2-service.ts';
+import {crmWebhook} from '../../src/chatbot/platform/v3-crm.ts';
+import {adminPage} from './admin-ui.ts';
+import {website,admin,json,type ServiceEnv} from '../../src/chatbot/platform/v2-service.ts';
+import {webhook,type Provider} from '../../src/chatbot/platform/v2-channels.ts';
+export default {async fetch(request:Request,env:ServiceEnv){try{const path=new URL(request.url).pathname;if(path==='/admin'&&request.method==='GET')return adminPage();const crm=path.match(/^\/webhook\/crm\/([a-z0-9_-]{1,64})$/);if(crm)return crmWebhook(env,crm[1],request);const channel=path.match(/^\/webhook\/(messenger|whatsapp|zalo)$/);if(channel)return await webhook(env,channel[1] as Provider,request);if(request.method!=='POST')return json({error:'Not found'},404);if(path==='/v1/admin/attachment')return await adminUpload(env,request);if(path==='/v1/admin')return await admin(env,request);if(['/v1/chat','/v1/inbox','/v1/forget','/v1/feedback','/v1/crm-consent','/v1/attachment','/v1/file'].includes(path))return await website(env,request);return json({error:'Not found'},404);}catch(e){console.error('[platform]',e instanceof Error?e.name:'error');return json({error:'Service unavailable'},503);}}};

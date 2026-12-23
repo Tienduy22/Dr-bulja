@@ -1,0 +1,122 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { Image } from "emdash/ui";
+import { Grid, Masonry, Scroller } from "@structure";
+import type {
+	ContentGalleryColumns,
+	ContentGalleryItem,
+	ContentGalleryLayout,
+} from "./content-gallery";
+
+type HeadingLevel = 2 | 3 | 4;
+type LayoutGap = "none" | "sm" | "md" | "lg";
+
+interface Props extends Omit<HTMLAttributes<"div">, "title"> {
+	/** Presentation-ready media selected by the caller. */
+	items?: readonly ContentGalleryItem[] | null;
+	/** Static topology only; interactive carousel/lightbox belongs elsewhere. */
+	layout?: ContentGalleryLayout;
+	/** Grid/Masonry density at wide containers. */
+	columns?: ContentGalleryColumns;
+	/** Shared spacing vocabulary from structure/. */
+	gap?: LayoutGap;
+	/** Optional visible gallery heading. */
+	title?: string | null;
+	headingLevel?: HeadingLevel;
+}
+
+const {
+	items: rawItems,
+	layout = "grid",
+	columns = 3,
+	gap = "md",
+	title,
+	headingLevel = 2,
+	class: className,
+	...rest
+} = Astro.props;
+
+const items = (rawItems ?? []).filter((item) => item?.image);
+const Heading = `h${headingLevel}` as "h2" | "h3" | "h4";
+---
+
+{
+	items.length > 0 && (
+		<div
+			class:list={["content-gallery", className]}
+			data-layout={layout}
+			{...rest}
+		>
+			{title && <Heading class="content-gallery__title">{title}</Heading>}
+
+			{layout === "masonry" ? (
+				<Masonry columns={columns} gap={gap} class="content-gallery__items">
+					{items.map((item) => (
+						<div class="content-gallery__item">
+							<Image image={item.image!} />
+						</div>
+					))}
+				</Masonry>
+			) : layout === "scroller" ? (
+				<Scroller gap={gap} class="content-gallery__items">
+					{items.map((item) => (
+						<div class="content-gallery__item">
+							<Image image={item.image!} />
+						</div>
+					))}
+				</Scroller>
+			) : (
+				<Grid columns={columns} gap={gap} class="content-gallery__items">
+					{items.map((item) => (
+						<div class="content-gallery__item">
+							<Image image={item.image!} />
+						</div>
+					))}
+				</Grid>
+			)}
+		</div>
+	)
+}
+
+<style>
+	.content-gallery {
+		min-width: 0;
+	}
+
+	.content-gallery__title {
+		margin: 0 0 var(--content-gallery-title-gap, var(--spacing-5));
+		font-size: var(--content-gallery-title-size, var(--font-size-2xl));
+	}
+
+	.content-gallery__item {
+		min-width: 0;
+		overflow: hidden;
+		background: var(--content-gallery-background, var(--color-surface));
+		border-radius: var(--content-gallery-radius, var(--radius-lg));
+	}
+
+	.content-gallery:not([data-layout="masonry"]) .content-gallery__item {
+		aspect-ratio: var(--content-gallery-aspect-ratio, 4 / 3);
+	}
+
+	.content-gallery :global(.content-gallery__item img) {
+		display: block;
+		width: 100%;
+	}
+
+	.content-gallery:not([data-layout="masonry"]) :global(.content-gallery__item img) {
+		height: 100%;
+		object-fit: var(--content-gallery-object-fit, cover);
+	}
+
+	.content-gallery[data-layout="masonry"] :global(.content-gallery__item img) {
+		height: auto;
+	}
+
+	.content-gallery[data-layout="scroller"] :global(.content-gallery__items) {
+		--scroller-item-width: var(
+			--content-gallery-item-width,
+			min(24rem, 80vw)
+		);
+	}
+</style>

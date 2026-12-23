@@ -1,0 +1,77 @@
+{
+  "environment": "EmDash staging ONLY",
+  "status": "partial_release_completed; remaining_drafts_not_published",
+  "locales": [
+    "fr",
+    "de",
+    "es",
+    "ja",
+    "ko",
+    "zh-CN"
+  ],
+  "starting_target_records": 804,
+  "published_this_session": {
+    "posts": 6,
+    "pages": 60,
+    "products": 0,
+    "services": 18,
+    "total": 84
+  },
+  "published_groups": {
+    "posts": [
+      "rf-amplifiers"
+    ],
+    "pages": [
+      "about",
+      "tutorials",
+      "solutions",
+      "workshops",
+      "products",
+      "patents",
+      "researches",
+      "home",
+      "services",
+      "contact"
+    ],
+    "services": [
+      "attenuator-design",
+      "variable-power-dividers-and-couplers",
+      "phase-shifter-design"
+    ]
+  },
+  "remaining_drafts": {
+    "posts": 624,
+    "pages": 6,
+    "products": 42,
+    "services": 48,
+    "total": 720
+  },
+  "per_target_locale": {
+    "published": 14,
+    "draft": 120,
+    "posts_published": 1,
+    "pages_published": 10,
+    "services_published": 3,
+    "products_published": 0
+  },
+  "known_translation_blockers": {
+    "posts_with_confirmed_draft_placeholders": 40,
+    "notes": "At least 40 Post Drafts still contain text placeholders; count does not certify all other drafts."
+  },
+  "qa": {
+    "cms_write": "Published via content_publish using _rev tokens.",
+    "readback": "Published list counts verified for pages, services and posts in six locales.",
+    "source_verifier": "PASS",
+    "translation_tests": "11 PASS",
+    "publish_gate_tests": "4 PASS",
+    "runtime_staging": "Could not verify public staging site from web browser; no Wrangler deployment was executed.",
+    "semantic_scientific_review": "Not complete; remaining drafts must be checked before release."
+  },
+  "scientific_case_for_manual_review": {
+    "source_title": "3.6 GHz Ceramic band-pass filter",
+    "source_fragment": "Insertion loss between 3.4 GHz – 3. 8 GHz between 0.35-0.36 dB.",
+    "translation_fragment_fr": "Perte d’insertion entre 3,4 GHz et 3,8 GHz : 0,35 à 0,36 dB.",
+    "reason": "English source contains anomalous spacing in 3. 8 GHz; automated numerical comparisons can produce a false alarm. Source comparison required, no automatic rewrite or publication."
+  },
+  "rollback_guidance": "EmDash supports content_unpublish with an up-to-date _rev if rollback is needed. This report does not execute rollback."
+}

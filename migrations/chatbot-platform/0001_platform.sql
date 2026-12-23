@@ -1,0 +1,24 @@
+-- Apply ONLY to the independent CHATBOT_DB (never CMS DB).
+CREATE TABLE tenants (id TEXT PRIMARY KEY, name TEXT NOT NULL);
+INSERT INTO tenants(id,name) VALUES ('drbulja','Dr Bulja');
+CREATE TABLE customers (id TEXT PRIMARY KEY, tenant_id TEXT NOT NULL REFERENCES tenants(id), created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP, UNIQUE(tenant_id,id));
+CREATE TABLE customer_identities (tenant_id TEXT NOT NULL, customer_id TEXT NOT NULL, channel TEXT NOT NULL, account_id TEXT NOT NULL, external_id TEXT NOT NULL, PRIMARY KEY(tenant_id,channel,account_id,external_id), FOREIGN KEY(tenant_id,customer_id) REFERENCES customers(tenant_id,id) ON DELETE CASCADE);
+CREATE TABLE conversations (id TEXT PRIMARY KEY, tenant_id TEXT NOT NULL, customer_id TEXT NOT NULL, channel TEXT NOT NULL, locale TEXT NOT NULL, state TEXT NOT NULL DEFAULT '{}', status TEXT NOT NULL DEFAULT 'bot_active' CHECK(status IN ('bot_active','waiting_agent','human_active','resolved')), created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP, updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP, FOREIGN KEY(tenant_id,customer_id) REFERENCES customers(tenant_id,id) ON DELETE CASCADE, UNIQUE(tenant_id,id));
+CREATE INDEX conversations_recent ON conversations(tenant_id,updated_at DESC);
+CREATE TABLE consents (conversation_id TEXT PRIMARY KEY REFERENCES conversations(id) ON DELETE CASCADE, policy_version TEXT NOT NULL, granted_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP);
+CREATE TABLE turns (id TEXT PRIMARY KEY, conversation_id TEXT NOT NULL REFERENCES conversations(id) ON DELETE CASCADE, request_id TEXT NOT NULL, question_hash TEXT NOT NULL, status TEXT NOT NULL CHECK(status IN ('pending','complete','failed')), intent TEXT, route TEXT, result_status TEXT, latency_ms INTEGER, created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP, completed_at TEXT, UNIQUE(conversation_id,request_id));
+CREATE UNIQUE INDEX turns_one_pending ON turns(conversation_id) WHERE status='pending';
+CREATE INDEX turns_conversation ON turns(conversation_id,created_at);
+CREATE TABLE messages (id TEXT PRIMARY KEY, conversation_id TEXT NOT NULL REFERENCES conversations(id) ON DELETE CASCADE, turn_id TEXT NOT NULL REFERENCES turns(id) ON DELETE CASCADE, role TEXT NOT NULL CHECK(role IN ('user','assistant','human')), content TEXT NOT NULL, sources_json TEXT NOT NULL DEFAULT '[]', created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP, UNIQUE(turn_id,role));
+CREATE INDEX messages_conversation ON messages(conversation_id,created_at,id);
+CREATE TABLE ai_usage (id TEXT PRIMARY KEY, turn_id TEXT NOT NULL REFERENCES turns(id) ON DELETE CASCADE, model TEXT NOT NULL, input_tokens INTEGER, output_tokens INTEGER, cached_tokens INTEGER, reasoning_tokens INTEGER, provider_response_id TEXT, latency_ms INTEGER NOT NULL, created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP);
+CREATE INDEX usage_turn ON ai_usage(turn_id);
+CREATE TABLE faq_entries (id TEXT PRIMARY KEY, tenant_id TEXT NOT NULL REFERENCES tenants(id), locale TEXT NOT NULL, intent TEXT NOT NULL, answer TEXT NOT NULL, source_url TEXT, source_title TEXT, version INTEGER NOT NULL DEFAULT 1, status TEXT NOT NULL DEFAULT 'draft' CHECK(status IN ('draft','published','retired')), expires_at TEXT, updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP);
+CREATE TABLE faq_aliases (tenant_id TEXT NOT NULL REFERENCES tenants(id), locale TEXT NOT NULL, normalized_question TEXT NOT NULL, faq_id TEXT NOT NULL REFERENCES faq_entries(id) ON DELETE CASCADE, PRIMARY KEY(tenant_id,locale,normalized_question));
+CREATE TABLE handoff_events (id TEXT PRIMARY KEY, conversation_id TEXT NOT NULL REFERENCES conversations(id) ON DELETE CASCADE, reason TEXT NOT NULL, created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP);
+CREATE TABLE customer_events (id TEXT PRIMARY KEY, tenant_id TEXT NOT NULL, conversation_id TEXT NOT NULL REFERENCES conversations(id) ON DELETE CASCADE, kind TEXT NOT NULL, data_json TEXT NOT NULL DEFAULT '{}', created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP);
+CREATE TABLE integration_outbox (id TEXT PRIMARY KEY, tenant_id TEXT NOT NULL, conversation_id TEXT NOT NULL REFERENCES conversations(id) ON DELETE CASCADE, event_type TEXT NOT NULL, status TEXT NOT NULL DEFAULT 'pending' CHECK(status IN ('pending','sent','failed')), attempts INTEGER NOT NULL DEFAULT 0, created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP);
+CREATE INDEX outbox_pending ON integration_outbox(status,created_at);
+-- Only non-factual greetings are pre-approved; source-specific FAQ require review.
+INSERT INTO faq_entries(id,tenant_id,locale,intent,answer,status) VALUES ('greeting-en','drbulja','en','greeting','Hello! I can help you explore Dr Bulja’s RF research, products and engineering services. How can I help?','published');
+INSERT INTO faq_aliases VALUES ('drbulja','en','hello','greeting-en'),('drbulja','en','hi','greeting-en'),('drbulja','en','hey','greeting-en');

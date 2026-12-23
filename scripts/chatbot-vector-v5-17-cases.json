@@ -1,0 +1,156 @@
+[
+  {
+    "id": 1,
+    "name": "3.6 GHz ceramic EN",
+    "question": "For the 3.6 GHz ceramic band-pass filter, provide the substrate thickness, relative permittivity, loss tangent, and conductivity, including numerical values and units.",
+    "canonicalEnglishQuestion": "For the 3.6 GHz ceramic band-pass filter, provide the substrate thickness, relative permittivity, loss tangent, and conductivity, including numerical values and units.",
+    "expectedSlugs": [
+      "3-6-ghz-ceramic-band-pass-filter"
+    ]
+  },
+  {
+    "id": 2,
+    "name": "3.6 GHz ceramic JA",
+    "question": "3.6 GHzのセラミック帯域通過フィルタについて、基板の厚さ、比誘電率、誘電正接、導電率をそれぞれ数値と単位付きで説明してください。",
+    "canonicalEnglishQuestion": "Describe substrate thickness, relative permittivity, loss tangent and conductivity for the 3.6 GHz ceramic band-pass filter, with numerical values and units.",
+    "expectedSlugs": [
+      "3-6-ghz-ceramic-band-pass-filter"
+    ]
+  },
+  {
+    "id": 3,
+    "name": "Beamforming RU",
+    "question": "Как перестраиваемые направленные ответвители используются для управления диаграммой направленности антенной решётки? Объясните роли амплитуды и фазы и приведите параметры экспериментальной системы.",
+    "canonicalEnglishQuestion": "How do tunable directional couplers shape an antenna array beam using amplitude and phase? Describe experimental system parameters.",
+    "expectedSlugs": [
+      "beamforming-network-based-on-novel-continuously-tunable-couplers"
+    ]
+  },
+  {
+    "id": 4,
+    "name": "Power divider AR",
+    "question": "كيف يعمل مقسم القدرة القابل للضبط عند تردد 10 غيغاهرتز؟ اشرح دور المكثفات المتغيرة وجهد الانحياز، واذكر نسبة تقسيم القدرة المقاسة.",
+    "canonicalEnglishQuestion": "How does the 10 GHz variable 1 to 2 power divider work, including varactors, bias voltage and measured power division ratio?",
+    "expectedSlugs": [
+      "10-ghz-power-divider"
+    ]
+  },
+  {
+    "id": 5,
+    "name": "Patch antenna HI",
+    "question": "माइक्रोस्ट्रिप पैच एंटीना की सब्सट्रेट मोटाई बढ़ाने से बैंडविड्थ, सतही तरंगों और विकिरण पैटर्न पर क्या प्रभाव पड़ता है? इनके बीच समझौते स्पष्ट करें।",
+    "canonicalEnglishQuestion": "How does increasing microstrip patch antenna substrate thickness affect bandwidth, surface waves and radiation pattern, and what are the tradeoffs?",
+    "expectedSlugs": [
+      "microstrip-patch-antenna-design"
+    ]
+  },
+  {
+    "id": 6,
+    "name": "Distributed split TR",
+    "question": "Split-distributed rezonatörler mikrodalga filtrelerinin boyutunu nasıl küçültür? Yatay, dikey ve çapraz elektromanyetik kuplajın tasarımdaki rolünü açıklayın.",
+    "canonicalEnglishQuestion": "How do split-distributed resonators reduce the size of microwave filters? Explain horizontal vertical and diagonal electromagnetic coupling.",
+    "expectedSlugs": [
+      "low-profile-and-low-volume-distributed-split-resonators-and-filters"
+    ]
+  },
+  {
+    "id": 7,
+    "name": "RTPS VI",
+    "question": "So sánh bộ dịch pha phản xạ kiểu nối tiếp và song song tại 2,3 GHz. Nêu chính xác góc dịch pha cực đại, FoM của từng loại, cùng ưu điểm và hạn chế dựa trên kết quả đo.",
+    "canonicalEnglishQuestion": "Compare series and parallel reflection-type phase shifters at 2.3 GHz: exact measured maximum phase shift and FoM of each and experimental tradeoffs.",
+    "expectedSlugs": [
+      "series-vs-parallel-reflection-type-phase-shifters"
+    ]
+  },
+  {
+    "id": 8,
+    "name": "RTPS FR",
+    "question": "Comparez les déphaseurs à réflexion de type série et parallèle à 2,3 GHz. Donnez l’excursion de phase maximale, le facteur de mérite de chaque architecture et les compromis observés expérimentalement.",
+    "canonicalEnglishQuestion": "Compare series and parallel reflection-type phase shifters at 2.3 GHz: maximum phase excursion, FoM for each architecture and experimental tradeoffs.",
+    "expectedSlugs": [
+      "series-vs-parallel-reflection-type-phase-shifters"
+    ]
+  },
+  {
+    "id": 9,
+    "name": "Resistive switching ES",
+    "question": "Compare el comportamiento de conmutación resistiva de TiO₂ y NiO amorfos. Explique los filamentos conductores, las diferencias de resistencia en corriente continua y el rendimiento a altas frecuencias.",
+    "canonicalEnglishQuestion": "Compare resistive switching of amorphous TiO2 and NiO, conductive filaments, DC resistance differences, and high-frequency performance.",
+    "expectedSlugs": [
+      "high-frequency-resistive-switching-behavior-of-amorphous-tio2-and-nio"
+    ]
+  },
+  {
+    "id": 10,
+    "name": "Electrochromic ZH",
+    "question": "请解释 WO₃/LiNbO₃/NiO 电致变色薄膜的微波介电特性如何随温度变化，并列出实验频率范围、测量温度、介电可调性和损耗角正切。",
+    "canonicalEnglishQuestion": "Explain variable-temperature microwave dielectric characterization of WO3/LiNbO3/NiO electrochromic films, experimental frequency and temperature ranges, dielectric tunability and loss tangent.",
+    "expectedSlugs": [
+      "variable-temperature-broadband-microwave-and-millimeter-wave-characterization-of-electrochromic"
+    ]
+  },
+  {
+    "id": 11,
+    "name": "46 GHz SIW DE",
+    "question": "Beschreiben Sie den 46-GHz-SIW-Bandpassfilter: Abmessungen, Durchlassbereich, Einfügedämpfung und Rückflussdämpfung. Geben Sie für jeden Wert die passende Einheit an.",
+    "canonicalEnglishQuestion": "Describe the 46 GHz SIW bandpass filter: dimensions, passband, insertion loss and return loss, each with units.",
+    "expectedSlugs": [
+      "46-ghz-surface-mount-siw-bandpass-filter"
+    ]
+  },
+  {
+    "id": 12,
+    "name": "49 GHz SIW KO",
+    "question": "49 GHz 표면 실장형 SIW 대역통과 필터의 구조, 측정된 통과대역, 삽입 손실을 설명하고 각 수치의 단위를 명확히 표시해 주세요.",
+    "canonicalEnglishQuestion": "Describe the 49 GHz surface-mount SIW bandpass filter: construction, measured passband and insertion loss with units.",
+    "expectedSlugs": [
+      "49-ghz-surface-mount-siw-bandpass-filter"
+    ]
+  },
+  {
+    "id": 13,
+    "name": "52 GHz SIW ID",
+    "question": "Jelaskan filter SIW 52 GHz, termasuk rentang frekuensi kerja, insertion loss, dimensi fisik, dan alasan struktur multilayer digunakan.",
+    "canonicalEnglishQuestion": "Describe the 52 GHz SIW filter including working frequency range, insertion loss, physical dimensions and why multilayer structure is used.",
+    "expectedSlugs": [
+      "52-ghz-surface-mount-siw-bandpass-filter"
+    ]
+  },
+  {
+    "id": 14,
+    "name": "SIW compare IT",
+    "question": "Confronta i filtri SIW a 46 GHz e 49 GHz sviluppati da Dr. Bulja. Per ciascuno indica la banda passante e le perdite di inserzione, citando separatamente le due pubblicazioni.",
+    "canonicalEnglishQuestion": "Compare Dr. Bulja 46 GHz and 49 GHz SIW filters, each passband and insertion loss with separate references.",
+    "expectedSlugs": [
+      "46-ghz-surface-mount-siw-bandpass-filter",
+      "49-ghz-surface-mount-siw-bandpass-filter"
+    ]
+  },
+  {
+    "id": 15,
+    "name": "1:16 power divider PT",
+    "question": "Como funciona o divisor variável de potência 1:16 a 10 GHz? Descreva a arquitetura em estágios e compare a faixa dinâmica prevista por simulação com a faixa medida.",
+    "canonicalEnglishQuestion": "How does the 10 GHz 1:16 variable power divider work? Describe its multi-stage architecture and compare simulated versus measured dynamic range.",
+    "expectedSlugs": [
+      "10-ghz-116-variable-power-divider"
+    ]
+  },
+  {
+    "id": 16,
+    "name": "Reflectarray TH",
+    "question": "เสาอากาศแบบรีเฟล็กต์อาร์เรย์ควบคุมเฟสขององค์ประกอบแต่ละตัวเพื่อปรับทิศทางลำคลื่นได้อย่างไร และวัสดุอิเล็กโทรโครมิกมีบทบาทอย่างไร?",
+    "canonicalEnglishQuestion": "How does a reflectarray antenna control element phase to steer the beam, and what role does electrochromic material play?",
+    "expectedSlugs": [
+      "electrochromic-reflectarray-antenna"
+    ]
+  },
+  {
+    "id": 17,
+    "name": "49 GHz absence EN",
+    "question": "What is the exact experimentally measured radiation efficiency, in percent, of Dr. Bulja's 49 GHz SIW band-pass filter? Provide the source that states this value, or clearly explain if the website does not report it.",
+    "canonicalEnglishQuestion": "What is the exact experimentally measured radiation efficiency, in percent, of Dr. Bulja's 49 GHz SIW band-pass filter? Provide the source or explain if not reported.",
+    "expectedSlugs": [
+      "49-ghz-surface-mount-siw-bandpass-filter"
+    ]
+  }
+]

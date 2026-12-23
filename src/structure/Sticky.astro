@@ -1,0 +1,37 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+interface Props extends HTMLAttributes<"div"> {}
+
+const {
+  class: className,
+  ...rest
+} = Astro.props;
+---
+
+<div class:list={["sticky", className]} {...rest}>
+  <slot />
+</div>
+
+<style>
+  @layer components {
+    .sticky {
+      min-width: 0;
+      position: sticky;
+      top: var(--sticky-offset, var(--spacing-8));
+      align-self: start;
+    }
+
+    @container layout-rail (max-width: 68.75rem) {
+      .sticky { position: static; }
+    }
+
+    @container layout-split (max-width: 68.75rem) {
+      .sticky { position: static; }
+    }
+
+    @media (max-width: 68.75rem) {
+      .sticky { position: static; }
+    }
+  }
+</style>

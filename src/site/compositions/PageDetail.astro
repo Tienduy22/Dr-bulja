@@ -1,0 +1,95 @@
+---
+import { resolveSiteLocale } from "@site/config/locale";
+import { approvedUi } from "@site/config/approved-ui-copy";
+import type { HTMLAttributes } from "astro/types";
+import type { ScientificFigureItem } from "@components/content";
+import type { MediaValue, PortableTextBlock } from "emdash";
+import { Image } from "emdash/ui";
+import { ContentHeader, ReadingFrame } from "@components/content";
+import { Breadcrumbs, type BreadcrumbItemData } from "@components/navigation";
+import { Breakout, Container, Section, Stack } from "@structure";
+
+type PageDetailVariant = "default" | "landing" | "standalone";
+interface Labels { breadcrumbs: string; inThisPage: string; tocLabel: string; }
+interface Props {
+  title: string;
+  excerpt?: string | null;
+  titleEdit?: HTMLAttributes<"h1">;
+  summaryEdit?: HTMLAttributes<"p">;
+  featuredImage?: MediaValue | string | null;
+  featuredImageEdit?: HTMLAttributes<"div">;
+  content?: PortableTextBlock[];
+  html?: string | null;
+  figures?: readonly ScientificFigureItem[];
+  contentEdit?: HTMLAttributes<"div">;
+  variant?: PageDetailVariant;
+  breadcrumbs?: readonly BreadcrumbItemData[];
+  labels: Labels;
+}
+const {
+  title, excerpt, titleEdit = {}, summaryEdit = {}, featuredImage,
+  featuredImageEdit = {}, content = [], html, figures = [], contentEdit = {},
+  variant = "default", breadcrumbs = [], labels,
+} = Astro.props;
+const hasContent = Boolean(html?.trim()) || (content?.length ?? 0) > 0;
+const isStandalone = variant === "standalone";
+const t = (english:string) => approvedUi(resolveSiteLocale(Astro.currentLocale), english);
+---
+
+<article class="page-detail">
+  <Fragment>
+    <Section space="md" class:list={["page-head", isStandalone && "page-head--standalone"]}>
+      <Container width={isStandalone ? "wide" : "content"}>
+        <Stack gap="md">
+          <Breadcrumbs label={labels.breadcrumbs} items={breadcrumbs} />
+          <ContentHeader {title} summary={excerpt} {titleEdit} {summaryEdit} />
+          {featuredImage && (
+            <Breakout width="wide" class="page-featured">
+              <div {...featuredImageEdit}><Image image={featuredImage} /></div>
+            </Breakout>
+          )}
+        </Stack>
+      </Container>
+    </Section>
+  </Fragment>
+  {hasContent && (
+    <Section space="lg" class="page-longform">
+      <Container width="wide">
+        <ReadingFrame
+          scientificLabels={{features:t("Main features"),resources:t("Resources"),resource:t("Resource")}}
+          id="page-content"
+          html={html}
+          content={content}
+          figures={figures}
+          contentEdit={contentEdit}
+          tocTitle={labels.inThisPage}
+          tocLabel={labels.tocLabel}
+        />
+      </Container>
+    </Section>
+  )}
+</article>
+
+<style>
+  .page-head { border-bottom: 1px solid var(--color-border-subtle); }
+  .page-head--standalone {
+    background: #101011; color: #fffaf3;
+    --content-header-title-color: #fffaf3;
+    --content-header-summary-color: #d8c8b8;
+    padding-block: clamp(3rem, 6vw, 5.5rem);
+  }
+  .page-head--standalone :global(.content-header) {
+    --content-header-title-size: clamp(2.2rem, 4.4vw, 4.5rem);
+  }
+  .page-head :global(.content-header) {
+    --content-header-title-size: clamp(2.2rem, 4.4vw, 4rem);
+    --content-header-summary-size: var(--font-size-lg);
+  }
+  .page-featured { margin-top: var(--spacing-4); }
+  .page-featured > :global(div) { overflow: hidden; background: #fff; }
+  .page-featured :global(img) {
+    display: block; width: auto; max-width: 100%; max-height: 31rem;
+    height: auto; object-fit: contain; margin-inline: auto; background: #fff;
+  }
+  .page-longform { background: #f6f1ea; }
+</style>

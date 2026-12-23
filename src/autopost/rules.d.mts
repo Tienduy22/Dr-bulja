@@ -1,0 +1,16 @@
+export const TZ:string;
+export const CHANNELS:string[];
+export const WEEKDAYS:Record<string,number[]>;
+export function bangkokDay(date?:Date):string;
+export function isoWeekday(ymd:string):number;
+export function addDays(ymd:string,days:number):string;
+export function mondayOf(ymd:string):string;
+export function previousWeek(ymd:string):{start:string;end:string;week:string};
+export function scheduledUtc(weekMonday:string,channel:'linkedin'|'facebook',position:number,hh?:number,dayOverride?:number|null):string;
+export function canonicalPath(value:string):string|null;
+export function rankEligiblePages(records:Array<{path:string;views:number}>):Array<{path:string;views:number}>;
+export function chooseTopTwo(records:Array<{path:string;views:number}>):Array<{path:string;views:number}>;
+export function dedupeKey(week:string,path:string,channel:string):string;
+export function isPublishDue(post:{status:string;scheduled_at:string},nowIso:string):boolean;
+export function safeError(error:unknown):string;
+export function todayRange(ymd?:string):{start:string;end:string};
